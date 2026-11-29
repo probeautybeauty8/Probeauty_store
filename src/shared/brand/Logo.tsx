@@ -27,17 +27,17 @@ export function Logo({ animate = false, logoUrl = '', className, label = 'Pro Be
     if (animate !== 'view' || logoUrl) return;
     const el = ref.current;
     if (!el || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const r = el.getBoundingClientRect();
-    if (r.top < innerHeight) return; // ya está a la vista: se queda quieto
+    // Se anima cada vez que entra en pantalla (y se prepara al salir del todo). Antes se quedaba quieto si, al
+    // cargar, el pie ya estaba cerca de arriba (la tienda aún no había cargado sus productos) y nunca se animaba.
     setPhase('armed');
     const io = new IntersectionObserver(
       (entries) => {
-        if (entries.some((e) => e.isIntersecting)) {
-          setPhase('playing');
-          io.disconnect();
-        }
+        const last = entries[entries.length - 1];
+        if (!last) return;
+        if (last.intersectionRatio >= 0.35) setPhase('playing');
+        else if (last.intersectionRatio === 0) setPhase('armed');
       },
-      { threshold: 0.35 },
+      { threshold: [0, 0.35] },
     );
     io.observe(el);
     return () => io.disconnect();
