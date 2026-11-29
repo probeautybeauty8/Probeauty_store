@@ -66,7 +66,8 @@ Conectado y verificado (28 de noviembre de 2026):
 - Cloudinary: nube `valabess`, carpeta `probeauty`, secreto en Vault. Probado de punta a punta en celular: entrar, crear un producto con foto, verlo en la tienda (sin errores de consola).
 - Teclado del celular: las hojas (`Sheet`) ya no devuelven el foco al botón que las abrió en cada tecla (usaban `onClose` como dependencia de un efecto).
 
+Publicada (29 de noviembre de 2026): **https://probeauty.probeauty.workers.dev**, en la cuenta de Cloudflare de la tienda (Worker `probeauty`, sitio estático). Para actualizar: `npm run deploy` con `CLOUDFLARE_API_TOKEN` y `CLOUDFLARE_ACCOUNT_ID` de esa cuenta (nunca con la sesión de wrangler de otra cuenta). En Supabase, Site URL es esa dirección y Redirect URLs incluye `…/**` y `http://localhost:4321/**`. Repositorio: `probeautybeauty8/Probeauty_store` (rama `main`).
+
 Pendiente:
-1. Publicar en Cloudflare Workers con la cuenta de la tienda (`npm run deploy`) y poner esa dirección como Site URL y Redirect URLs en Supabase.
-2. Confirmar los supuestos: número de WhatsApp, redes, nombre de la dueña y textos de la página (los carga la dueña en Configuración).
-3. Después de la construcción: revocar los tokens usados y cambiar el API Secret de Cloudinary y la secret key de Supabase.
+1. Confirmar los supuestos: número de WhatsApp, redes, nombre de la dueña y textos de la página (los carga la dueña en Configuración).
+2. Después de la construcción: revocar los tokens usados y cambiar el API Secret de Cloudinary y la secret key de Supabase.
