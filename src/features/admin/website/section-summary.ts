@@ -11,6 +11,7 @@ import {
   Store,
   Tags,
   UserRound,
+  Clapperboard,
 } from 'lucide-react';
 import { plainText, plural } from '@/core/format';
 import type { Media, SectionId, SiteSections } from '@/core/types';
@@ -22,6 +23,7 @@ export const ICONS: Record<SectionId, ComponentType<{ 'aria-hidden'?: boolean }>
   novedades: Sparkles,
   tienda: Store,
   favoritos: Heart,
+  video: Clapperboard,
   conoceme: UserRound,
   comoComprar: ListOrdered,
   banner: GalleryHorizontal,
@@ -37,6 +39,12 @@ export function summary(id: SectionId, s: SiteSections): string {
       return plural(s.inicio.slides.length, 'carátula', 'carátulas');
     case 'banner':
       return s.banner.image ? 'Con tu imagen' : 'Banner de Pro Beauty';
+    case 'video': {
+      const m = s.video.media.url ? s.video.media : s.video.mobileMedia;
+      if (!m.url || m.type === 'none') return 'Sube tu video o tu foto';
+      const phone = !!s.video.mobileMedia.url && s.video.mobileMedia.type !== 'none';
+      return `${m.type === 'video' ? 'Con video' : 'Con foto'}${phone ? ' · versión para celular' : ''}`;
+    }
     case 'conoceme':
       return s.conoceme.media.type === 'video' && s.conoceme.media.url
         ? 'Con video'
@@ -56,6 +64,7 @@ export function summary(id: SectionId, s: SiteSections): string {
 export function mediaOf(id: SectionId, s: SiteSections): Media | null {
   if (id === 'inicio') return s.inicio.slides.find((sl) => sl.media.type !== 'none' && sl.media.url)?.media ?? null;
   if (id === 'conoceme') return s.conoceme.media;
+  if (id === 'video') return s.video.media.url ? s.video.media : s.video.mobileMedia.url ? s.video.mobileMedia : null;
   if (id === 'banner') return s.banner.image ? { type: 'image', url: s.banner.image, poster: '' } : null;
   return null;
 }

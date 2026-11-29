@@ -42,8 +42,8 @@ export function ProductRail({
           ) : null}
         </SectionHead>
         <div className="rail__track" ref={track}>
-          {items.map((p) => (
-            <ProductCard key={p.id} p={p} size={big ? 'lg' : 'md'} />
+          {items.map((p, i) => (
+            <ProductCard key={p.id} p={p} size={big ? 'lg' : 'md'} i={i} />
           ))}
         </div>
       </div>

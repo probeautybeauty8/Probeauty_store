@@ -122,6 +122,13 @@ export const DEFAULT_SECTIONS: SiteSections = {
     title: 'Los favoritos de *mis clientas*',
     subtitle: 'Los que más se repiten en los pedidos.',
   },
+  video: {
+    enabled: true,
+    media: noMedia,
+    mobileMedia: noMedia,
+    alt: '',
+    sound: true,
+  },
   conoceme: {
     enabled: true,
     title: 'Detrás de *Pro Beauty*',
@@ -215,7 +222,18 @@ export const SECTION_META: SectionMeta[] = [
   },
   { id: 'tienda', label: 'La tienda', hint: 'Todos los productos publicados, con filtros y buscador.', video: false },
   { id: 'favoritos', label: 'Favoritos', hint: 'Los productos marcados como «Favorito» (en Productos).', video: false },
-  { id: 'conoceme', label: 'Conóceme', hint: 'Tu historia, tu nombre y una foto o video tuyo.', video: true },
+  {
+    id: 'video',
+    label: 'Video o foto',
+    hint: 'Tu video o tu foto de lado a lado, sin textos. El video suena al pasar por ahí.',
+    video: true,
+  },
+  {
+    id: 'conoceme',
+    label: 'Conóceme',
+    hint: 'Tu historia y una foto o video tuyo, grande, de borde a borde.',
+    video: true,
+  },
   {
     id: 'comoComprar',
     label: 'Cómo comprar',

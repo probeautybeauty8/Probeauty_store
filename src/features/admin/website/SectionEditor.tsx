@@ -1,6 +1,6 @@
 /** Editores de cada sección de la página (textos, fotos y videos). */
 import type { Question, SectionId, SiteSections, Step } from '@/core/types';
-import { Card, Field, TextArea, TextInput } from '@/features/admin/shared/controls';
+import { Card, Field, SwitchRow, TextArea, TextInput } from '@/features/admin/shared/controls';
 import { MediaField } from '@/features/admin/shared/uploaders';
 import { ListEditor } from '@/features/admin/website/ListEditor';
 import { BannerEditor } from '@/features/admin/website/editors/BannerEditor';
@@ -54,6 +54,45 @@ export function SectionEditor({
     return <BannerEditor value={value as SiteSections['banner']} onChange={onChange} />;
   }
 
+  if (id === 'video') {
+    const v = value as SiteSections['video'];
+    return (
+      <>
+        <Card
+          title="Tu video o tu foto"
+          hint="Se ve de lado a lado, sin textos. Horizontal (16:9) es lo ideal para computadora. Mientras no subas nada, la sección no aparece en tu tienda."
+        >
+          <MediaField value={v.media} onChange={(media) => set({ media })} allowVideo={allowVideo} folder="sitio" />
+        </Card>
+        <Card
+          title="Versión para celular"
+          hint="Opcional. Vertical (9:16) llena la pantalla del celular; si no la subes, se usa la de arriba."
+        >
+          <MediaField
+            value={v.mobileMedia}
+            onChange={(mobileMedia) => set({ mobileMedia })}
+            allowVideo={allowVideo}
+            folder="sitio"
+          />
+        </Card>
+        <Card title="Sonido y descripción">
+          <SwitchRow
+            title="Que el video suene al pasar por aquí"
+            hint="Los navegadores solo dejan sonar un video después de que la clienta tocó algo en la página. Mientras tanto se ve en silencio con el botón «Activar sonido», y suena con su primer toque."
+            checked={v.sound}
+            onChange={(sound) => set({ sound })}
+          />
+          <Field
+            label="Descripción"
+            hint="Para quienes usan lector de pantalla. Ej. «Video de Pro Beauty con productos de la tienda»."
+          >
+            <TextInput value={v.alt} onChange={(e) => set({ alt: e.target.value })} maxLength={140} />
+          </Field>
+        </Card>
+      </>
+    );
+  }
+
   if (id === 'conoceme') {
     const v = value as SiteSections['conoceme'];
     return (
@@ -74,7 +113,7 @@ export function SectionEditor({
         </Card>
         <Card
           title="Tu foto o un video tuyo"
-          hint="Vertical se ve mejor. Un video corto saludando a tus clientas queda muy cercano."
+          hint="Se ve grande, desde la orilla de la pantalla hasta tu texto, con esquinas rectas. Vertical se ve mejor; se recorta solo para llenar el cuadro."
         >
           <MediaField value={v.media} onChange={(media) => set({ media })} allowVideo={allowVideo} folder="sitio" />
         </Card>

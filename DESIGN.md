@@ -223,7 +223,14 @@ Con «reducir transparencia» o «más contraste», los dos vidrios se vuelven b
 - **Luz del vidrio** (`box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.95), inset 0 -1px 0 rgb(255 255 255 / 0.3)`): siempre junto al relleno de vidrio.
 
 ### Named Rules
-**La regla de los dos vidrios.** Vidrio claro para lo que flota; vidrio líquido para la ficha de producto y las tarjetas de preguntas, siempre con color detrás (auras lila) para que se note. Nunca vidrio como fondo de una sección.
+**La regla de los dos vidrios.** Vidrio claro para lo que flota (menú, vitrina, hojas del panel); vidrio líquido estilo iOS para la ficha de producto, la bolsa, las preguntas, el panel de cada tarjeta de producto (lechoso, sobre la foto), los filtros de la tienda, los botones `.btn--glass` y los controles encima de un video (vidrio oscuro). Siempre con color detrás (foto o auras lila) para que se note. Nunca vidrio como fondo de una sección.
+
+### Componentes nuevos (29 de noviembre de 2026)
+- **Tarjeta de producto:** foto 4:5 completa con esquinas de 26 px y, encima, un panel de vidrio líquido con marca, nombre, precio, tonos y el «+» ciruela. En tarjetas angostas (≤200 px) solo lo esencial.
+- **Video o foto:** sección sin textos, de lado a lado (16:9 en computadora, 9:16 opcional en celular). Al llegar, la ventana se abre de esquinas redondeadas a todo el ancho. El video se reproduce a la vista y suena en cuanto el navegador lo permite (después del primer toque de la clienta); botón de vidrio oscuro «Activar sonido».
+- **Conóceme:** la foto ocupa el lado izquierdo desde la orilla de la pantalla hasta el texto, con esquinas rectas; se descubre desde la orilla al desplazarse.
+- **Inicio de sesión:** dos partes. A la izquierda logo y formulario; a la derecha un panel ciruela con las flores encendidas en lila, destellos, un brillo de polvera, los labios con su beso y frases dedicadas a la dueña con barras de avance (pausa con el mouse; tocar una barra salta a esa frase).
+- **Movimiento al desplazarse** (`motion.css`, CSS ligado al desplazamiento): títulos palabra por palabra, carriles y cuadrícula escalonados, la portada se aleja al bajar, categorías que entran deslizándose sin perder su inclinación, el iPhone sube con un leve giro. Sin soporte o con «reducir movimiento», todo quieto y visible.
 
 ## Shapes
 

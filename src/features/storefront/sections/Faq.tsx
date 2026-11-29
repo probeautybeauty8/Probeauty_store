@@ -1,4 +1,5 @@
 /** Preguntas frecuentes: tarjetas de vidrio líquido sobre auras lila. */
+import type { CSSProperties } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { fillContacts } from '@/core/format';
 import type { Contacts, SiteSections } from '@/core/types';
@@ -15,7 +16,7 @@ export function Faq({ s, contacts }: { s: SiteSections['preguntas']; contacts: C
         <SectionHead title={s.title} text={fillContacts(s.subtitle, contacts)} />
         <div className="faq__list">
           {items.map((it, i) => (
-            <details key={i} className="faq__item liquid">
+            <details key={i} className="faq__item liquid" style={{ '--i': i } as CSSProperties}>
               <summary>
                 <span>{it.q}</span>
                 <span className="faq__chev" aria-hidden="true">

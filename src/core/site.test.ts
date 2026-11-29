@@ -63,8 +63,17 @@ describe('configuración de la página', () => {
     expect(mergeBrand({ contacts: { whatsapp: '5555' } }).contacts.whatsapp).toBe('5555');
   });
 
-  it('cada sección tiene su ficha y solo portada y «Conóceme» admiten video', () => {
+  it('cada sección tiene su ficha y solo portada, «Video o foto» y «Conóceme» admiten video', () => {
     expect(SECTION_META.map((m) => m.id).sort()).toEqual(Object.keys(DEFAULT_SITE.sections).sort());
-    expect(SECTION_META.filter((m) => m.video).map((m) => m.id)).toEqual(['inicio', 'conoceme']);
+    expect(SECTION_META.filter((m) => m.video).map((m) => m.id)).toEqual(['inicio', 'video', 'conoceme']);
+  });
+
+  it('«Video o foto» llega con su versión de celular y el sonido encendido aunque la base no los tenga', () => {
+    const video = { type: 'video', url: 'https://res.cloudinary.com/x/promo.mp4', poster: '' };
+    const s = mergeSite({ sections: { video: { media: video } } }).sections.video;
+    expect(s.media).toEqual(video);
+    expect(s.mobileMedia).toEqual({ type: 'none', url: '', poster: '' });
+    expect(s.sound).toBe(true);
+    expect(s.enabled).toBe(true);
   });
 });

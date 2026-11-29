@@ -253,3 +253,36 @@
   color: #fff;
   font: 600 13px/1.4 var(--font-ui);
 }
+
+/*
+ * La bolsa es de vidrio líquido (como la ficha de producto): se ve la tienda detrás, difuminada.
+ * Lo que adentro tenía fondo sólido pasa a vidrio lechoso para que no queden bloques opacos encima.
+ */
+.bag.sheet--liquid .sheet__panel {
+  background:
+    radial-gradient(90% 55% at 100% 0%, rgb(239 223 250 / 0.55), transparent 70%),
+    radial-gradient(80% 50% at 0% 100%, rgb(198 189 245 / 0.32), transparent 70%),
+    linear-gradient(155deg, rgb(255 255 255 / 0.72), rgb(255 255 255 / 0.5) 46%, rgb(250 245 254 / 0.64));
+}
+
+.bag.sheet--liquid .bline {
+  border-bottom-color: rgb(70 22 70 / 0.08);
+}
+
+.bag.sheet--liquid .bline__img,
+.bag.sheet--liquid .bag__empty-art {
+  background: rgb(255 255 255 / 0.55);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.9),
+    0 6px 16px -10px rgb(70 22 70 / 0.35);
+}
+
+.bag.sheet--liquid .bag__preview {
+  background: rgb(255 255 255 / 0.4);
+  border-color: rgb(255 255 255 / 0.7);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.85);
+}
+
+.bag.sheet--liquid .bag__preview .wa-bubble {
+  background: rgb(241 230 253 / 0.85);
+}

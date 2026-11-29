@@ -27,6 +27,7 @@ import { ContactBand } from '@/features/storefront/sections/ContactBand';
 import { Faq } from '@/features/storefront/sections/Faq';
 import { Hero } from '@/features/storefront/sections/Hero';
 import { HowToBuy } from '@/features/storefront/sections/HowToBuy';
+import { MediaShow } from '@/features/storefront/sections/MediaShow';
 import { ProductRail } from '@/features/storefront/sections/ProductRail';
 import { loadCart } from '@/features/storefront/state';
 
@@ -159,6 +160,7 @@ export default function StoreApp() {
             big
           />
         ) : null}
+        {!loading && s.video.enabled ? <MediaShow s={s.video} preview={preview} /> : null}
         {!loading && s.conoceme.enabled ? <About s={s.conoceme} contacts={c} /> : null}
         {!loading && s.comoComprar.enabled ? <HowToBuy s={s.comoComprar} products={products} /> : null}
         {!loading && s.banner.enabled ? <Banner s={s.banner} products={products} /> : null}

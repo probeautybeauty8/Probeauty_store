@@ -1,0 +1,232 @@
+/*
+ * Pro Beauty · tienda · Animaciones al desplazarse.
+ * Atadas al desplazamiento (CSS «scroll-driven»): avanzan y retroceden con el dedo, sin JavaScript.
+ * Sin soporte en el navegador o con «reducir movimiento», todo se ve quieto y completo desde el inicio.
+ *
+ * El momento principal: el video se abre de una ventana a toda la pantalla (reel.css) y la foto de
+ * «Conóceme» se descubre desde la orilla. Alrededor, un mismo lenguaje: los títulos suben palabra por
+ * palabra y lo demás llega escalonado. Solo transform, opacity, clip-path y un desenfoque leve.
+ */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* ---------- Títulos: cada palabra sube desde su renglón, en ola ---------- */
+    .shead__title,
+    .about__text .shead__title {
+      view-timeline-name: --titulo;
+    }
+
+    .split__w {
+      display: inline-block;
+      overflow: clip;
+      padding-block: 0.08em 0.14em;
+      margin-block: -0.08em -0.14em;
+      vertical-align: bottom;
+    }
+
+    .split__w > span {
+      display: inline-block;
+      animation: pb-palabra linear both;
+      animation-timeline: --titulo;
+      animation-range: entry calc(20% + var(--w, 0) * 7%) cover calc(30% + var(--w, 0) * 4%);
+    }
+
+    /* ---------- Textos y botones de sección: suben y se enfocan ---------- */
+    .shead__text,
+    .about__text > p,
+    .about__text > .btn,
+    .banner__copy > * {
+      animation: pb-subir linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 30%;
+    }
+
+    /* ---------- Portada: al bajar, la carátula se aleja como una tarjeta que se guarda ---------- */
+    .hero__frame {
+      animation: pb-portada linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 90%;
+      transform-origin: 50% 0%;
+    }
+
+    /* ---------- Categorías: entran deslizándose sin perder su inclinación ---------- */
+    .cine {
+      view-timeline-name: --cartelera;
+    }
+
+    .cine__item {
+      animation: pb-desde-derecha linear both;
+      animation-timeline: --cartelera;
+      animation-range: entry calc(12% + var(--i, 0) * 6%) cover calc(38% + var(--i, 0) * 5%);
+    }
+
+    /* ---------- Productos: los carriles llegan escalonados; la cuadrícula, tarjeta por tarjeta ---------- */
+    .rail {
+      view-timeline-name: --carril;
+    }
+
+    .rail__track > * {
+      animation: pb-tarjeta linear both;
+      animation-timeline: --carril;
+      animation-range: entry calc(14% + var(--i, 0) * 6%) cover calc(38% + var(--i, 0) * 5%);
+    }
+
+    .grid > * {
+      animation: pb-tarjeta linear both;
+      animation-timeline: view();
+      animation-range: entry calc(4% + var(--c, 0) * 6%) cover calc(24% + var(--c, 0) * 5%);
+    }
+
+    /* ---------- «Conóceme»: la foto se descubre desde la orilla y se acerca a su lugar ---------- */
+    .about__media {
+      animation: pb-cortina linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 42%;
+    }
+
+    .about__fill,
+    .about__lips {
+      animation: pb-acercar linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+
+    /* ---------- Cómo comprar: los pasos uno tras otro y el iPhone sube con un leve giro ---------- */
+    .how {
+      view-timeline-name: --como;
+    }
+
+    .steps li {
+      animation: pb-subir linear both;
+      animation-timeline: --como;
+      animation-range: entry calc(30% + var(--i, 0) * 8%) cover calc(42% + var(--i, 0) * 6%);
+    }
+
+    .wphone__fig {
+      animation: pb-telefono linear both;
+      animation-timeline: --como;
+      animation-range: entry 10% cover 45%;
+    }
+
+    /* ---------- Banner: la imagen con paralaje suave ---------- */
+    .banner__img {
+      animation: pb-paralaje linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+
+    /* ---------- Preguntas: cada tarjeta de vidrio sube escalonada ---------- */
+    .faq {
+      view-timeline-name: --preguntas;
+    }
+
+    .faq__item {
+      animation: pb-subir linear both;
+      animation-timeline: --preguntas;
+      animation-range: entry calc(18% + var(--i, 0) * 6%) cover calc(32% + var(--i, 0) * 5%);
+    }
+  }
+}
+
+@keyframes pb-palabra {
+  from {
+    opacity: 0;
+    transform: translateY(108%) rotate(3deg);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes pb-subir {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+    filter: blur(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+@keyframes pb-portada {
+  to {
+    opacity: 0.55;
+    transform: scale(0.92) translateY(6%);
+    filter: saturate(0.85);
+  }
+}
+
+@keyframes pb-desde-derecha {
+  from {
+    opacity: 0;
+    translate: 18vw 0;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes pb-tarjeta {
+  from {
+    opacity: 0;
+    transform: translateY(64px) scale(0.94);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes pb-cortina {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes pb-acercar {
+  from {
+    transform: scale(1.22);
+  }
+
+  50% {
+    transform: scale(1);
+  }
+
+  to {
+    transform: scale(1.06);
+  }
+}
+
+@keyframes pb-telefono {
+  from {
+    opacity: 0;
+    transform: translateY(90px) rotate(-6deg) scale(0.94);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes pb-paralaje {
+  from {
+    transform: scale(1.12) translateY(-5%);
+  }
+
+  to {
+    transform: scale(1.12) translateY(5%);
+  }
+}

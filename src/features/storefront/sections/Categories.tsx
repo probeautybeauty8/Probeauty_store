@@ -3,7 +3,7 @@
  * elegante con el nombre. Con mouse, la tarjeta bajo el cursor crece un poco y, si hay más categorías
  * de las que caben, aparecen flechas; en el celular se deslizan con el dedo. Tocar una filtra la tienda.
  */
-import { useEffect, useRef, useState, type RefObject } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type RefObject } from 'react';
 import { useStore } from '@nanostores/react';
 import { ArrowRight, Check, ChevronLeft, ChevronRight } from 'lucide-react';
 import { plural } from '@/core/format';
@@ -120,10 +120,10 @@ export function Categories({
           data-start={edges.start || undefined}
           data-end={edges.end || undefined}
         >
-          {categories.map((c) => {
+          {categories.map((c, i) => {
             const on = active === c.id;
             return (
-              <li key={c.id} className="cine__item">
+              <li key={c.id} className="cine__item" style={{ '--i': i } as CSSProperties}>
                 <button
                   type="button"
                   className={`cine__card${on ? ' is-active' : ''}`}

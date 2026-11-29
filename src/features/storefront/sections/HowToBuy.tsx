@@ -1,4 +1,5 @@
 /** Cómo comprar: los pasos y una conversación de WhatsApp de ejemplo que se reproduce sola. */
+import type { CSSProperties } from 'react';
 import type { CartLine, Product, SiteSections } from '@/core/types';
 import { orderMessage } from '@/core/whatsapp';
 import { WhatsAppChat } from '@/features/storefront/components/WhatsAppChat';
@@ -31,7 +32,7 @@ export function HowToBuy({ s, products }: { s: SiteSections['comoComprar']; prod
           <SectionHead title={s.title} text={s.subtitle} />
           <ol className="steps">
             {s.steps.map((st, i) => (
-              <li key={i}>
+              <li key={i} style={{ '--i': i } as CSSProperties}>
                 <span className="steps__n num">{i + 1}</span>
                 <div>
                   <h3>{st.title}</h3>

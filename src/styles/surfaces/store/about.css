@@ -1,26 +1,26 @@
-/* Pro Beauty · tienda · «Conóceme»: la historia de la dueña. */
-/* ---------- Conóceme ---------- */
+/*
+ * Pro Beauty · tienda · «Conóceme»: la historia de la dueña.
+ * La foto ocupa todo el lado izquierdo, desde la orilla de la pantalla hasta donde empieza el texto, con
+ * esquinas rectas; el texto se alinea con el resto de la página por la derecha.
+ */
 .about {
-  padding-block: var(--section);
-  background: #fff;
-}
-
-.about__grid {
   display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-  align-items: center;
-  gap: clamp(32px, 6vw, 88px);
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+  align-items: stretch;
+  background: #fff;
 }
 
 .about__media {
   position: relative;
   overflow: hidden;
-  aspect-ratio: 4 / 5;
-  border-radius: var(--r-xl);
-  background: linear-gradient(160deg, var(--lilac-200), var(--lilac-300) 60%, var(--lav-300));
+  min-height: clamp(480px, 82svh, 860px);
+  margin: 0;
+  background: linear-gradient(160deg, var(--lilac-200), var(--lilac-300) 58%, var(--lav-300));
 }
 
 .about__fill {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -32,7 +32,7 @@
 }
 
 .about__lips {
-  width: 78%;
+  width: 72%;
   fill: rgb(255 255 255 / 0.5);
   stroke: #fff;
   stroke-width: 1.4;
@@ -40,21 +40,27 @@
 
 .about__cap {
   position: absolute;
-  left: 16px;
-  bottom: 16px;
+  left: clamp(16px, 3vw, 32px);
+  bottom: clamp(16px, 3vw, 32px);
   padding: 10px 18px;
   border-radius: var(--r-pill);
   font-weight: 600;
+  color: var(--plum-900);
 }
 
 .about__text {
   display: grid;
-  gap: 18px;
+  align-content: center;
   justify-items: start;
+  gap: 18px;
+  padding-block: var(--section);
+  padding-left: clamp(36px, 6vw, 96px);
+  /* El borde derecho coincide con el de .wrap en el resto de la página */
+  padding-right: max(var(--gutter), calc((100vw - var(--max)) / 2));
 }
 
 .about__text p {
-  max-width: 58ch;
+  max-width: 54ch;
   font-size: 16.5px;
   color: var(--ink-2);
 }
@@ -72,11 +78,17 @@
 }
 
 @media (max-width: 860px) {
-  .about__grid {
+  .about {
     grid-template-columns: minmax(0, 1fr);
   }
 
   .about__media {
-    max-width: 440px;
+    min-height: 0;
+    aspect-ratio: 4 / 5;
+    max-height: 82svh;
+  }
+
+  .about__text {
+    padding: clamp(40px, 9vw, 64px) var(--gutter) var(--section);
   }
 }

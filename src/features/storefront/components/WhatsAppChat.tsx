@@ -134,6 +134,23 @@ export function WhatsAppChat({ order, customer, items }: { order: string; custom
     return () => io.disconnect();
   }, []);
 
+  // Al volver con «atrás» el navegador puede restaurar la página congelada (bfcache): ni el observador ni los
+  // temporizadores se reactivan solos y la conversación quedaba quieta a medias. Se reinicia desde el principio.
+  useEffect(() => {
+    const onShow = (e: PageTransitionEvent) => {
+      if (!e.persisted || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const box = rootRef.current?.getBoundingClientRect();
+      const visible = !!box && box.bottom > innerHeight * 0.2 && box.top < innerHeight * 0.8;
+      armed.current = !visible;
+      setPageVisible(document.visibilityState === 'visible');
+      setInView(visible);
+      setPlayed(0);
+      setStarted(visible);
+    };
+    addEventListener('pageshow', onShow);
+    return () => removeEventListener('pageshow', onShow);
+  }, []);
+
   // Pestaña oculta: la conversación espera
   useEffect(() => {
     const on = () => setPageVisible(document.visibilityState === 'visible');

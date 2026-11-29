@@ -107,6 +107,7 @@ export function CartSheet({ products, contacts }: { products: Product[]; contact
       onClose={close}
       label="Mi bolsa"
       side="right"
+      material="liquid"
       width={460}
       className="bag"
       title={

@@ -1,11 +1,14 @@
-/** Inicio de sesión del panel: escena floral, tarjeta de vidrio y logo animado. */
+/**
+ * Inicio de sesión del panel, en dos partes: a la izquierda el logo animado y el formulario; a la derecha
+ * un panel con frases dedicadas a la dueña (LoginShowcase). En el celular el panel va arriba, más bajito.
+ */
 import { useEffect, useState, type SyntheticEvent } from 'react';
 import { ArrowLeft, Eye, EyeOff, LoaderCircle, LogIn, Mail, LockKeyhole } from 'lucide-react';
 import { getRepository, isConnected } from '@/data';
 import { cachedLogoUrl } from '@/data/storefront-cache';
 import { Logo } from '@/shared/brand/Logo';
 import { markOwnLogo } from '@/shared/brand/own-logo';
-import { FloralScene } from '@/features/auth/FloralScene';
+import { LoginShowcase } from '@/features/auth/LoginShowcase';
 
 export default function LoginApp() {
   const [email, setEmail] = useState('');
@@ -58,8 +61,10 @@ export default function LoginApp() {
 
   return (
     <main className="login">
-      <FloralScene />
-      <section className="login__card glass" aria-labelledby="login-title">
+      <a className="login__back" href="/">
+        <ArrowLeft /> Volver a la tienda
+      </a>
+      <section className="login__card" aria-labelledby="login-title">
         <div className="login__logo">
           <Logo animate="load" logoUrl={logoUrl} />
         </div>
@@ -120,10 +125,8 @@ export default function LoginApp() {
             <strong>Modo demostración:</strong> entra con cualquier correo y una contraseña de 4 caracteres o más.
           </p>
         ) : null}
-        <a className="login__back" href="/">
-          <ArrowLeft /> Volver a la tienda
-        </a>
       </section>
+      <LoginShowcase />
     </main>
   );
 }

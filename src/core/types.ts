@@ -126,6 +126,18 @@ export interface SiteSections {
   novedades: { enabled: boolean; title: string; subtitle: string };
   tienda: { enabled: boolean; title: string; subtitle: string };
   favoritos: { enabled: boolean; title: string; subtitle: string };
+  /** Pantalla completa con un video o una foto, sin textos (entre «Favoritos» y «Conóceme»). */
+  video: {
+    enabled: boolean;
+    /** Para computadora (horizontal 16:9 se ve mejor). */
+    media: Media;
+    /** Para celular (vertical 9:16, opcional; si falta se usa la de computadora). */
+    mobileMedia: Media;
+    /** Descripción para lectores de pantalla. */
+    alt: string;
+    /** El video suena al pasar por la sección (en cuanto el navegador lo permite). */
+    sound: boolean;
+  };
   conoceme: { enabled: boolean; title: string; text: string; name: string; media: Media };
   comoComprar: { enabled: boolean; title: string; subtitle: string; steps: Step[] };
   /** Imagen de la dueña de lado a lado (debajo de «Cómo comprar»). */

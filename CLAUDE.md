@@ -68,6 +68,12 @@ Conectado y verificado (28 de noviembre de 2026):
 
 Publicada (29 de noviembre de 2026): **https://probeauty.probeauty.workers.dev**, en la cuenta de Cloudflare de la tienda (Worker `probeauty`, sitio estático). Para actualizar: `npm run deploy` con `CLOUDFLARE_API_TOKEN` y `CLOUDFLARE_ACCOUNT_ID` de esa cuenta (nunca con la sesión de wrangler de otra cuenta). En Supabase, Site URL es esa dirección y Redirect URLs incluye `…/**` y `http://localhost:4321/**`. Repositorio: `probeautybeauty8/Probeauty_store` (rama `main`).
 
+Tercera ronda (29 de noviembre de 2026):
+- Sección nueva «Video o foto» (`sections/MediaShow.tsx`, `reel.css`; editor en Sitio web): sin textos, versión de celular opcional, sonido al pasar en cuanto el navegador lo permite. Tiene el video promocional de 20 s (proyecto HyperFrames en `../video-promo`, `node tools/generar.mjs` y `render`).
+- Tarjetas de producto y bolsa de vidrio líquido; botones `.btn--glass` y filtros de la tienda también. «Conóceme» de borde a borde con esquinas rectas. Inicio de sesión dividido con panel de frases (`auth/LoginShowcase.tsx`). Animaciones al desplazarse en `surfaces/store/motion.css`.
+- La conversación del teléfono vuelve a empezar al regresar con «atrás» (`pageshow` con bfcache).
+- Datos de prueba en Supabase: 5 categorías y 15 productos con fotos CC0 (StockSnap vía Openverse) en Cloudinary; contactos de su Instagram (WhatsApp 36220244, @pro.beautygt, TikTok @pro.beautgt).
+
 Pendiente:
-1. Confirmar los supuestos: número de WhatsApp, redes, nombre de la dueña y textos de la página (los carga la dueña en Configuración).
+1. Cambiar los productos de prueba por los reales (fotos y precios) y confirmar los textos de la página.
 2. Después de la construcción: revocar los tokens usados y cambiar el API Secret de Cloudinary y la secret key de Supabase.

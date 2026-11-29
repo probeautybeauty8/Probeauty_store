@@ -83,7 +83,7 @@ export function Catalog({
         <div className="grid" aria-busy={loading}>
           {loading
             ? Array.from({ length: 8 }, (_, i) => <ProductSkeleton key={i} />)
-            : list.map((p) => <ProductCard key={p.id} p={p} />)}
+            : list.map((p, i) => <ProductCard key={p.id} p={p} i={i} />)}
         </div>
         {!loading && !list.length ? (
           <div className="empty">
