@@ -26,6 +26,8 @@ npm run dev       # http://localhost:4321 · /login · /admin
 npm run verify    # astro check + prettier + vitest + build (antes de cada commit)
 npm run build     # dist/ estático
 npm run format    # Prettier
+npm run db:push   # aplica las migraciones nuevas en Supabase (SUPABASE_ACCESS_TOKEN)
+npm run deploy    # compila y publica en Cloudflare Workers
 ```
 
 Sin `.env` funciona en **modo demostración** (datos en IndexedDB del navegador; entra con cualquier correo y contraseña de 4+ caracteres). Con `PUBLIC_SUPABASE_URL` y `PUBLIC_SUPABASE_PUBLISHABLE_KEY` usa Supabase.
@@ -52,16 +54,19 @@ Capas `pages → features → shared → data → core`; solo se depende hacia a
 - **Nunca** subas secretos: `.env` está en `.gitignore`. Solo las variables `PUBLIC_*` llegan al navegador. El API Secret de Cloudinary vive en Supabase Vault, nunca en el código.
 - Commits en español y descriptivos, solo cuando el desarrollador lo pida. Antes: `npm run verify`.
 
-## Estado (25 de noviembre de 2026)
+## Estado (28 de noviembre de 2026)
 
 Hecho y verificado (`npm run verify`: 0 errores, 58 pruebas; recorridos en Chrome a 1440 px y 390 px sin errores de consola):
 - Tienda, inicio de sesión, panel de 4 módulos y página 404, en modo demostración.
 - Migración de Supabase probada en PGlite (permisos, `storefront`, firma de Cloudinary).
 - Segunda ronda de diseño: portada con 3 carátulas, cartelera de categorías, chat de WhatsApp automático, banner, ficha y preguntas de vidrio líquido, franja de contacto negra. La portada antigua guardada (un solo título) se convierte sola en la primera carátula (`mergeSite`).
 
-Pendiente (lo hace el desarrollador):
-1. Crear el proyecto de Supabase y aplicar la migración; crear la cuenta de la dueña y agregarla a `private.admins` (`docs/CONEXION.md`).
-2. Cloudinary: llave propia, secreto en Vault y fila en `private.cloudinary`.
-3. Confirmar los supuestos: país (Guatemala), número de WhatsApp, redes, nombre de la dueña y textos de la página.
-4. Publicar (Cloudflare, Netlify o Vercel) y configurar Site URL y Redirect URLs en Supabase.
-5. El repositorio todavía no tiene git inicializado.
+Conectado y verificado (28 de noviembre de 2026):
+- Supabase: proyecto `probeauty_dev` (ref `igdvnzhbyupxajsgpwrd`). Migraciones con la CLI (`npm run db:push`, `npm run db:status`; ver `docs/CONEXION.md`); las dos están aplicadas. Registro público cerrado. La dueña (`probeautybeauty8@gmail.com`) está en `private.admins`.
+- Cloudinary: nube `valabess`, carpeta `probeauty`, secreto en Vault. Probado de punta a punta en celular: entrar, crear un producto con foto, verlo en la tienda (sin errores de consola).
+- Teclado del celular: las hojas (`Sheet`) ya no devuelven el foco al botón que las abrió en cada tecla (usaban `onClose` como dependencia de un efecto).
+
+Pendiente:
+1. Publicar en Cloudflare Workers con la cuenta de la tienda (`npm run deploy`) y poner esa dirección como Site URL y Redirect URLs en Supabase.
+2. Confirmar los supuestos: número de WhatsApp, redes, nombre de la dueña y textos de la página (los carga la dueña en Configuración).
+3. Después de la construcción: revocar los tokens usados y cambiar el API Secret de Cloudinary y la secret key de Supabase.

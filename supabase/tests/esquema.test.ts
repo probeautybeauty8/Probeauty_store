@@ -35,6 +35,8 @@ const SUPABASE = `
   alter default privileges in schema public grant all on functions to anon, authenticated;
   create schema vault;
   create table vault.decrypted_secrets (name text, decrypted_secret text, created_at timestamptz default now());
+  -- Función que Supabase crea en los proyectos nuevos (aquí, una imitación con la misma firma)
+  create function public.rls_auto_enable() returns void language sql as $$ select $$;
 `;
 
 const ADMIN = '11111111-1111-1111-1111-111111111111';
@@ -323,6 +325,15 @@ describe('firma de Cloudinary', () => {
     const s = await sign({ transformation: 'e_blur:2000' });
     expect(s.params.folder).toBe('probeauty');
     expect(s.params.transformation).toBeUndefined();
+  });
+});
+
+describe('funciones de Supabase', () => {
+  it('nadie de afuera puede llamar a rls_auto_enable()', async () => {
+    for (const role of ['anon', 'authenticated'])
+      expect(await value(`select has_function_privilege('${role}', 'public.rls_auto_enable()', 'execute')`)).toBe(
+        false,
+      );
   });
 });
 

@@ -18,15 +18,19 @@ Lo que se carga en modo demostración no pasa a Supabase: al conectar, la tienda
 
 ### 1.2 Crear las tablas y las reglas
 
-1. Abre **SQL Editor → New query**.
-2. Pega **todo** el archivo `supabase/migrations/20261124000000_esquema_inicial.sql` y presiona **Run**.
-
-Se puede volver a ejecutar sin perder datos. También funciona con la CLI:
+Con la CLI de Supabase (viene en las dependencias del proyecto). Necesita un token personal de la cuenta (supabase.com → tu avatar → **Account preferences → Access Tokens**) en la variable `SUPABASE_ACCESS_TOKEN`; nunca lo guardes en el proyecto.
 
 ```bash
-npx supabase link --project-ref <ref-del-proyecto>
-npx supabase db push
+npx supabase link --project-ref <ref-del-proyecto>   # una sola vez por computadora
+npm run db:push                                     # aplica las migraciones que falten
+npm run db:status                                   # compara las migraciones locales con las de la base
 ```
+
+Supabase guarda qué migraciones ya se aplicaron, así que `db:push` solo corre las nuevas. Cada migración también se puede volver a ejecutar sin perder datos.
+
+Sin la CLI: **SQL Editor → New query**, pega cada archivo de `supabase/migrations/` en orden y presiona **Run**.
+
+> `supabase/config.jsonc` es solo para una base local de pruebas. **No uses `supabase config push`**: subiría esa configuración local (por ejemplo, volvería a abrir el registro público).
 
 ### 1.3 Crear la cuenta de la dueña
 
