@@ -427,6 +427,51 @@ select.input {
     0 4px 10px -4px rgb(70 22 70 / 0.2);
 }
 
+/* Opciones rápidas bajo un campo libre (en lugar de la lista del sistema) */
+.qpicks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 6px;
+  margin-top: 10px;
+}
+
+.qpick {
+  position: relative;
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: var(--r-pill);
+  background: rgb(70 22 70 / 0.06);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink-2);
+  transition:
+    background-color 160ms,
+    color 160ms,
+    scale 120ms;
+}
+
+/* Área táctil de 44 px sin agrandar la cápsula */
+.qpick::before {
+  content: '';
+  position: absolute;
+  inset: -4px -2px;
+}
+
+.qpick[aria-pressed='true'] {
+  background: var(--plum-900);
+  color: #fff;
+}
+
+.qpick:active {
+  scale: 0.97;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .qpick:hover:not([aria-pressed='true']) {
+    background: rgb(70 22 70 / 0.11);
+  }
+}
+
 /* ---------- Listas (productos, categorías, secciones) ---------- */
 .alist {
   overflow: hidden;
@@ -714,9 +759,11 @@ select.input {
   color: var(--lav-600);
 }
 
+/* align-items: start: un campo más alto al lado (p. ej. con opciones rápidas) no estira al vecino */
 .fgrid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
   gap: 14px;
 }
 
@@ -731,22 +778,43 @@ select.input {
   }
 }
 
+/*
+ * Precio: la «Q» y el número comparten la misma celda de una cuadrícula, centrados en el alto del campo.
+ * (Antes la «Q» se centraba en una caja algo más alta que el campo y quedaba más abajo que el número.)
+ */
 .money {
-  position: relative;
-  display: block;
+  display: grid;
+  align-items: center;
+}
+
+.money > * {
+  grid-area: 1 / 1;
 }
 
 .money__sym {
-  position: absolute;
-  left: 15px;
-  top: 50%;
-  transform: translateY(-50%);
+  z-index: 1;
+  justify-self: start;
+  padding-left: 16px;
+  font-size: 16px;
   font-weight: 650;
+  line-height: 1;
   color: var(--ink-3);
+  pointer-events: none;
 }
 
 .money .input {
-  padding-left: 34px;
+  width: 100%;
+  padding-left: 36px;
+  font-variant-numeric: tabular-nums;
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+/* Sin las flechitas del navegador: el teclado numérico del celular o las teclas bastan */
+.money .input::-webkit-outer-spin-button,
+.money .input::-webkit-inner-spin-button {
+  margin: 0;
+  -webkit-appearance: none;
 }
 
 .iconinput {
@@ -1406,4 +1474,479 @@ select.input {
   font-size: 13.5px;
   font-weight: 600;
   color: var(--lav-600);
+}
+
+/* ---------- Lista desplegable propia (Select.tsx) ---------- */
+.sselect {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+}
+
+.sselect__value {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sselect__chev {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  color: var(--plum-900);
+  transition: transform 200ms var(--ease-out);
+}
+
+.sselect[aria-expanded='true'] .sselect__chev {
+  transform: rotate(180deg);
+}
+
+/* Computadora: menú de vidrio bajo el campo */
+.spop {
+  position: fixed;
+  z-index: 120;
+  display: grid;
+  gap: 2px;
+  max-height: 330px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 6px;
+  border-radius: var(--r-md);
+  outline: none;
+  box-shadow: var(--glass-light), var(--shadow-3);
+  transform-origin: 50% 0;
+  animation: pb-spop 170ms var(--ease-out) both;
+}
+
+.spop.is-up {
+  translate: 0 -100%;
+  transform-origin: 50% 100%;
+}
+
+@keyframes pb-spop {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(-4px);
+  }
+}
+
+.spop__opt,
+.ssheet__opt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-radius: 12px;
+  font-size: 15px;
+  color: var(--plum-900);
+  cursor: pointer;
+}
+
+.spop__opt {
+  min-height: 44px;
+  padding: 0 12px;
+}
+
+.spop__opt.is-active {
+  background: rgb(70 22 70 / 0.07);
+}
+
+.spop__opt[aria-selected='true'],
+.ssheet__opt.is-on {
+  font-weight: 650;
+}
+
+.spop__opt svg,
+.ssheet__opt svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  color: var(--lilac-600);
+}
+
+/* Celular: opciones grandes en la hoja */
+.ssheet {
+  display: grid;
+  gap: 4px;
+  padding-bottom: 8px;
+}
+
+.ssheet__opt {
+  width: 100%;
+  min-height: 54px;
+  padding: 0 16px;
+  text-align: left;
+  font-size: 16px;
+  background: rgb(255 255 255 / 0.55);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.9);
+  transition: background-color 160ms;
+}
+
+.ssheet__opt:active {
+  background: rgb(70 22 70 / 0.08);
+}
+
+.ssheet__opt.is-on {
+  background: var(--lilac-200);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spop {
+    animation: none;
+  }
+}
+
+/* ---------- Páginas de productos ---------- */
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 22px;
+}
+
+.pager__num,
+.pager__step {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  height: 44px;
+  padding: 0 6px;
+  border-radius: var(--r-pill);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  color: var(--plum-900);
+  transition:
+    background-color 160ms,
+    color 160ms;
+}
+
+.pager__num:hover,
+.pager__step:not(:disabled):hover {
+  background: rgb(70 22 70 / 0.07);
+}
+
+.pager__num.is-on {
+  background: var(--plum-900);
+  color: #fff;
+}
+
+.pager__step:disabled {
+  opacity: 0.35;
+}
+
+.pager__step svg {
+  width: 20px;
+  height: 20px;
+}
+
+.pager__gap {
+  min-width: 24px;
+  text-align: center;
+  color: var(--ink-3);
+}
+
+.pager__info {
+  margin-top: 10px;
+  text-align: center;
+  font-size: 13.5px;
+  color: var(--ink-3);
+}
+
+/* ---------- Selector de color de los tonos (ShadePicker.tsx) ---------- */
+.colorpick {
+  display: grid;
+  place-items: center;
+  transition: transform 140ms var(--ease-out);
+}
+
+.colorpick:active {
+  transform: scale(0.94);
+}
+
+.colorpick svg {
+  width: 18px;
+  height: 18px;
+  color: rgb(70 22 70 / 0.55);
+  opacity: 0;
+  transition: opacity 160ms;
+}
+
+.colorpick svg.is-light {
+  color: rgb(255 255 255 / 0.8);
+}
+
+.colorpick:hover svg,
+.colorpick:focus-visible svg {
+  opacity: 1;
+}
+
+.cp {
+  display: grid;
+  gap: 22px;
+  padding-bottom: 6px;
+}
+
+.cp__top {
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+}
+
+.cp__preview {
+  flex: none;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  box-shadow:
+    inset 0 0 0 1px rgb(0 0 0 / 0.08),
+    0 0 0 4px #fff,
+    0 0 0 5px var(--line-2),
+    var(--shadow-2);
+  transition: background-color 120ms;
+}
+
+.cp__code {
+  display: grid;
+  flex: 1;
+  gap: 6px;
+  min-width: 0;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.cp__code .input {
+  font-variant-numeric: tabular-nums;
+  text-transform: lowercase;
+}
+
+.cp__drop {
+  flex: none;
+}
+
+.cp__sec {
+  display: grid;
+  gap: 10px;
+}
+
+.cp__h {
+  font-family: var(--font-ui);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.cp__hint {
+  margin-top: -6px;
+  font-size: 13.5px;
+  color: var(--ink-2);
+}
+
+.cp__thumbs {
+  display: flex;
+  gap: 8px;
+}
+
+.cp__thumb {
+  overflow: hidden;
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  box-shadow: 0 0 0 1px var(--line-2);
+  opacity: 0.7;
+}
+
+.cp__thumb.is-on {
+  opacity: 1;
+  box-shadow:
+    0 0 0 2px #fff,
+    0 0 0 4px var(--plum-900);
+}
+
+.cp__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* La foto como gotero: se toca o se arrastra; la lupa sale arriba del dedo */
+.cp__photo {
+  position: relative;
+  overflow: visible;
+  border-radius: var(--r-md);
+  touch-action: none;
+  cursor: crosshair;
+  user-select: none;
+}
+
+.cp__photo img {
+  display: block;
+  width: 100%;
+  max-height: 340px;
+  object-fit: contain;
+  border-radius: var(--r-md);
+  background: var(--lilac-100);
+  -webkit-user-drag: none;
+}
+
+.cp__photo.skeleton {
+  display: block;
+  height: 240px;
+}
+
+.cp__loupe {
+  position: absolute;
+  z-index: 2;
+  width: 64px;
+  height: 64px;
+  margin: -104px 0 0 -32px;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 3px #fff,
+    0 0 0 4px rgb(70 22 70 / 0.25),
+    0 12px 26px -10px rgb(43 10 42 / 0.6);
+  pointer-events: none;
+}
+
+.cp__loupe span {
+  position: absolute;
+  left: 50%;
+  bottom: -30px;
+  padding: 3px 8px;
+  border-radius: var(--r-pill);
+  background: var(--plum-900);
+  color: #fff;
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  translate: -50% 0;
+}
+
+/* Aro en el punto exacto que se mide (con el ratón se ve dónde toma el color) */
+.cp__loupe::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -46px;
+  width: 12px;
+  height: 12px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px rgb(43 10 42 / 0.5);
+  translate: -50% 0;
+}
+
+.cp__fail {
+  margin-top: 8px;
+  font-size: 13.5px;
+  color: var(--danger);
+}
+
+/* Paleta: una fila por familia */
+.cp__group {
+  display: grid;
+  grid-template-columns: 136px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+}
+
+.cp__glabel {
+  font-size: 13.5px;
+  color: var(--ink-2);
+}
+
+.cp__swatches {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.cp__sw {
+  aspect-ratio: 1;
+  min-height: 36px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.1);
+  transition: transform 140ms var(--ease-out);
+}
+
+.cp__sw:active {
+  transform: scale(0.9);
+}
+
+.cp__sw[aria-pressed='true'] {
+  box-shadow:
+    inset 0 0 0 1px rgb(0 0 0 / 0.1),
+    0 0 0 2px #fff,
+    0 0 0 4px var(--plum-900);
+}
+
+/* Ajuste fino: cuadro de intensidad y luz + barra de matiz, cómodos con el dedo */
+.cp__sv {
+  position: relative;
+  height: 180px;
+  border-radius: var(--r-md);
+  touch-action: none;
+  cursor: crosshair;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.08);
+}
+
+.cp__hue {
+  position: relative;
+  height: 28px;
+  margin-block: 8px;
+  border-radius: var(--r-pill);
+  background: linear-gradient(to right, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00);
+  touch-action: none;
+  cursor: pointer;
+}
+
+.cp__hue::before {
+  /* área táctil de 44 px aunque la barra mida 28 */
+  content: '';
+  position: absolute;
+  inset: -8px 0;
+}
+
+.cp__knob {
+  position: absolute;
+  top: 50%;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 3px #fff,
+    0 4px 12px rgb(43 10 42 / 0.45);
+  translate: -50% -50%;
+  pointer-events: none;
+}
+
+.cp__sv .cp__knob {
+  top: auto;
+}
+
+.cp__sv:focus-visible,
+.cp__hue:focus-visible {
+  outline: 3px solid var(--lav-500);
+  outline-offset: 3px;
+}
+
+.cp__foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+@media (max-width: 759px) {
+  .cp__group {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+
+  .cp__foot .btn {
+    flex: 1;
+  }
 }

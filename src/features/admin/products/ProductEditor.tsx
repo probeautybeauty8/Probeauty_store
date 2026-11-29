@@ -8,6 +8,9 @@ import { toast, toastError } from '@/shared/ui/Toast';
 import { FINISHES, SKINS } from '@/features/admin/products/product-form';
 import { Card, Field, MoneyInput, SwitchRow, TextArea, TextInput, useConfirm } from '@/features/admin/shared/controls';
 import { deleteProduct, saveProduct } from '@/features/admin/shared/queries';
+import { ShadeSwatch } from '@/features/admin/products/ShadePicker';
+import { Select } from '@/features/admin/shared/Select';
+import { QuickPicks } from '@/features/admin/shared/QuickPicks';
 import { ImageUploader } from '@/features/admin/shared/uploaders';
 
 export function ProductEditor({
@@ -132,18 +135,15 @@ export function ProductEditor({
                   />
                 </Field>
                 <Field label="Categoría">
-                  <select
-                    className="input"
+                  <Select
+                    label="Categoría"
                     value={p.categoryId ?? ''}
-                    onChange={(e) => set('categoryId', e.target.value || null)}
-                  >
-                    <option value="">Sin categoría</option>
-                    {categories.map((c) => (
-                      <option key={c.id} value={c.id}>
-                        {c.name}
-                      </option>
-                    ))}
-                  </select>
+                    onChange={(v) => set('categoryId', v || null)}
+                    options={[
+                      { value: '', label: 'Sin categoría' },
+                      ...categories.map((c) => ({ value: c.id, label: c.name })),
+                    ]}
+                  />
                 </Field>
               </div>
               <Field label="Descripción" hint="Se muestra debajo del nombre en la ficha del producto.">
@@ -179,19 +179,17 @@ export function ProductEditor({
               <div className="shades-ed">
                 {p.shades.map((s, i) => (
                   <div className="shades-ed__row" key={i}>
-                    <label className="colorpick" style={{ background: s.hex }}>
-                      <span className="sr-only">Color del tono {i + 1}</span>
-                      <input
-                        type="color"
-                        value={s.hex}
-                        onChange={(e) =>
-                          set(
-                            'shades',
-                            p.shades.map((x, k) => (k === i ? { ...x, hex: e.target.value } : x)),
-                          )
-                        }
-                      />
-                    </label>
+                    <ShadeSwatch
+                      hex={s.hex}
+                      index={i}
+                      images={p.images}
+                      onChange={(hex) =>
+                        set(
+                          'shades',
+                          p.shades.map((x, k) => (k === i ? { ...x, hex } : x)),
+                        )
+                      }
+                    />
                     <TextInput
                       value={s.name}
                       onChange={(e) =>
@@ -239,25 +237,39 @@ export function ProductEditor({
                     maxLength={40}
                   />
                 </Field>
-                <Field label="Acabado">
-                  <TextInput
+                <div>
+                  <Field label="Acabado">
+                    <TextInput
+                      value={p.finish}
+                      onChange={(e) => set('finish', e.target.value)}
+                      placeholder="Ej. Mate"
+                      maxLength={40}
+                    />
+                  </Field>
+                  <QuickPicks
+                    label="Acabados comunes"
+                    options={FINISHES}
                     value={p.finish}
-                    onChange={(e) => set('finish', e.target.value)}
-                    placeholder="Ej. Mate"
-                    list="pb-acabados"
-                    maxLength={40}
+                    onPick={(v) => set('finish', v)}
+                  />
+                </div>
+              </div>
+              <div>
+                <Field label="Tipo de piel">
+                  <TextInput
+                    value={p.skinType}
+                    onChange={(e) => set('skinType', e.target.value)}
+                    placeholder="Ej. Todo tipo de piel"
+                    maxLength={60}
                   />
                 </Field>
-              </div>
-              <Field label="Tipo de piel">
-                <TextInput
+                <QuickPicks
+                  label="Tipos de piel comunes"
+                  options={SKINS}
                   value={p.skinType}
-                  onChange={(e) => set('skinType', e.target.value)}
-                  placeholder="Ej. Todo tipo de piel"
-                  list="pb-pieles"
-                  maxLength={60}
+                  onPick={(v) => set('skinType', v)}
                 />
-              </Field>
+              </div>
               <Field label="Beneficios o ingredientes">
                 <TextArea
                   value={p.benefits}
@@ -276,16 +288,6 @@ export function ProductEditor({
                   maxLength={600}
                 />
               </Field>
-              <datalist id="pb-acabados">
-                {FINISHES.map((f) => (
-                  <option key={f} value={f} />
-                ))}
-              </datalist>
-              <datalist id="pb-pieles">
-                {SKINS.map((f) => (
-                  <option key={f} value={f} />
-                ))}
-              </datalist>
             </Card>
 
             <Card title="Cantidad">

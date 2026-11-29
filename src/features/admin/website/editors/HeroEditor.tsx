@@ -5,6 +5,7 @@
 import { BLANK_SLIDE, MAX_SLIDES, SLIDE_STYLES, SLIDE_TARGETS } from '@/core/site';
 import type { SiteSections, Slide, SlideStyle, SlideTarget } from '@/core/types';
 import { Card, Field, TextArea, TextInput, cx } from '@/features/admin/shared/controls';
+import { Select } from '@/features/admin/shared/Select';
 import { MediaField } from '@/features/admin/shared/uploaders';
 import { ListEditor } from '@/features/admin/website/ListEditor';
 import { EMPH, TOKENS, TitleField } from '@/features/admin/website/editors/fields';
@@ -103,17 +104,12 @@ function SlideFields({
           />
         </Field>
         <Field label="El botón lleva a">
-          <select
-            className="input"
+          <Select
+            label="El botón lleva a"
             value={slide.ctaTarget}
-            onChange={(e) => set({ ctaTarget: e.target.value as SlideTarget })}
-          >
-            {SLIDE_TARGETS.map((t) => (
-              <option key={t.id} value={t.id}>
-                {t.label}
-              </option>
-            ))}
-          </select>
+            onChange={(v) => set({ ctaTarget: v as SlideTarget })}
+            options={SLIDE_TARGETS.map((t) => ({ value: t.id, label: t.label }))}
+          />
         </Field>
       </div>
       <Field

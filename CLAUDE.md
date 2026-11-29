@@ -38,10 +38,12 @@ Capas `pages → features → shared → data → core`; solo se depende hacia a
 
 - `src/core/`: dominio puro (tipos, validación, bolsa, formato, WhatsApp, secciones de fábrica). Sin React ni navegador.
 - `src/data/`: contrato `Repository` con dos motores (`demo/` en IndexedDB y `supabase/`), medios (WebP 1800 px, subida firmada a Cloudinary, `cdn()`), y `storefront-cache.ts` (copia local de la tienda y la marca de logo propio).
-- `src/shared/`: logo (`brand/`) y componentes comunes (`ui/`: Sheet, Toast, Media, íconos).
+- `src/shared/`: logo (`brand/`) y componentes comunes (`ui/`: Sheet, Toast, Media, íconos). `Sheet` bloquea el desplazamiento con un contador compartido (hojas una encima de otra) y solo la de arriba responde a Esc.
 - `src/features/storefront|auth|admin/`: la tienda, el inicio de sesión y el panel.
 - `src/styles/foundation|components|surfaces/`: tokens y base (`.glass`, `.liquid`), piezas compartidas, una hoja por página. La tienda tiene una hoja por sección en `surfaces/store/`, importadas en orden en `index.astro`. Las páginas importan `Base.astro` primero y su CSS después.
 - Portada: `features/storefront/sections/Hero.tsx` + `sections/hero/` (fondos, medios, vitrina, `useAutoplay`, `useSwipe`). Editor en `features/admin/website/editors/HeroEditor.tsx`; banner en `editors/BannerEditor.tsx`.
+- Panel: listas propias en lugar de las del sistema (`admin/shared/Select.tsx`: menú en computadora, hoja en celular; `QuickPicks.tsx`: opciones rápidas bajo un campo libre). Sin `<select>` ni `<datalist>` nativos. Color de los tonos: `admin/products/ShadePicker.tsx` (gotero sobre la foto, paleta de maquillaje, cuadro y barra de matiz) con la lógica en `core/color.ts`. Productos de 15 en 15.
+- Cambios en vivo: `data/notify.ts` avisa a las pestañas abiertas (BroadcastChannel `probeauty`) cuando se guarda algo; la tienda recarga sus datos con ese aviso, al volver con «atrás» y al regresar a la pestaña.
 - `supabase/migrations/`: tablas, RLS y funciones (`storefront`, `soy_admin`, `reorder_categories`, `cloudinary_signature`). `supabase/tests/` las corre en PGlite.
 
 ## Reglas al cambiar código
@@ -56,7 +58,7 @@ Capas `pages → features → shared → data → core`; solo se depende hacia a
 
 ## Estado (28 de noviembre de 2026)
 
-Hecho y verificado (`npm run verify`: 0 errores, 58 pruebas; recorridos en Chrome a 1440 px y 390 px sin errores de consola):
+Hecho y verificado (`npm run verify`: 0 errores, 66 pruebas; recorridos en Chrome a 1440 px y 390 px sin errores de consola):
 - Tienda, inicio de sesión, panel de 4 módulos y página 404, en modo demostración.
 - Migración de Supabase probada en PGlite (permisos, `storefront`, firma de Cloudinary).
 - Segunda ronda de diseño: portada con 3 carátulas, cartelera de categorías, chat de WhatsApp automático, banner, ficha y preguntas de vidrio líquido, franja de contacto negra. La portada antigua guardada (un solo título) se convierte sola en la primera carátula (`mergeSite`).
@@ -73,6 +75,12 @@ Tercera ronda (29 de noviembre de 2026):
 - Tarjetas de producto y bolsa de vidrio líquido; botones `.btn--glass` y filtros de la tienda también. «Conóceme» de borde a borde con esquinas rectas. Inicio de sesión dividido con panel de frases (`auth/LoginShowcase.tsx`). Animaciones al desplazarse en `surfaces/store/motion.css`.
 - La conversación del teléfono vuelve a empezar al regresar con «atrás» (`pageshow` con bfcache).
 - Datos de prueba en Supabase: 5 categorías y 15 productos con fotos CC0 (StockSnap vía Openverse) en Cloudinary; contactos de su Instagram (WhatsApp 36220244, @pro.beautygt, TikTok @pro.beautgt).
+
+Cuarta ronda (29 de noviembre de 2026):
+- Panel: productos de 15 en 15, la «Q» del precio alineada con el número, listas desplegables y opciones con el estilo de Pro Beauty (nada de la ventanita de Android), selector de color con gotero (sobre la foto del producto en cualquier equipo; el de pantalla solo en Chrome y Edge de computadora) y paleta de maquillaje.
+- Desplazamiento trabado: al cerrar una hoja encima de otra, la de abajo ya no deja la página sin poder desplazarse.
+- Categorías nuevas: la tienda abierta en otra pestaña se actualiza sola.
+- Video: en la escena de WhatsApp, «Envíos a toda Guatemala» es una cápsula debajo del título (ya no se encima en 9:16). Subido de nuevo a Cloudinary.
 
 Pendiente:
 1. Cambiar los productos de prueba por los reales (fotos y precios) y confirmar los textos de la página.

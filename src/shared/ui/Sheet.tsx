@@ -26,6 +26,24 @@ interface Props {
 
 const EXIT_MS = 340;
 
+/*
+ * Bloqueo del desplazamiento compartido por todas las hojas. Antes cada hoja guardaba el estado anterior
+ * y lo restauraba al cerrarse: con dos abiertas (el editor y «¿Salir sin guardar?») que se cerraban en otro
+ * orden, la última restauraba «bloqueado» y el panel se quedaba trabado hasta recargar. Ahora la página se
+ * desbloquea solo cuando se cierra la última hoja abierta. La pila dice cuál está encima (Esc y Tab son suyos).
+ */
+let locks = 0;
+const stack: object[] = [];
+
+function lockScroll(): void {
+  if (locks++ === 0) document.documentElement.style.overflow = 'hidden';
+}
+
+function unlockScroll(): void {
+  locks = Math.max(0, locks - 1);
+  if (locks === 0) document.documentElement.style.overflow = '';
+}
+
 export function Sheet({
   open,
   onClose,
@@ -67,10 +85,11 @@ export function Sheet({
   // Bloquear el scroll de la página, Esc para cerrar y foco dentro
   useEffect(() => {
     if (!mounted) return;
-    const html = document.documentElement;
-    const prev = html.style.overflow;
-    html.style.overflow = 'hidden';
+    const me = {};
+    stack.push(me);
+    lockScroll();
     const onKey = (e: KeyboardEvent) => {
+      if (stack[stack.length - 1] !== me) return; // solo la hoja de encima responde
       if (e.key === 'Escape') onCloseRef.current();
       if (e.key === 'Tab' && panel.current) {
         const f = panel.current.querySelectorAll<HTMLElement>(
@@ -90,7 +109,9 @@ export function Sheet({
     };
     document.addEventListener('keydown', onKey);
     return () => {
-      html.style.overflow = prev;
+      const at = stack.indexOf(me);
+      if (at >= 0) stack.splice(at, 1);
+      unlockScroll();
       document.removeEventListener('keydown', onKey);
       returnFocus.current?.focus?.();
     };

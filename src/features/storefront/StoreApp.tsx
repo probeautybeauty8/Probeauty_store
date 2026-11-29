@@ -74,6 +74,17 @@ export default function StoreApp() {
     }
     const onVisible = () => document.visibilityState === 'visible' && void load();
     document.addEventListener('visibilitychange', onVisible);
+    // Al volver con «atrás» el navegador puede mostrar la página congelada (bfcache) con datos viejos;
+    // al volver a la ventana también se pone al día (como mucho una vez cada 10 s).
+    let lastFocus = 0;
+    const onShow = (e: PageTransitionEvent) => e.persisted && void load();
+    const onFocus = () => {
+      if (Date.now() - lastFocus < 10_000) return;
+      lastFocus = Date.now();
+      void load();
+    };
+    addEventListener('pageshow', onShow);
+    addEventListener('focus', onFocus);
     const onMessage = (e: MessageEvent) => {
       if (e.origin !== location.origin || !e.data || typeof e.data !== 'object') return;
       const msg = e.data as { type?: string; site?: Site; brand?: Brand };
@@ -93,6 +104,8 @@ export default function StoreApp() {
     return () => {
       channel?.close();
       document.removeEventListener('visibilitychange', onVisible);
+      removeEventListener('pageshow', onShow);
+      removeEventListener('focus', onFocus);
       removeEventListener('message', onMessage);
     };
   }, [load]);

@@ -6,6 +6,7 @@ import type { Brand, CategoryInput, Site, Storefront } from '@/core/types';
 import { cleanCategory, cleanContacts, cleanProduct } from '@/core/validation';
 import { cloudinaryUpload, type SignedUpload } from '@/data/media/cloudinary';
 import { compressImage, MAX_SIDE, validateFile } from '@/data/media/images';
+import { withStoreNotice } from '@/data/notify';
 import type { Repository } from '@/data/repository';
 import {
   type CategoryRow,
@@ -48,7 +49,7 @@ export function createSupabaseRepository(url: string, key: string): Repository {
     return data === true;
   }
 
-  return {
+  const repo: Repository = {
     mode: 'supabase',
 
     async storefront(): Promise<Storefront> {
@@ -175,4 +176,14 @@ export function createSupabaseRepository(url: string, key: string): Repository {
       return cloudinaryUpload(body, signed, kind, onProgress);
     },
   };
+  // Cada cambio guardado avisa a la tienda abierta en este navegador (se actualiza sin recargar)
+  return withStoreNotice(repo, [
+    'saveProduct',
+    'deleteProduct',
+    'saveCategory',
+    'deleteCategory',
+    'reorderCategories',
+    'saveBrand',
+    'saveSite',
+  ]);
 }

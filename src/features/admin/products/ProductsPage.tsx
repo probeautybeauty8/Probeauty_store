@@ -1,6 +1,6 @@
-/** Módulo 1 · Productos: lista con buscador y filtros, y acceso al editor. */
-import { useMemo, useState } from 'react';
-import { ChevronRight, Package, Plus, Search } from 'lucide-react';
+/** Módulo 1 · Productos: lista con buscador, filtros y páginas de 15, y acceso al editor. */
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { ChevronLeft, ChevronRight, Package, Plus, Search } from 'lucide-react';
 import { money, plural } from '@/core/format';
 import type { Product, ProductInput } from '@/core/types';
 import { NoPhoto } from '@/shared/brand/NoPhoto';
@@ -9,7 +9,25 @@ import { toast, toastError } from '@/shared/ui/Toast';
 import { ProductEditor } from '@/features/admin/products/ProductEditor';
 import { emptyProduct, toInput } from '@/features/admin/products/product-form';
 import { cx, Empty, PageHead, RowSkeleton, Switch } from '@/features/admin/shared/controls';
+import { Select } from '@/features/admin/shared/Select';
 import { saveProduct, useCategories, useProducts } from '@/features/admin/shared/queries';
+
+/** Productos por página. */
+const PAGE = 15;
+
+/** Números de página a mostrar: todos si son pocos; si no, la primera, la última y las vecinas (… en medio). */
+function pageNumbers(count: number, current: number): (number | null)[] {
+  if (count <= 7) return [...Array(count).keys()];
+  const keep = new Set([0, count - 1, current - 1, current, current + 1].filter((n) => n >= 0 && n < count));
+  const out: (number | null)[] = [];
+  [...keep]
+    .sort((a, b) => a - b)
+    .forEach((n, i, arr) => {
+      if (i > 0 && n - (arr[i - 1] ?? n) > 1) out.push(null);
+      out.push(n);
+    });
+  return out;
+}
 
 export default function ProductsPage() {
   const products = useProducts();
@@ -18,6 +36,10 @@ export default function ProductsPage() {
   const [cat, setCat] = useState('');
   const [status, setStatus] = useState<'todos' | 'publicados' | 'ocultos'>('todos');
   const [editing, setEditing] = useState<ProductInput | null>(null);
+  const [page, setPage] = useState(0);
+  const top = useRef<HTMLDivElement>(null);
+  // Al buscar o filtrar se vuelve a la primera página
+  useEffect(() => setPage(0), [q, cat, status]);
   const names = useMemo(() => new Map((categories.data ?? []).map((c) => [c.id, c.name])), [categories.data]);
 
   const list = useMemo(() => {
@@ -33,6 +55,14 @@ export default function ProductsPage() {
       return words.every((w) => hay.includes(w));
     });
   }, [products.data, q, cat, status, names]);
+
+  const pages = Math.max(1, Math.ceil(list.length / PAGE));
+  const current = Math.min(page, pages - 1);
+  const shown = list.slice(current * PAGE, current * PAGE + PAGE);
+  const goTo = (n: number) => {
+    setPage(n);
+    top.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
 
   const all = products.data ?? [];
   const published = all.filter((p) => p.published).length;
@@ -59,7 +89,7 @@ export default function ProductsPage() {
           </button>
         }
       />
-      <div className="toolbar">
+      <div className="toolbar" ref={top}>
         <label className="tsearch">
           <Search aria-hidden="true" />
           <span className="sr-only">Buscar producto</span>
@@ -70,15 +100,17 @@ export default function ProductsPage() {
             placeholder="Buscar por nombre o marca"
           />
         </label>
-        <select className="input tselect" value={cat} onChange={(e) => setCat(e.target.value)} aria-label="Categoría">
-          <option value="">Todas las categorías</option>
-          {(categories.data ?? []).map((c) => (
-            <option key={c.id} value={c.id}>
-              {c.name}
-            </option>
-          ))}
-          <option value="sin">Sin categoría</option>
-        </select>
+        <Select
+          className="tselect"
+          label="Categoría"
+          value={cat}
+          onChange={setCat}
+          options={[
+            { value: '', label: 'Todas las categorías' },
+            ...(categories.data ?? []).map((c) => ({ value: c.id, label: c.name })),
+            { value: 'sin', label: 'Sin categoría' },
+          ]}
+        />
         <div className="seg" role="radiogroup" aria-label="Estado">
           {(['todos', 'publicados', 'ocultos'] as const).map((s) => (
             <button
@@ -122,52 +154,99 @@ export default function ProductsPage() {
       ) : !list.length ? (
         <Empty icon={<Search />} title="Sin resultados" text="Prueba con otra palabra o quita los filtros." />
       ) : (
-        <div className="alist">
-          {list.map((p) => (
-            <div key={p.id} className={cx('arow', !p.published && 'is-off')}>
+        <>
+          <div className="alist">
+            {shown.map((p) => (
+              <div key={p.id} className={cx('arow', !p.published && 'is-off')}>
+                <button
+                  type="button"
+                  className="arow__hit"
+                  onClick={() => setEditing(toInput(p))}
+                  aria-label={`Editar ${p.name}`}
+                />
+                <span className="arow__thumb">
+                  {p.images[0] ? <MediaImg src={p.images[0]} alt="" width={160} /> : <NoPhoto />}
+                </span>
+                <span className="arow__main">
+                  <span className="arow__title">{p.name}</span>
+                  <span className="arow__meta">
+                    {[
+                      names.get(p.categoryId ?? '') ?? 'Sin categoría',
+                      p.price === null ? 'Precio por confirmar' : money(p.price),
+                      p.shades.length ? plural(p.shades.length, 'tono', 'tonos') : '',
+                      p.showQuantity ? `${p.stock ?? 0} disponibles` : '',
+                    ]
+                      .filter(Boolean)
+                      .join(' · ')}
+                  </span>
+                  <span className="arow__chips">
+                    {p.isNew ? <span className="achip achip--lav">Nuevo</span> : null}
+                    {p.isFeatured ? <span className="achip achip--plum">Favorito</span> : null}
+                    {!p.published ? <span className="achip">Oculto</span> : null}
+                    {p.images.length ? (
+                      <span className="achip achip--ghost">{plural(p.images.length, 'foto', 'fotos')}</span>
+                    ) : (
+                      <span className="achip achip--warn">Sin fotos</span>
+                    )}
+                  </span>
+                </span>
+                <span className="arow__end">
+                  <Switch
+                    checked={p.published}
+                    onChange={(v) => void togglePublished(p, v)}
+                    label={`Publicar ${p.name}`}
+                  />
+                  <ChevronRight className="arow__chev" aria-hidden="true" />
+                </span>
+              </div>
+            ))}
+          </div>
+          {pages > 1 ? (
+            <nav className="pager" aria-label="Páginas de productos">
               <button
                 type="button"
-                className="arow__hit"
-                onClick={() => setEditing(toInput(p))}
-                aria-label={`Editar ${p.name}`}
-              />
-              <span className="arow__thumb">
-                {p.images[0] ? <MediaImg src={p.images[0]} alt="" width={160} /> : <NoPhoto />}
-              </span>
-              <span className="arow__main">
-                <span className="arow__title">{p.name}</span>
-                <span className="arow__meta">
-                  {[
-                    names.get(p.categoryId ?? '') ?? 'Sin categoría',
-                    p.price === null ? 'Precio por confirmar' : money(p.price),
-                    p.shades.length ? plural(p.shades.length, 'tono', 'tonos') : '',
-                    p.showQuantity ? `${p.stock ?? 0} disponibles` : '',
-                  ]
-                    .filter(Boolean)
-                    .join(' · ')}
-                </span>
-                <span className="arow__chips">
-                  {p.isNew ? <span className="achip achip--lav">Nuevo</span> : null}
-                  {p.isFeatured ? <span className="achip achip--plum">Favorito</span> : null}
-                  {!p.published ? <span className="achip">Oculto</span> : null}
-                  {p.images.length ? (
-                    <span className="achip achip--ghost">{plural(p.images.length, 'foto', 'fotos')}</span>
-                  ) : (
-                    <span className="achip achip--warn">Sin fotos</span>
-                  )}
-                </span>
-              </span>
-              <span className="arow__end">
-                <Switch
-                  checked={p.published}
-                  onChange={(v) => void togglePublished(p, v)}
-                  label={`Publicar ${p.name}`}
-                />
-                <ChevronRight className="arow__chev" aria-hidden="true" />
-              </span>
-            </div>
-          ))}
-        </div>
+                className="pager__step"
+                onClick={() => goTo(current - 1)}
+                disabled={current === 0}
+                aria-label="Página anterior"
+              >
+                <ChevronLeft />
+              </button>
+              {pageNumbers(pages, current).map((n, i) =>
+                n === null ? (
+                  <span key={`gap-${i}`} className="pager__gap" aria-hidden="true">
+                    …
+                  </span>
+                ) : (
+                  <button
+                    key={n}
+                    type="button"
+                    className={cx('pager__num', n === current && 'is-on')}
+                    onClick={() => goTo(n)}
+                    aria-current={n === current ? 'page' : undefined}
+                    aria-label={`Página ${n + 1}`}
+                  >
+                    {n + 1}
+                  </button>
+                ),
+              )}
+              <button
+                type="button"
+                className="pager__step"
+                onClick={() => goTo(current + 1)}
+                disabled={current === pages - 1}
+                aria-label="Página siguiente"
+              >
+                <ChevronRight />
+              </button>
+            </nav>
+          ) : null}
+          <p className="pager__info num">
+            {list.length > PAGE
+              ? `${current * PAGE + 1}–${Math.min(list.length, (current + 1) * PAGE)} de ${list.length} productos`
+              : plural(list.length, 'producto', 'productos')}
+          </p>
+        </>
       )}
 
       <ProductEditor value={editing} categories={categories.data ?? []} onClose={() => setEditing(null)} />

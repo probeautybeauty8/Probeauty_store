@@ -231,6 +231,10 @@ Con «reducir transparencia» o «más contraste», los dos vidrios se vuelven b
 - **Conóceme:** la foto ocupa el lado izquierdo desde la orilla de la pantalla hasta el texto, con esquinas rectas; se descubre desde la orilla al desplazarse.
 - **Inicio de sesión:** dos partes. A la izquierda logo y formulario; a la derecha un panel ciruela con las flores encendidas en lila, destellos, un brillo de polvera, los labios con su beso y frases dedicadas a la dueña con barras de avance (pausa con el mouse; tocar una barra salta a esa frase).
 - **Movimiento al desplazarse** (`motion.css`, CSS ligado al desplazamiento): títulos palabra por palabra, carriles y cuadrícula escalonados, la portada se aleja al bajar, categorías que entran deslizándose sin perder su inclinación, el iPhone sube con un leve giro. Sin soporte o con «reducir movimiento», todo quieto y visible.
+- **Listas desplegables del panel:** nunca la del sistema. En computadora, un menú de vidrio claro que nace del campo (se abre hacia arriba si no cabe); en el celular, una hoja con opciones grandes de 54 px. La opción elegida va en negrita con una palomita lila.
+- **Opciones rápidas:** cápsulas de 36 px (44 px táctiles) bajo un campo libre, ciruela al 6 %; la elegida se rellena en ciruela con texto blanco. Tocarla otra vez la quita.
+- **Selector de color del tono:** hoja «Color del tono» con muestra y código, gotero sobre la foto del producto (lupa de 64 px encima del dedo, con el código y un aro en el punto exacto), paleta de maquillaje en seis familias (Nudes, Rosas, Rojos y vinos, Corales y duraznos, Lilas y malvas, Cafés y básicos) y, para afinar, cuadro de saturación y barra de matiz.
+- **Paginación:** números en píldora (el actual en ciruela), flechas de 44 px y «1–15 de 16 productos» debajo.
 
 ## Shapes
 
