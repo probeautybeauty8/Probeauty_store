@@ -23,13 +23,20 @@ function autoPoster(url: string): string {
 
 const hasMedia = (m: Media) => m.type !== 'none' && !!m.url;
 
+/** Fundido en curso de cada video: uno nuevo cancela al anterior (si no, se pelean por el volumen). */
+const fades = new WeakMap<HTMLVideoElement, number>();
+
 /** Lleva el volumen a `to` en `ms` (sin saltos); luego llama a `done`. */
 function fadeVolume(v: HTMLVideoElement, to: number, ms: number, done?: () => void) {
+  const id = (fades.get(v) ?? 0) + 1;
+  fades.set(v, id);
   const from = v.volume;
   const t0 = performance.now();
   const step = (now: number) => {
-    const k = Math.min(1, (now - t0) / ms);
-    v.volume = from + (to - from) * (1 - (1 - k) ** 3);
+    if (fades.get(v) !== id) return;
+    // El reloj del cuadro puede ser anterior a t0: k siempre entre 0 y 1, y el volumen también
+    const k = Math.min(1, Math.max(0, (now - t0) / ms));
+    v.volume = Math.min(1, Math.max(0, from + (to - from) * (1 - (1 - k) ** 3)));
     if (k < 1) requestAnimationFrame(step);
     else done?.();
   };
@@ -251,7 +258,7 @@ function ReelVideo({ media, sound, label }: { media: Media; sound: boolean; labe
         >
           {muted ? <VolumeX /> : <Volume2 />}
           <span className="reel__sound-text" aria-hidden="true">
-            Activar sonido
+            <span>Activar sonido</span>
           </span>
         </button>
       )}

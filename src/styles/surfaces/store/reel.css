@@ -89,6 +89,12 @@
     margin 520ms var(--ease-out);
 }
 
+/* El texto va en un elemento interno que puede encogerse a 0 (si no, la columna guarda su ancho) */
+.reel__sound-text > span {
+  min-width: 0;
+  overflow: hidden;
+}
+
 .reel__sound.is-asking .reel__sound-text {
   grid-template-columns: 1fr;
   margin-left: 8px;
