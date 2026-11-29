@@ -16,6 +16,7 @@ import {
   productFromRow,
   productToRow,
 } from '@/data/supabase/mappers';
+import { type StorefrontRaw, storefrontFromRaw } from '@/data/supabase/storefront-raw';
 
 /** Traduce los errores más comunes de Supabase a mensajes claros. */
 function explain(error: { message?: string; code?: string } | null): Error {
@@ -62,18 +63,7 @@ export function createSupabaseRepository(url: string, key: string): Repository {
     mode: 'supabase',
 
     async storefront(): Promise<Storefront> {
-      const data = must(await sb.rpc('storefront')) as {
-        brand: unknown;
-        site: unknown;
-        categories: CategoryRow[];
-        products: ProductRow[];
-      };
-      return {
-        brand: mergeBrand(data.brand),
-        site: mergeSite(data.site),
-        categories: (data.categories ?? []).map(categoryFromRow),
-        products: (data.products ?? []).map(productFromRow),
-      };
+      return storefrontFromRaw(must(await sb.rpc('storefront')) as StorefrontRaw);
     },
 
     async session() {
@@ -92,7 +82,7 @@ export function createSupabaseRepository(url: string, key: string): Repository {
       if (error) throw explain(error);
       if (!(await isAdmin())) {
         await sb.auth.signOut();
-        throw new Error('Esta cuenta no tiene acceso al panel.');
+        throw new Error('Esta cuenta no tiene acceso.');
       }
       return { email: data.user?.email ?? email.trim() };
     },
@@ -132,7 +122,7 @@ export function createSupabaseRepository(url: string, key: string): Repository {
       if (error) throw explain(error);
       if (!(await isAdmin())) {
         await sb.auth.signOut();
-        throw new Error('Esta cuenta no tiene acceso al panel.');
+        throw new Error('Esta cuenta no tiene acceso.');
       }
       return { email };
     },

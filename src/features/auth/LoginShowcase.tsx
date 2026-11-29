@@ -1,35 +1,21 @@
 /**
- * Panel del inicio de sesión: frases dedicadas a la dueña sobre un fondo ciruela con las flores de la
- * escena encendidas en lila, destellos y un brillo que cruza como en un espejo de polvera.
+ * Panel del inicio de sesión (computadora): frases generales de Pro Beauty sobre un fondo ciruela con las
+ * flores de la escena encendidas en lila, destellos y un brillo que cruza como en un espejo de polvera.
  *  - Las frases pasan solas; cada barra de abajo se llena con el tiempo (CSS) y al llenarse pasa a la siguiente.
  *  - Se pausan con el mouse o el foco encima; tocar una barra salta a esa frase y detiene el avance solo.
- *  - Con «reducir movimiento» no avanzan solas: queda la primera y se cambian tocando las barras.
+ *  - Con mouse: una luz sigue al cursor y las capas (flores, destellos, labios) se mueven a distinta
+ *    profundidad. Con «reducir movimiento» todo queda quieto y las frases se cambian tocando las barras.
+ *  - Los textos no dicen qué se hace adentro: son frases de la marca.
  */
-import { useState, type CSSProperties } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type RefObject } from 'react';
 import { Emph } from '@/shared/ui/Emph';
 import { FloralScene } from '@/features/auth/FloralScene';
 
 const PHRASES = [
-  {
-    label: 'Tienda',
-    title: 'Tu tienda, *siempre* lista para enamorar.',
-    text: 'Lo que cambias aquí se ve en tu página en cuanto guardas.',
-  },
-  {
-    label: 'Clientas',
-    title: 'Cada pedido llega con su *tono* y su nombre.',
-    text: 'Arman su bolsa y te la mandan por WhatsApp, lista para responder.',
-  },
-  {
-    label: 'Productos',
-    title: 'Sube un producto en *segundos*.',
-    text: 'Desde tu celular: fotos, precio y tonos. Solo el nombre es obligatorio.',
-  },
-  {
-    label: 'Estilo',
-    title: 'Maquillaje 100 % *original*, elegido por ti.',
-    text: 'Tu logo, tus fotos y tus colores en cada rincón de la tienda.',
-  },
+  { title: 'Tu brillo empieza *aquí*.', text: 'Qué alegría tenerte de vuelta en Pro Beauty.' },
+  { title: 'Belleza que se *siente*.', text: 'Cada tono, elegido con cariño.' },
+  { title: 'Hoy también *brillas*.', text: 'Un toque de color lo cambia todo.' },
+  { title: 'Lo bonito se *comparte*.', text: 'Gracias por ser parte de Pro Beauty.' },
 ];
 
 /** Destellos: posición y ritmo fijos (no cambian entre visitas). */
@@ -42,52 +28,87 @@ const SPARKS = [
   { x: 30, y: 84, s: 14, d: 1.2 },
 ];
 
+/** La luz y la profundidad siguen al cursor (en toda la página, para que el panel responda desde el formulario). */
+function usePointerDepth(ref: RefObject<HTMLElement | null>) {
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (!matchMedia('(pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let frame = 0;
+    let x = 0.5;
+    let y = 0.4;
+    const onMove = (e: PointerEvent) => {
+      const r = el.getBoundingClientRect();
+      x = Math.min(1.2, Math.max(-0.2, (e.clientX - r.left) / r.width));
+      y = Math.min(1.2, Math.max(-0.2, (e.clientY - r.top) / r.height));
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        el.style.setProperty('--mx', x.toFixed(3));
+        el.style.setProperty('--my', y.toFixed(3));
+      });
+    };
+    addEventListener('pointermove', onMove, { passive: true });
+    return () => {
+      removeEventListener('pointermove', onMove);
+      cancelAnimationFrame(frame);
+    };
+  }, [ref]);
+}
+
 export function LoginShowcase() {
   const [index, setIndex] = useState(0);
   const [auto, setAuto] = useState(true);
   const phrase = PHRASES[index] ?? PHRASES[0]!;
+  const ref = useRef<HTMLElement>(null);
+  usePointerDepth(ref);
 
   return (
-    <section className="show" aria-label="Pro Beauty">
+    <section ref={ref} className="show" aria-label="Pro Beauty">
       <div className="show__flora" aria-hidden="true">
         <FloralScene />
       </div>
       <div className="show__aura" aria-hidden="true" />
+      <div className="show__light" aria-hidden="true" />
       <div className="show__gloss" aria-hidden="true" />
-      {SPARKS.map((sp, i) => (
-        <svg
-          key={i}
-          className="show__spark"
-          viewBox="0 0 24 24"
-          aria-hidden="true"
-          style={{ '--x': `${sp.x}%`, '--y': `${sp.y}%`, '--s': `${sp.s}px`, '--d': `${sp.d}s` } as CSSProperties}
-        >
-          <path d="M12 0c.9 6.6 4.5 10.2 12 12-7.5 1.8-11.1 5.4-12 12-.9-6.6-4.5-10.2-12-12C7.5 10.2 11.1 6.6 12 0Z" />
+      <div className="show__sparks" aria-hidden="true">
+        {SPARKS.map((sp, i) => (
+          <svg
+            key={i}
+            className="show__spark"
+            viewBox="0 0 24 24"
+            style={{ '--x': `${sp.x}%`, '--y': `${sp.y}%`, '--s': `${sp.s}px`, '--d': `${sp.d}s` } as CSSProperties}
+          >
+            <path d="M12 0c.9 6.6 4.5 10.2 12 12-7.5 1.8-11.1 5.4-12 12-.9-6.6-4.5-10.2-12-12C7.5 10.2 11.1 6.6 12 0Z" />
+          </svg>
+        ))}
+      </div>
+      <div className="show__lipswrap" aria-hidden="true">
+        <svg key={`beso-${index}`} className="show__lips" viewBox="440 -10 380 240">
+          <use href="#pb-logo-labios" />
         </svg>
-      ))}
-      <svg key={`beso-${index}`} className="show__lips" viewBox="440 -10 380 240" aria-hidden="true">
-        <use href="#pb-logo-labios" />
-      </svg>
+      </div>
 
       <div className="show__copy">
-        <p className="show__script" aria-hidden="true">
-          feel &amp; look beautiful
-        </p>
         <h2 key={`t-${index}`} className="show__title">
           <Emph text={phrase.title} />
         </h2>
         <p key={`p-${index}`} className="show__text">
           {phrase.text}
         </p>
+        <p className="show__script" aria-hidden="true">
+          feel &amp; look beautiful
+        </p>
       </div>
 
       <div className={`show__tabs${auto ? '' : ' is-manual'}`}>
         {PHRASES.map((p, i) => (
           <button
-            key={p.label}
+            key={p.title}
             type="button"
             className={`show__tab${i === index ? ' is-on' : ''}${i < index ? ' is-done' : ''}`}
             aria-current={i === index ? 'true' : undefined}
+            aria-label={`Frase ${i + 1} de ${PHRASES.length}`}
             onClick={() => {
               setAuto(false);
               setIndex(i);
@@ -101,7 +122,6 @@ export function LoginShowcase() {
                 }}
               />
             </span>
-            <span className="show__label">{p.label}</span>
           </button>
         ))}
       </div>

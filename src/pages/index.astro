@@ -23,9 +23,27 @@ import '@/styles/surfaces/store/product-sheet.css';
 import '@/styles/surfaces/store/bag.css';
 // Al final: las animaciones al desplazarse componen encima de cada sección
 import '@/styles/surfaces/store/motion.css';
+
+const sbUrl = (import.meta.env.PUBLIC_SUPABASE_URL ?? '').trim();
+const sbKey = (import.meta.env.PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? '').trim();
 ---
 
 <Base>
+  {/* Catálogo adelantado: se pide ya, en paralelo con el código (lo toma data/storefront-prefetch.ts) */}
+  <script is:inline define:vars={{ sbUrl, sbKey }}>
+    if (sbUrl && sbKey)
+      window.__pbTienda = fetch(sbUrl + '/rest/v1/rpc/storefront', {
+        method: 'POST',
+        headers: { apikey: sbKey, 'Content-Type': 'application/json' },
+        body: '{}',
+      })
+        .then(function (r) {
+          return r.ok ? r.json() : null;
+        })
+        .catch(function () {
+          return null;
+        });
+  </script>
   <div class="intro" id="pb-intro" role="presentation">
     <LogoSvg class="intro__logo" />
   </div>

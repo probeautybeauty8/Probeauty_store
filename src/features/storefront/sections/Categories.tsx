@@ -1,7 +1,8 @@
 /**
- * Categorías como cartelera de cine: tarjetas horizontales en diagonal con su foto y un velo negro
- * elegante con el nombre. Con mouse, la tarjeta bajo el cursor crece un poco y, si hay más categorías
- * de las que caben, aparecen flechas; en el celular se deslizan con el dedo. Tocar una filtra la tienda.
+ * Categorías en diagonal de vidrio: tarjetas inclinadas con su foto, el nombre y el conteo en una cápsula
+ * de vidrio líquido y, detrás, un resplandor del color de la propia foto. Con mouse, la tarjeta crece y un
+ * brillo la cruza; si hay más de las que caben, flechas de vidrio; en el celular se deslizan con el dedo.
+ * Tocar una filtra la tienda.
  */
 import { useEffect, useRef, useState, type CSSProperties, type RefObject } from 'react';
 import { useStore } from '@nanostores/react';
@@ -9,7 +10,8 @@ import { ArrowRight, Check, ChevronLeft, ChevronRight } from 'lucide-react';
 import { plural } from '@/core/format';
 import type { Category, Product, SiteSections } from '@/core/types';
 import { NoPhoto } from '@/shared/brand/NoPhoto';
-import { MediaImg } from '@/shared/ui/Media';
+import { cdn } from '@/data/media/cloudinary';
+import { MediaImg, useMediaSrc } from '@/shared/ui/Media';
 import { SectionHead } from '@/features/storefront/sections/SectionHead';
 import { $category } from '@/features/storefront/state';
 
@@ -124,42 +126,47 @@ export function Categories({
             const on = active === c.id;
             return (
               <li key={c.id} className="cine__item" style={{ '--i': i } as CSSProperties}>
-                <button
-                  type="button"
-                  className={`cine__card${on ? ' is-active' : ''}`}
-                  onClick={() => choose(c.id)}
-                  aria-pressed={on}
-                >
-                  <span className="cine__frame">
-                    <span className="cine__media" aria-hidden="true">
-                      {c.image ? (
-                        <MediaImg src={c.image} alt="" width={680} className="cine__img" />
-                      ) : (
-                        <NoPhoto className="cine__img cine__img--none" />
-                      )}
-                    </span>
-                    <span className="cine__shade" aria-hidden="true" />
-                    <span className="cine__label">
-                      <span className="cine__name">{c.name}</span>
-                      <span className="cine__meta">
-                        <span className="cine__count num">{countLabel(count(c.id))}</span>
-                        <span className="cine__go" aria-hidden="true">
-                          Ver productos <ArrowRight />
-                        </span>
-                      </span>
-                    </span>
-                    {on ? (
-                      <span className="cine__check" aria-hidden="true">
-                        <Check />
-                      </span>
-                    ) : null}
-                  </span>
-                </button>
+                <CategoryCard c={c} on={on} count={count(c.id)} onChoose={() => choose(c.id)} />
               </li>
             );
           })}
         </ul>
       </div>
     </section>
+  );
+}
+
+/** Una categoría: el resplandor (miniatura difuminada), la foto en diagonal y la cápsula de vidrio. */
+function CategoryCard({ c, on, count, onChoose }: { c: Category; on: boolean; count: number; onChoose: () => void }) {
+  const url = useMediaSrc(c.image);
+  const thumb = url ? cdn(url, 32) : '';
+  return (
+    <button type="button" className={`cine__card${on ? ' is-active' : ''}`} onClick={onChoose} aria-pressed={on}>
+      {thumb ? (
+        <span className="cine__glow" aria-hidden="true">
+          <img src={thumb} alt="" decoding="async" />
+        </span>
+      ) : null}
+      <span className="cine__frame">
+        <span className="cine__media" aria-hidden="true">
+          {c.image ? (
+            <MediaImg src={c.image} alt="" width={680} className="cine__img" />
+          ) : (
+            <NoPhoto className="cine__img cine__img--none" />
+          )}
+        </span>
+        <span className="cine__shade" aria-hidden="true" />
+        <span className="cine__shine" aria-hidden="true" />
+        <span className="cine__label liquid">
+          <span className="cine__text">
+            <span className="cine__name">{c.name}</span>
+            <span className="cine__count num">{countLabel(count)}</span>
+          </span>
+          <span className="cine__go" aria-hidden="true">
+            {on ? <Check /> : <ArrowRight />}
+          </span>
+        </span>
+      </span>
+    </button>
   );
 }

@@ -63,7 +63,9 @@
       view-timeline-name: --cartelera;
     }
 
-    .cine__item {
+    /* Se anima la tarjeta, no el elemento de la fila: si se moviera el punto de enganche, la fila
+       arrancaría corrida (el navegador se engancha a la posición desplazada) */
+    .cine__item > .cine__card {
       animation-name: pb-desde-derecha;
       animation-timing-function: linear;
       animation-fill-mode: both;
@@ -76,7 +78,7 @@
       view-timeline-name: --carril;
     }
 
-    .rail__track > * {
+    .rail__track > * > .pcard__in {
       animation-name: pb-tarjeta;
       animation-timing-function: linear;
       animation-fill-mode: both;
@@ -201,15 +203,18 @@
   }
 }
 
+/* Con translate y scale sueltos: el transform queda libre para el efecto al pasar el mouse */
 @keyframes pb-tarjeta {
   from {
     opacity: 0;
-    transform: translateY(64px) scale(0.94);
+    translate: 0 64px;
+    scale: 0.94;
   }
 
   to {
     opacity: 1;
-    transform: none;
+    translate: 0 0;
+    scale: 1;
   }
 }
 

@@ -6,10 +6,10 @@ import { LipstickLoader } from '@/shared/ui/LipstickLoader';
 import '@/styles/surfaces/login.css';
 ---
 
-<Base title="Iniciar sesión" description="Entra al panel de Pro Beauty." noindex>
+<Base title="Iniciar sesión" description="Inicia sesión en Pro Beauty." noindex>
   <script is:inline>
     // Con una sesión guardada no se muestra el formulario ni por un instante: el labial espera mientras
-    // LoginApp confirma la sesión y abre el panel (si la sesión ya no sirve, vuelve el formulario).
+    // LoginApp confirma la sesión y entra (si la sesión ya no sirve, vuelve el formulario).
     // Con el enlace de «recuperar contraseña» sí se muestra (hay que escribir la nueva).
     try {
       if (localStorage.getItem('pb-sesion') && !/type=recovery|error/.test(location.hash))
@@ -17,7 +17,7 @@ import '@/styles/surfaces/login.css';
     } catch (e) {}
   </script>
   <div class="login-wait">
-    <LipstickLoader label="Abriendo tu panel…" />
+    <LipstickLoader label="Un momento…" />
   </div>
   <LoginApp client:load />
 </Base>

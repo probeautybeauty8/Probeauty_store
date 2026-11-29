@@ -48,29 +48,67 @@
 
 /* ---------- Tarjeta de producto ---------- */
 /*
- * La foto entera, con esquinas de estuche, y encima un panel de vidrio líquido (widget de iPhone) con la
- * información y el botón de agregar. El panel deja pasar los clics a la foto (abre la ficha) salvo en sus botones.
+ * La foto completa arriba, sin nada encima. Debajo, el panel de vidrio líquido descansa sobre el reflejo
+ * de la misma foto (la miniatura volteada y difuminada): el vidrio toma el color del producto como si
+ * siguiera encima de ella. El artículo lo anima el desplazamiento; el interior (.pcard__in) es la tarjeta.
  */
 .pcard {
   position: relative;
+  display: flex;
   min-width: 0;
   container-type: inline-size;
 }
 
-.pcard__media {
+.pcard__in {
   position: relative;
-  display: block;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
   overflow: hidden;
-  aspect-ratio: 4 / 5;
   border-radius: 26px;
-  background: radial-gradient(90% 70% at 50% 32%, #fff, var(--lilac-100) 70%, var(--lilac-200));
+  background: var(--lilac-100);
   box-shadow: var(--shadow-1);
   transition:
     transform 600ms var(--ease-out),
     box-shadow 600ms var(--ease-out);
 }
 
+/* Borde de luz fino alrededor de toda la tarjeta, por encima de la foto y del reflejo */
+.pcard__in::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  box-shadow:
+    inset 0 0 0 1px rgb(70 22 70 / 0.06),
+    inset 0 1px 0 rgb(255 255 255 / 0.6);
+  pointer-events: none;
+}
+
+.pcard__media {
+  position: relative;
+  display: block;
+  flex: none;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  background: radial-gradient(90% 70% at 50% 32%, #fff, var(--lilac-100) 70%, var(--lilac-200));
+}
+
+/* La miniatura difuminada: el color de la foto al instante, mientras llega la foto real */
+.pcard__lqip {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(14px) saturate(1.2);
+  transform: scale(1.15);
+}
+
 .pcard__open {
+  position: relative;
   display: block;
   width: 100%;
   height: 100%;
@@ -83,7 +121,7 @@
   object-fit: cover;
   transition:
     transform 900ms var(--ease-out),
-    opacity 420ms var(--ease-out);
+    opacity 280ms var(--ease-out);
 }
 
 .pcard.is-sold .pcard__img {
@@ -91,13 +129,141 @@
   opacity: 0.75;
 }
 
-.pcard__badges {
-  position: absolute;
-  top: 10px;
-  left: 10px;
+/* ---------- El pie: reflejo de la foto y, encima, el vidrio ---------- */
+.pcard__foot {
+  position: relative;
+  isolation: isolate;
   display: flex;
-  gap: 6px;
-  pointer-events: none;
+  flex: 1;
+  padding: 7px;
+  background: var(--lilac-200);
+}
+
+.pcard__mirror {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+}
+
+/*
+ * La foto volteada de cabeza: su orilla de abajo queda pegada a la foto (continuidad, como un reflejo).
+ * Empieza 24 px más arriba para que el difuminado no deje ver la orilla.
+ */
+.pcard__mirror img {
+  position: absolute;
+  top: -24px;
+  left: -10%;
+  width: 120%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  transform-origin: 50% 0;
+  transform: scaleY(-1) translateY(-100%);
+  filter: blur(16px) saturate(1.7) brightness(1.04);
+}
+
+.pcard__glass {
+  position: relative;
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    'name name'
+    'meta add'
+    'row add';
+  align-content: start;
+  gap: 3px 10px;
+  padding: 11px 9px 9px 13px;
+  border-radius: 20px;
+  /* Más lechoso que el vidrio de la ficha: el texto se lee sobre cualquier color de producto */
+  background: linear-gradient(150deg, rgb(255 255 255 / 0.7), rgb(255 255 255 / 0.46) 52%, rgb(250 245 254 / 0.6));
+  -webkit-backdrop-filter: blur(18px) saturate(180%) brightness(1.05);
+  backdrop-filter: blur(18px) saturate(180%) brightness(1.05);
+  box-shadow:
+    var(--liquid-light),
+    0 8px 18px -12px rgb(70 22 70 / 0.35);
+}
+
+.pcard__name {
+  grid-area: name;
+  min-width: 0;
+}
+
+.pcard__name button {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  text-align: left;
+  font: 650 14.5px/1.25 var(--font-ui);
+  color: var(--ink);
+}
+
+.pcard--lg .pcard__name button {
+  font-size: 16.5px;
+}
+
+.pcard__meta {
+  grid-area: meta;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  min-width: 0;
+}
+
+.pcard__meta:empty {
+  display: none;
+}
+
+.pcard__brand {
+  overflow: hidden;
+  max-width: 100%;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--ink-3);
+}
+
+.pcard__tag {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  height: 20px;
+  padding: 0 8px;
+  border-radius: var(--r-pill);
+  background: rgb(255 255 255 / 0.72);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--plum-900);
+}
+
+.pcard__tag--new {
+  color: var(--lav-600);
+}
+
+.pcard__tag--low {
+  color: var(--danger);
+}
+
+.pcard__tag--off {
+  background: var(--plum-900);
+  color: #fff;
+}
+
+.pcard__row {
+  grid-area: row;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  min-width: 0;
+  margin-top: 2px;
 }
 
 .chip {
@@ -119,81 +285,6 @@
 .chip--off {
   background: var(--plum-900);
   color: #fff;
-}
-
-.pcard__stock {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  color: var(--plum-900);
-  pointer-events: none;
-}
-
-.pcard__stock.is-low {
-  color: var(--danger);
-}
-
-/* El panel de vidrio: más lechoso que el vidrio de la ficha para que el texto se lea sobre cualquier foto */
-.pcard__glass {
-  position: absolute;
-  left: 8px;
-  right: 8px;
-  bottom: 8px;
-  display: flex;
-  align-items: flex-end;
-  gap: 8px;
-  padding: 11px 9px 9px 14px;
-  border-radius: 19px;
-  background: linear-gradient(150deg, rgb(255 255 255 / 0.72), rgb(255 255 255 / 0.5) 50%, rgb(250 245 254 / 0.62));
-  -webkit-backdrop-filter: blur(20px) saturate(190%) brightness(1.05);
-  backdrop-filter: blur(20px) saturate(190%) brightness(1.05);
-  pointer-events: none;
-  transition: transform 600ms var(--ease-out);
-}
-
-.pcard__glass button {
-  pointer-events: auto;
-}
-
-.pcard__info {
-  display: grid;
-  flex: 1;
-  gap: 1px;
-  min-width: 0;
-}
-
-.pcard__brand {
-  overflow: hidden;
-  font-size: 10.5px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-overflow: ellipsis;
-  text-transform: uppercase;
-  white-space: nowrap;
-  color: var(--ink-3);
-}
-
-.pcard__name button {
-  display: -webkit-box;
-  overflow: hidden;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  text-align: left;
-  font: 650 14.5px/1.25 var(--font-ui);
-  color: var(--ink);
-}
-
-.pcard--lg .pcard__name button {
-  font-size: 16.5px;
-}
-
-.pcard__row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 4px 8px;
-  margin-top: 4px;
 }
 
 .price {
@@ -256,8 +347,9 @@
 
 /* Agregar: la acción principal, en ciruela, dentro del vidrio */
 .pcard__add {
+  grid-area: add;
+  align-self: end;
   display: grid;
-  flex: none;
   place-items: center;
   width: 44px;
   height: 44px;
@@ -286,7 +378,8 @@
 }
 
 .pcard__sold {
-  flex: none;
+  grid-area: add;
+  align-self: end;
   padding: 7px 12px;
   border-radius: var(--r-pill);
   background: rgb(255 255 255 / 0.85);
@@ -294,29 +387,27 @@
   font-weight: 650;
 }
 
-/* Con mouse: la tarjeta se eleva, la foto se acerca y el vidrio sube un poco */
+/* Con mouse: la tarjeta se eleva y la foto se acerca un poco */
 @media (hover: hover) and (pointer: fine) {
-  .pcard__media:hover {
+  .pcard__in:hover {
     transform: translateY(-4px);
     box-shadow: var(--shadow-2);
   }
 
-  .pcard__media:hover .pcard__img {
-    transform: scale(1.06);
-  }
-
-  .pcard__media:hover .pcard__glass {
-    transform: translateY(-3px);
+  .pcard__in:hover .pcard__img {
+    transform: scale(1.05);
   }
 }
 
 /* Tarjetas angostas (dos columnas en el celular): solo lo esencial dentro del vidrio */
 @container (max-width: 200px) {
+  .pcard__foot {
+    padding: 5px;
+  }
+
   .pcard__glass {
-    left: 6px;
-    right: 6px;
-    bottom: 6px;
-    padding: 9px 7px 7px 11px;
+    gap: 2px 6px;
+    padding: 9px 6px 6px 10px;
     border-radius: 16px;
   }
 
@@ -324,7 +415,8 @@
     font-size: 13.5px;
   }
 
-  .pcard__shades {
+  .pcard__shades,
+  .price__old {
     display: none;
   }
 
@@ -337,24 +429,19 @@
     font-size: 14px;
   }
 
-  .price__old {
-    display: none;
-  }
-
-  /* Sin espacio para dos etiquetas arriba: la existencia solo cuando quedan pocas, en un segundo renglón */
-  .pcard__stock {
-    top: 42px;
-    left: 10px;
-    right: auto;
-  }
-
-  .pcard__stock:not(.is-low) {
+  /* Sin espacio para todo: la existencia solo cuando quedan pocas */
+  .pcard__tag:not(.pcard__tag--low, .pcard__tag--new, .pcard__tag--off) {
     display: none;
   }
 }
 
-.pcard--skeleton .pcard__media {
-  border-radius: 26px;
+.pcard--skeleton .pcard__in {
+  box-shadow: none;
+}
+
+.pcard--skeleton .pcard__glass {
+  min-height: 86px;
+  background: none;
   box-shadow: none;
 }
 
@@ -475,7 +562,7 @@
     gap: 24px 12px;
   }
 
-  .pcard__media {
+  .pcard__in {
     border-radius: 20px;
   }
 

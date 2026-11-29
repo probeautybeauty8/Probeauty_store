@@ -25,6 +25,14 @@ interface Props {
 }
 
 const { title = STORE_NAME, description = STORE_TAGLINE, noindex = false, bodyClass = '' } = Astro.props;
+// Preconectar ahorra el saludo con cada servidor (unos 200-300 ms en el celular)
+const sbOrigin = (() => {
+  try {
+    return new URL((import.meta.env.PUBLIC_SUPABASE_URL ?? '').trim()).origin;
+  } catch {
+    return '';
+  }
+})();
 const fullTitle = title === STORE_NAME ? `${STORE_NAME} · Maquillaje y cuidado de la piel` : `${title} · ${STORE_NAME}`;
 ---
 
@@ -40,6 +48,8 @@ const fullTitle = title === STORE_NAME ? `${STORE_NAME} · Maquillaje y cuidado 
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
+    {sbOrigin && <link rel="preconnect" href={sbOrigin} crossorigin="anonymous" />}
+    <link rel="preconnect" href="https://res.cloudinary.com" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <script is:inline>

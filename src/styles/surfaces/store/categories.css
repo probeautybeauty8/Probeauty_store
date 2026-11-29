@@ -1,22 +1,26 @@
-/* Pro Beauty · tienda · Categorías: la cartelera de categorías. */
-/* ---------- Categorías (cartelera de cine) ----------
+/* Pro Beauty · tienda · Categorías: la diagonal de vidrio. */
+/* ---------- Categorías (diagonal de vidrio) ----------
  * Tarjetas horizontales en diagonal: el marco se inclina (--skew) y la foto y el texto se enderezan
- * por dentro. Un velo negro elegante abajo mantiene el nombre legible aunque la foto sea blanca. */
+ * por dentro. El nombre y el conteo van en una cápsula de vidrio líquido; detrás de cada tarjeta, un
+ * resplandor del color de su propia foto (la miniatura difuminada) la separa del fondo. */
 .cine {
   --skew: -9deg;
   --card-w: clamp(260px, 23vw, 318px);
   --gap: 22px;
-  /* Espacio alrededor de la fila para que la diagonal, el crecimiento y la sombra no se corten */
+  /* Espacio alrededor de la fila para que la diagonal, el crecimiento y el resplandor no se corten */
   --edge: min(36px, var(--gutter));
   padding-block: var(--section) calc(var(--section) * 0.7);
-  background: #fff;
+  /* Auras lila: el vidrio necesita color detrás para notarse */
+  background:
+    radial-gradient(42% 60% at 6% 62%, rgb(239 223 250 / 0.85), transparent 72%),
+    radial-gradient(36% 52% at 96% 30%, rgb(223 218 251 / 0.7), transparent 72%), #fff;
 }
 
 .cine .shead {
   margin-bottom: clamp(14px, 2.4vw, 26px);
 }
 
-/* ---------- Flechas (solo con mouse y cuando hay más categorías de las que caben) ---------- */
+/* ---------- Flechas de vidrio (solo con mouse y cuando hay más categorías de las que caben) ---------- */
 .cine__arrows {
   display: none;
   gap: 8px;
@@ -31,14 +35,17 @@
 .cine__arrow {
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
+  width: 46px;
+  height: 46px;
   border-radius: var(--r-pill);
-  background: var(--noir);
-  color: var(--noir-text);
+  border: 1px solid rgb(255 255 255 / 0.85);
+  background: linear-gradient(145deg, rgb(255 255 255 / 0.78), rgb(255 255 255 / 0.42) 55%, rgb(250 245 254 / 0.6));
+  -webkit-backdrop-filter: blur(16px) saturate(170%);
+  backdrop-filter: blur(16px) saturate(170%);
+  color: var(--plum-900);
   box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.16),
-    0 10px 22px -12px rgb(18 13 20 / 0.6);
+    inset 0 1px 0 rgb(255 255 255 / 0.95),
+    0 10px 22px -12px rgb(70 22 70 / 0.45);
   transition:
     background-color 200ms var(--ease-out),
     opacity 200ms var(--ease-out),
@@ -46,7 +53,7 @@
 }
 
 .cine__arrow:hover {
-  background: var(--noir-3);
+  background: rgb(255 255 255 / 0.92);
 }
 
 .cine__arrow:active {
@@ -54,7 +61,7 @@
 }
 
 .cine__arrow:disabled {
-  opacity: 0.28;
+  opacity: 0.35;
   cursor: default;
 }
 
@@ -68,7 +75,7 @@
   display: flex;
   gap: var(--gap);
   margin: 0 calc(-1 * var(--edge));
-  padding: 18px var(--edge) 40px;
+  padding: 18px var(--edge) 46px;
   list-style: none;
   overflow-x: auto;
   overscroll-behavior-x: contain;
@@ -120,6 +127,7 @@
 /* ---------- La tarjeta ---------- */
 .cine__card {
   position: relative;
+  isolation: isolate;
   display: block;
   width: 100%;
   aspect-ratio: 3 / 2;
@@ -129,16 +137,35 @@
   transition: transform 420ms var(--ease-out);
 }
 
+/* El resplandor: la miniatura de la foto, difuminada, asoma por debajo de la tarjeta con su color */
+.cine__glow {
+  position: absolute;
+  inset: 22% 6% -12%;
+  z-index: -1;
+  overflow: hidden;
+  border-radius: 40%;
+  opacity: 0.6;
+  filter: blur(26px) saturate(1.7);
+  transform: skewX(var(--skew));
+  transition:
+    opacity 420ms var(--ease-out),
+    transform 420ms var(--ease-out);
+}
+
+.cine__glow img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 .cine__frame {
   position: absolute;
   inset: 0;
   overflow: hidden;
   border-radius: 20px;
-  background: var(--noir-2);
+  background: var(--lilac-200);
   transform: skewX(var(--skew));
-  box-shadow:
-    0 2px 6px rgb(18 13 20 / 0.08),
-    0 20px 38px -20px rgb(18 13 20 / 0.5);
+  box-shadow: 0 2px 6px rgb(70 22 70 / 0.08);
   transition: box-shadow 420ms var(--ease-out);
 }
 
@@ -149,8 +176,8 @@
   inset: 0;
   border-radius: inherit;
   box-shadow:
-    inset 0 0 0 1px rgb(18 13 20 / 0.1),
-    inset 0 1px 0 rgb(255 255 255 / 0.3);
+    inset 0 0 0 1px rgb(70 22 70 / 0.08),
+    inset 0 1px 0 rgb(255 255 255 / 0.45);
   pointer-events: none;
 }
 
@@ -183,132 +210,148 @@
   transform: translateY(-14%);
 }
 
-/* Velo: un toque arriba para el borde y negro elegante abajo para el nombre */
+/* Un velo suave abajo: le da al vidrio algo de profundidad sin apagar la foto */
 .cine__shade {
   position: absolute;
   inset: 0;
-  background:
-    linear-gradient(180deg, rgb(18 13 20 / 0.1), transparent 26%),
-    linear-gradient(0deg, rgb(18 13 20 / 0.92) 0%, rgb(18 13 20 / 0.62) 34%, rgb(18 13 20 / 0.08) 66%, transparent 78%);
+  background: linear-gradient(0deg, rgb(70 22 70 / 0.28), transparent 46%);
 }
 
+/* El brillo que cruza la tarjeta al pasar el mouse (ida rápida; de regreso no se ve) */
+.cine__shine {
+  position: absolute;
+  inset: -10% -30%;
+  background: linear-gradient(
+    105deg,
+    transparent 38%,
+    rgb(255 255 255 / 0.12) 46%,
+    rgb(255 255 255 / 0.42) 50%,
+    rgb(255 255 255 / 0.12) 54%,
+    transparent 62%
+  );
+  transform: translateX(-75%);
+  pointer-events: none;
+}
+
+/* La cápsula de vidrio líquido con el nombre y el conteo */
 .cine__label {
   position: absolute;
-  left: 22px;
-  right: 22px;
-  bottom: 16px;
-  display: grid;
-  gap: 5px;
-  color: var(--noir-text);
+  left: 16px;
+  right: 16px;
+  bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 9px 9px 16px;
+  border-radius: 18px;
+  background: linear-gradient(150deg, rgb(255 255 255 / 0.74), rgb(255 255 255 / 0.48) 52%, rgb(250 245 254 / 0.62));
+  -webkit-backdrop-filter: blur(18px) saturate(180%) brightness(1.05);
+  backdrop-filter: blur(18px) saturate(180%) brightness(1.05);
+  color: var(--plum-900);
+  box-shadow:
+    var(--liquid-light),
+    0 10px 22px -14px rgb(70 22 70 / 0.55);
   transform: skewX(calc(var(--skew) * -1));
+  transition:
+    background-color 300ms var(--ease-out),
+    color 300ms var(--ease-out);
+}
+
+.cine__text {
+  display: grid;
+  flex: 1;
+  gap: 1px;
+  min-width: 0;
 }
 
 .cine__name {
-  display: -webkit-box;
   overflow: hidden;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
   font-family: var(--font-display);
-  font-size: clamp(1.3rem, 1.05rem + 0.7vw, 1.55rem);
-  line-height: 1.08;
+  font-size: clamp(1.2rem, 1rem + 0.6vw, 1.42rem);
+  line-height: 1.1;
   letter-spacing: -0.01em;
-  text-wrap: balance;
-  text-shadow: 0 1px 14px rgb(18 13 20 / 0.45);
-}
-
-.cine__meta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .cine__count {
-  color: var(--noir-text-2);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-2);
 }
 
+/* El botón redondo: flecha (o palomita si es la elegida) */
 .cine__go {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  color: var(--lilac-300);
-  white-space: nowrap;
-  opacity: 0;
-  transform: translateX(-8px);
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--plum-900);
+  color: #fff;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.2),
+    0 6px 14px -8px rgb(70 22 70 / 0.8);
   transition:
-    opacity 300ms var(--ease-out),
+    background-color 300ms var(--ease-out),
     transform 420ms var(--ease-out);
 }
 
 .cine__go svg {
-  width: 15px;
-  height: 15px;
+  width: 17px;
+  height: 17px;
+  stroke-width: 2.4;
 }
 
-/* Elegida: doble aro (blanco + lila) y una palomita */
+/* Elegida: la cápsula se llena de ciruela, el botón se vuelve lila con palomita y el marco lleva doble aro */
+.cine__card.is-active .cine__label {
+  background: linear-gradient(150deg, rgb(70 22 70 / 0.92), rgb(70 22 70 / 0.78));
+  color: #fff;
+}
+
+.cine__card.is-active .cine__count {
+  color: var(--lilac-300);
+}
+
+.cine__card.is-active .cine__go {
+  background: var(--lilac-500);
+}
+
 .cine__card.is-active .cine__frame {
   box-shadow:
     0 0 0 3px #fff,
     0 0 0 6px var(--lilac-500),
-    0 22px 40px -20px rgb(18 13 20 / 0.55);
+    0 2px 6px rgb(70 22 70 / 0.08);
 }
 
-.cine__check {
-  position: absolute;
-  top: 12px;
-  right: 18px;
-  display: grid;
-  place-items: center;
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  background: var(--lilac-500);
-  color: #fff;
-  box-shadow: 0 6px 14px -6px rgb(18 13 20 / 0.6);
-  transform: skewX(calc(var(--skew) * -1));
-}
-
-.cine__check svg {
-  width: 17px;
-  height: 17px;
-  stroke-width: 2.6;
-}
-
-/* Con mouse: la tarjeta bajo el cursor crece un poco, se eleva y su foto se acerca */
+/* Con mouse: la tarjeta crece, el resplandor se aviva, la foto se acerca y el brillo la cruza */
 @media (hover: hover) and (pointer: fine) {
   .cine__card:hover {
     z-index: 1;
-    transform: translateY(-6px) scale(1.07);
+    transform: translateY(-6px) scale(1.06);
   }
 
-  .cine__card:hover .cine__frame {
-    box-shadow:
-      0 4px 10px rgb(18 13 20 / 0.12),
-      0 34px 56px -24px rgb(18 13 20 / 0.62);
-  }
-
-  .cine__card.is-active:hover .cine__frame {
-    box-shadow:
-      0 0 0 3px #fff,
-      0 0 0 6px var(--lilac-500),
-      0 34px 56px -24px rgb(18 13 20 / 0.62);
+  .cine__card:hover .cine__glow {
+    opacity: 0.85;
+    transform: skewX(var(--skew)) translateY(6%);
   }
 
   .cine__card:hover .cine__img {
     transform: scale(1.06);
   }
 
+  .cine__card:hover .cine__shine {
+    transform: translateX(75%);
+    transition: transform 1s var(--ease-out);
+  }
+
   .cine__card:hover .cine__go {
-    opacity: 1;
-    transform: none;
+    transform: translateX(2px);
   }
 
   .cine__card:active {
-    transform: translateY(-3px) scale(1.04);
+    transform: translateY(-3px) scale(1.03);
     transition-duration: 120ms;
   }
 }
@@ -317,7 +360,7 @@
 .cine__card:focus-visible {
   z-index: 1;
   outline: none;
-  transform: translateY(-6px) scale(1.07);
+  transform: translateY(-6px) scale(1.06);
 }
 
 .cine__card:focus-visible .cine__frame {
@@ -325,16 +368,19 @@
   outline-offset: 4px;
 }
 
-.cine__card:focus-visible .cine__go {
-  opacity: 1;
-  transform: none;
+/* Celular: al tocar, la tarjeta se hunde un poco */
+@media (hover: none) {
+  .cine__card:active {
+    transform: scale(0.97);
+    transition-duration: 120ms;
+  }
 }
 
 /* ---------- Celular: la fila llega al borde, la siguiente tarjeta se asoma y se desliza con el dedo ---------- */
 @media (max-width: 720px) {
   .cine {
     --skew: -7deg;
-    --card-w: min(240px, 68vw);
+    --card-w: min(250px, 70vw);
     --gap: 14px;
   }
 
@@ -342,27 +388,30 @@
   .cine__row {
     margin-inline: calc(-1 * var(--gutter));
     padding-inline: calc(var(--gutter) + 10px);
-    padding-block: 12px 30px;
+    padding-block: 12px 38px;
     scroll-snap-type: x mandatory;
     scroll-padding-inline: calc(var(--gutter) + 10px);
   }
 
   .cine__label {
-    left: 18px;
-    right: 16px;
-    bottom: 13px;
+    left: 12px;
+    right: 12px;
+    bottom: 10px;
+    padding: 8px 8px 8px 14px;
+    border-radius: 16px;
   }
 
   .cine__name {
-    font-size: 1.22rem;
+    font-size: 1.16rem;
   }
 
-  .cine__meta {
-    font-size: 12.5px;
+  .cine__go {
+    width: 34px;
+    height: 34px;
   }
 }
 
-/* Reducir movimiento: sin crecer ni acercar; el realce queda en la sombra y el texto */
+/* Reducir movimiento: sin crecer, acercar ni brillo; el realce queda en el resplandor y la sombra */
 @media (prefers-reduced-motion: reduce) {
   .cine__card:hover,
   .cine__card:active,
@@ -370,7 +419,21 @@
     transform: none;
   }
 
-  .cine__card:hover .cine__img {
+  .cine__card:hover .cine__img,
+  .cine__card:hover .cine__shine {
     transform: none;
+  }
+
+  .cine__shine {
+    display: none;
+  }
+}
+
+/* Menos transparencia: la cápsula se vuelve sólida */
+@media (prefers-reduced-transparency: reduce) {
+  .cine__label {
+    background: #fff;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
 }

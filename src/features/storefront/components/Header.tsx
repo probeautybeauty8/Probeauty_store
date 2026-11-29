@@ -44,9 +44,8 @@ export function Header({ brand, site }: { brand: Brand; site: Site }) {
               <span>Escríbeme</span>
             </a>
           ) : null}
-          <a className="nav__login" href={panel.href}>
-            <UserRound />
-            <span>{panel.label}</span>
+          <a className="nav__login" href={panel.href} aria-label={panel.label} title={panel.label}>
+            <UserRound aria-hidden="true" />
           </a>
           <BagButton />
           <button type="button" className="icon-btn nav__menu" onClick={() => setMenu(true)} aria-label="Abrir menú">
@@ -61,7 +60,6 @@ export function Header({ brand, site }: { brand: Brand; site: Site }) {
               {l.label}
             </a>
           ))}
-          <a href={panel.href}>{panel.label}</a>
         </nav>
         <ContactList contacts={brand.contacts} />
         <Socials contacts={brand.contacts} />

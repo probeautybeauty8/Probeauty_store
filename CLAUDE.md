@@ -47,6 +47,8 @@ Capas `pages → features → shared → data → core`; solo se depende hacia a
 - Cargador: `shared/ui/LipstickLoader.tsx` + `styles/components/loader.css` (labial que sube y brilla): bienvenida del panel, espera de /login con sesión y cápsula de la tienda en la primera visita.
 - Animaciones al bajar: `surfaces/store/motion.css` (CSS ligado al desplazamiento) y, donde no existe (Firefox, Safari < 26), `features/storefront/reveal.ts`. En esos CSS se escriben las propiedades sueltas (`animation-name`…), nunca el atajo `animation:`: el minificador metía `animation-timeline` dentro del atajo y el navegador descartaba la regla.
 - Cantidad: `trackStock` (llevar la cuenta: «Agotado» y límite de la bolsa) y `showQuantity` (decir en la tienda cuántas quedan) son dos opciones de cada producto (`shownStock`/`isSoldOut` en `core/cart.ts`).
+- Catálogo adelantado: `index.astro` pide `storefront()` con un `fetch` en línea apenas llega el HTML y `data/storefront-prefetch.ts` lo entrega a la tienda (conversión compartida en `data/supabase/storefront-raw.ts`), sin esperar a supabase-js. `Base.astro` preconecta con Supabase y Cloudinary.
+- Tarjeta de producto: la foto completa arriba y el vidrio abajo sobre el reflejo de la misma foto (miniatura de 32 px volteada y difuminada; también sirve de vista previa mientras carga). Inicio de sesión en el celular: `features/auth/LipstickStage.tsx` («Labial que sube»); plan de diseño en `.impeccable/surfaces/`.
 - Cambios en vivo: `data/notify.ts` avisa a las pestañas abiertas (BroadcastChannel `probeauty`) cuando se guarda algo; la tienda recarga sus datos con ese aviso, al volver con «atrás» y al regresar a la pestaña.
 - `supabase/migrations/`: tablas, RLS y funciones (`storefront`, `soy_admin`, `reorder_categories`, `cloudinary_signature`). `supabase/tests/` las corre en PGlite.
 
@@ -92,6 +94,11 @@ Quinta ronda (29 de noviembre de 2026):
 - Sin destello del login al pasar de la tienda al panel; labial animado mientras carga.
 - Cambiar contraseña (panel) y recuperarla por correo (/login). El correo de Supabase sale en inglés: el plan gratuito con su correo propio no deja cambiar la plantilla (hace falta un SMTP propio); además solo envía 2 correos por hora y solo a correos del equipo del proyecto.
 - Animaciones al bajar: estaban rotas en la tienda publicada (minificador); arregladas, y con respaldo para Firefox y Safari anterior a 26.
+
+Sexta ronda (29 de noviembre de 2026):
+- Tarjetas de producto con la foto completa (nada encima) y el vidrio debajo tomando el color del producto. Fotos más rápidas: catálogo adelantado, preconexiones y miniatura difuminada al instante.
+- Categorías «diagonal de vidrio»: cápsula de vidrio líquido, resplandor del color de cada foto, brillo al pasar y flechas de vidrio. Arreglado: la fila (y los carriles) arrancaban corridos porque la animación de entrada movía el punto de enganche del desplazamiento.
+- Inicio de sesión: nuevo en el celular («Labial que sube») y con más efectos en la computadora; textos generales (no dicen qué hay adentro) y en la tienda el acceso es solo un ícono.
 
 Pendiente:
 1. Cambiar los productos de prueba por los reales (fotos y precios) y confirmar los textos de la página.

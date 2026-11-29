@@ -11,6 +11,7 @@ import { DEFAULT_BRAND, DEFAULT_SITE } from '@/core/site';
 import type { Brand, SectionId, Site, Storefront } from '@/core/types';
 import { getRepository, isConnected } from '@/data';
 import { readStorefrontCache, writeStorefrontCache } from '@/data/storefront-cache';
+import { takePrefetchedStorefront } from '@/data/storefront-prefetch';
 import { markOwnLogo } from '@/shared/brand/own-logo';
 import { LipstickLoader } from '@/shared/ui/LipstickLoader';
 import { Toasts } from '@/shared/ui/Toast';
@@ -46,7 +47,7 @@ export default function StoreApp() {
 
   const load = useCallback(async () => {
     try {
-      const sf = await (await getRepository()).storefront();
+      const sf = (await takePrefetchedStorefront()) ?? (await (await getRepository()).storefront());
       setData(sf);
       setFailed('');
       remember(sf);

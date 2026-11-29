@@ -244,6 +244,13 @@ html.sin-intro .store {
   background: rgb(70 22 70 / 0.06);
 }
 
+/* El acceso es solo un ícono redondo: no anuncia qué hay adentro */
+.nav__login {
+  width: 44px;
+  padding: 0;
+  justify-content: center;
+}
+
 .nav__wa svg,
 .nav__login svg {
   width: 19px;
@@ -313,13 +320,11 @@ html.sin-intro .store {
     justify-content: flex-end;
   }
 
-  .nav__wa span,
-  .nav__login span {
+  .nav__wa span {
     display: none;
   }
 
-  .nav__wa,
-  .nav__login {
+  .nav__wa {
     width: 44px;
     padding: 0;
     justify-content: center;

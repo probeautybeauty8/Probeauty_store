@@ -13,12 +13,31 @@ import { getRepository, isConnected } from '@/data';
 import { cachedLogoUrl } from '@/data/storefront-cache';
 import { Logo } from '@/shared/brand/Logo';
 import { markOwnLogo } from '@/shared/brand/own-logo';
+import { LipstickStage, type Lift } from '@/features/auth/LipstickStage';
 import { LoginShowcase } from '@/features/auth/LoginShowcase';
 
 type View = 'entrar' | 'olvide' | 'enviado' | 'nueva';
 
-/** El labial de login.astro tapa la tarjeta mientras se abre el panel. */
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+/** El labial de login.astro tapa la tarjeta mientras se abre la cuenta. */
 const waiting = (on: boolean) => document.documentElement.classList.toggle('con-sesion', on);
+
+/**
+ * Entrar: en el celular el labial se guarda primero (unos 400 ms) y después aparece el cargador; en la
+ * computadora, o con «reducir movimiento», de inmediato.
+ */
+function enter(replace: boolean): void {
+  const go = () => {
+    waiting(true);
+    if (replace) location.replace('/admin');
+    else location.assign('/admin');
+  };
+  const phone = matchMedia('(max-width: 960px)').matches;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (phone && !still) setTimeout(go, 420);
+  else go();
+}
 
 export default function LoginApp() {
   const [view, setView] = useState<View>('entrar');
@@ -30,6 +49,25 @@ export default function LoginApp() {
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
   const [logoUrl, setLogoUrl] = useState('');
+  const [leaving, setLeaving] = useState(false);
+  // Terminada la entrada, lo que aparece después (errores, otra pantalla) entra rápido y sin esperar
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    const t = setTimeout(() => setReady(true), 2300);
+    return () => clearTimeout(t);
+  }, []);
+
+  // La barra del labial sube un poco más con cada campo lleno (y se guarda al entrar)
+  const filled = (a: boolean, b: boolean): Lift => ((a ? 1 : 0) + (b ? 1 : 0)) as Lift;
+  const lift: Lift = leaving
+    ? 'out'
+    : view === 'entrar'
+      ? filled(EMAIL.test(email.trim()), !!password)
+      : view === 'nueva'
+        ? filled(password.length >= PASSWORD_MIN, !!repeat && repeat === password)
+        : view === 'enviado'
+          ? 2
+          : filled(EMAIL.test(email.trim()), false);
 
   useEffect(() => {
     setLogoUrl(cachedLogoUrl());
@@ -82,8 +120,8 @@ export default function LoginApp() {
     setBusy(true);
     try {
       await (await getRepository()).signIn(email, password);
-      waiting(true);
-      location.assign('/admin');
+      setLeaving(true);
+      enter(false);
     } catch (err) {
       setError((err as Error).message || 'No se pudo iniciar sesión.');
       setBusy(false);
@@ -93,8 +131,7 @@ export default function LoginApp() {
   const sendLink = async (e: SyntheticEvent<HTMLFormElement>) => {
     e.preventDefault();
     setError('');
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()))
-      return setError('Escribe el correo con el que entras al panel.');
+    if (!EMAIL.test(email.trim())) return setError('Escribe el correo de tu cuenta.');
     setBusy(true);
     try {
       await (await getRepository()).requestPasswordReset(email);
@@ -114,8 +151,8 @@ export default function LoginApp() {
     setBusy(true);
     try {
       await (await getRepository()).completePasswordReset(password);
-      waiting(true);
-      location.replace('/admin');
+      setLeaving(true);
+      enter(true);
     } catch (err) {
       setError((err as Error).message || 'No se pudo guardar la contraseña.');
       setBusy(false);
@@ -157,125 +194,133 @@ export default function LoginApp() {
   );
 
   const head = {
-    entrar: ['¡Hola de nuevo!', 'Entra a tu panel para consentir a tu tienda.'],
+    entrar: ['¡Hola de nuevo!', 'Qué gusto verte otra vez.'],
     olvide: ['Recupera tu contraseña', 'Escribe tu correo y te enviamos un enlace para elegir una nueva.'],
     enviado: ['Revisa tu correo', ''],
     nueva: ['Elige tu nueva contraseña', 'Escríbela dos veces. Con ella vas a entrar desde ahora.'],
   }[view];
 
   return (
-    <main className="login">
-      <a className="login__back" href="/">
-        <ArrowLeft /> Volver a la tienda
+    <main className={`login${ready ? ' is-ready' : ''}`}>
+      <a className="login__back" href="/" aria-label="Volver a la tienda">
+        <ArrowLeft aria-hidden="true" />
+        <span>Volver a la tienda</span>
       </a>
       <section className="login__card" aria-labelledby="login-title">
-        <div className="login__logo">
-          <Logo animate="load" logoUrl={logoUrl} />
-        </div>
-        <h1 className="login__title" id="login-title">
-          {head[0]}
-        </h1>
-        {head[1] ? <p className="login__sub">{head[1]}</p> : null}
-
-        {view === 'entrar' ? (
-          <form className="login__form" onSubmit={signIn} noValidate>
-            {emailField}
-            <label className="lfield">
-              <span className="lfield__label">Contraseña</span>
-              <span className="lfield__box">
-                <LockKeyhole aria-hidden="true" />
-                <input
-                  type={show ? 'text' : 'password'}
-                  autoComplete="current-password"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  placeholder="Tu contraseña"
-                  required
-                />
-                {eye}
-              </span>
-            </label>
-            <button type="button" className="login__forgot" onClick={() => go('olvide')}>
-              ¿Olvidaste tu contraseña?
-            </button>
-            {alert}
-            <button type="submit" className="btn btn--ink btn--block login__submit" disabled={busy}>
-              {busy ? <LoaderCircle className="spin" /> : <LogIn />}
-              {busy ? 'Entrando…' : 'Entrar a mi panel'}
-            </button>
-          </form>
-        ) : null}
-
-        {view === 'olvide' ? (
-          <form className="login__form" onSubmit={sendLink} noValidate>
-            {notice ? <p className="login__ok">{notice}</p> : null}
-            {emailField}
-            {alert}
-            <button type="submit" className="btn btn--ink btn--block login__submit" disabled={busy}>
-              {busy ? <LoaderCircle className="spin" /> : <Send />}
-              {busy ? 'Enviando…' : 'Enviarme el enlace'}
-            </button>
-            <button type="button" className="login__forgot login__forgot--center" onClick={() => go('entrar')}>
-              Volver a entrar
-            </button>
-          </form>
-        ) : null}
-
-        {view === 'enviado' ? (
-          <div className="login__form">
-            <p className="login__ok" role="status">
-              Si <strong>{email.trim()}</strong> tiene acceso al panel, en unos minutos te llega un correo con un enlace
-              para elegir tu nueva contraseña. Revisa también la carpeta de spam o de promociones. El enlace sirve una
-              sola vez y vence en una hora.
-            </p>
-            <button type="button" className="btn btn--soft btn--block login__submit" onClick={() => go('entrar')}>
-              Volver a entrar
-            </button>
+        {/* Presentación: logo, el labial (solo en el celular) y el saludo */}
+        <div className="login__intro">
+          <div className="login__logo">
+            <Logo animate="load" logoUrl={logoUrl} />
           </div>
-        ) : null}
+          <LipstickStage lift={lift} />
+          <h1 className="login__title" id="login-title">
+            {head[0]}
+          </h1>
+          {head[1] ? <p className="login__sub">{head[1]}</p> : null}
+        </div>
 
-        {view === 'nueva' ? (
-          <form className="login__form" onSubmit={saveNew} noValidate>
-            <label className="lfield">
-              <span className="lfield__label">Contraseña nueva</span>
-              <span className="lfield__box">
-                <LockKeyhole aria-hidden="true" />
-                <input
-                  type={show ? 'text' : 'password'}
-                  autoComplete="new-password"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  placeholder={`Al menos ${PASSWORD_MIN} caracteres`}
-                />
-                {eye}
-              </span>
-            </label>
-            <label className="lfield">
-              <span className="lfield__label">Repítela</span>
-              <span className="lfield__box">
-                <LockKeyhole aria-hidden="true" />
-                <input
-                  type={show ? 'text' : 'password'}
-                  autoComplete="new-password"
-                  value={repeat}
-                  onChange={(e) => setRepeat(e.target.value)}
-                  placeholder="La misma otra vez"
-                />
-              </span>
-            </label>
-            {alert}
-            <button type="submit" className="btn btn--ink btn--block login__submit" disabled={busy}>
-              {busy ? <LoaderCircle className="spin" /> : <KeyRound />}
-              {busy ? 'Guardando…' : 'Guardar y entrar'}
-            </button>
-          </form>
-        ) : null}
+        {/* La hoja con el formulario (en el celular, de vidrio y anclada abajo) */}
+        <div className="login__panel">
+          {view === 'entrar' ? (
+            <form className="login__form" onSubmit={signIn} noValidate>
+              {emailField}
+              <label className="lfield">
+                <span className="lfield__label">Contraseña</span>
+                <span className="lfield__box">
+                  <LockKeyhole aria-hidden="true" />
+                  <input
+                    type={show ? 'text' : 'password'}
+                    autoComplete="current-password"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    placeholder="Tu contraseña"
+                    required
+                  />
+                  {eye}
+                </span>
+              </label>
+              <button type="button" className="login__forgot" onClick={() => go('olvide')}>
+                ¿Olvidaste tu contraseña?
+              </button>
+              {alert}
+              <button type="submit" className="btn btn--ink btn--block login__submit" disabled={busy}>
+                {busy ? <LoaderCircle className="spin" /> : <LogIn />}
+                {busy ? 'Entrando…' : 'Entrar'}
+              </button>
+            </form>
+          ) : null}
 
-        {!isConnected ? (
-          <p className="login__demo">
-            <strong>Modo demostración:</strong> entra con cualquier correo y una contraseña de 4 caracteres o más.
-          </p>
-        ) : null}
+          {view === 'olvide' ? (
+            <form className="login__form" onSubmit={sendLink} noValidate>
+              {notice ? <p className="login__ok">{notice}</p> : null}
+              {emailField}
+              {alert}
+              <button type="submit" className="btn btn--ink btn--block login__submit" disabled={busy}>
+                {busy ? <LoaderCircle className="spin" /> : <Send />}
+                {busy ? 'Enviando…' : 'Enviarme el enlace'}
+              </button>
+              <button type="button" className="login__forgot login__forgot--center" onClick={() => go('entrar')}>
+                Volver a entrar
+              </button>
+            </form>
+          ) : null}
+
+          {view === 'enviado' ? (
+            <div className="login__form">
+              <p className="login__ok" role="status">
+                Si <strong>{email.trim()}</strong> tiene una cuenta, en unos minutos te llega un correo con un enlace
+                para elegir tu nueva contraseña. Revisa también la carpeta de spam o de promociones. El enlace sirve una
+                sola vez y vence en una hora.
+              </p>
+              <button type="button" className="btn btn--soft btn--block login__submit" onClick={() => go('entrar')}>
+                Volver a entrar
+              </button>
+            </div>
+          ) : null}
+
+          {view === 'nueva' ? (
+            <form className="login__form" onSubmit={saveNew} noValidate>
+              <label className="lfield">
+                <span className="lfield__label">Contraseña nueva</span>
+                <span className="lfield__box">
+                  <LockKeyhole aria-hidden="true" />
+                  <input
+                    type={show ? 'text' : 'password'}
+                    autoComplete="new-password"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    placeholder={`Nueva contraseña (${PASSWORD_MIN} o más)`}
+                  />
+                  {eye}
+                </span>
+              </label>
+              <label className="lfield">
+                <span className="lfield__label">Repítela</span>
+                <span className="lfield__box">
+                  <LockKeyhole aria-hidden="true" />
+                  <input
+                    type={show ? 'text' : 'password'}
+                    autoComplete="new-password"
+                    value={repeat}
+                    onChange={(e) => setRepeat(e.target.value)}
+                    placeholder="Repite la nueva contraseña"
+                  />
+                </span>
+              </label>
+              {alert}
+              <button type="submit" className="btn btn--ink btn--block login__submit" disabled={busy}>
+                {busy ? <LoaderCircle className="spin" /> : <KeyRound />}
+                {busy ? 'Guardando…' : 'Guardar y entrar'}
+              </button>
+            </form>
+          ) : null}
+
+          {!isConnected ? (
+            <p className="login__demo">
+              <strong>Modo demostración:</strong> entra con cualquier correo y una contraseña de 4 caracteres o más.
+            </p>
+          ) : null}
+        </div>
       </section>
       <LoginShowcase />
     </main>

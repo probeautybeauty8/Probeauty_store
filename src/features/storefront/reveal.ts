@@ -10,8 +10,8 @@
 const PIEZAS: [string, string, string?][] = [
   ['.split__w > span', 'pb-palabra', '--w'],
   ['.shead__text, .about__text > p, .about__text > .btn, .banner__copy > *', 'pb-subir'],
-  ['.cine__item', 'pb-desde-derecha', '--i'],
-  ['.rail__track > *', 'pb-tarjeta', '--i'],
+  ['.cine__item > .cine__card', 'pb-desde-derecha', '--i'],
+  ['.rail__track > * > .pcard__in', 'pb-tarjeta', '--i'],
   ['.grid > *', 'pb-tarjeta', '--c'],
   ['.about__media', 'pb-cortina'],
   ['.steps li', 'pb-subir', '--i'],
