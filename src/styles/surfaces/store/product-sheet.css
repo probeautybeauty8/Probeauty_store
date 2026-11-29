@@ -1,0 +1,265 @@
+/* Pro Beauty · tienda · Ficha de producto (la hoja que se abre al tocar un producto). */
+/* ---------- Ficha de producto ---------- */
+.psheet .sheet__body {
+  padding-top: 0;
+}
+
+.psheet__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 30px;
+  align-items: start;
+}
+
+.gallery {
+  position: sticky;
+  top: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.gallery__track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  border-radius: 26px;
+  scrollbar-width: none;
+  /* Borde de luz: la foto queda engastada en el vidrio */
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.7),
+    0 18px 40px -26px rgb(43 10 42 / 0.45);
+}
+
+.gallery__slide {
+  flex: none;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  scroll-snap-align: start;
+  background: radial-gradient(
+    90% 70% at 50% 32%,
+    rgb(255 255 255 / 0.9),
+    rgb(245 236 252 / 0.6) 70%,
+    rgb(239 223 250 / 0.45)
+  );
+}
+
+.gallery__slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gallery__thumbs {
+  display: flex;
+  gap: 8px;
+}
+
+.gallery__thumb {
+  width: 58px;
+  height: 58px;
+  overflow: hidden;
+  border-radius: 14px;
+  background: rgb(255 255 255 / 0.45);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.75);
+  transition: box-shadow 180ms;
+}
+
+.gallery__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gallery__thumb.is-active {
+  box-shadow: 0 0 0 2px var(--plum-900);
+}
+
+.gallery__empty {
+  aspect-ratio: 4 / 5;
+  border-radius: 26px;
+}
+
+.psheet__info {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+}
+
+.psheet__brand {
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.psheet__name {
+  font-size: clamp(1.9rem, 3.4vw, 2.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.psheet__stock {
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--lav-600);
+}
+
+.psheet__stock.is-sold {
+  color: var(--danger);
+}
+
+.psheet__desc {
+  font-size: 16px;
+  color: var(--ink-2);
+}
+
+.shades {
+  margin: 4px 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.shades legend {
+  margin-bottom: 10px;
+  font-size: 14.5px;
+  color: var(--ink-2);
+}
+
+.shades legend strong {
+  color: var(--ink);
+}
+
+.shades__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.shade {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 2px transparent;
+  transition: box-shadow 180ms;
+}
+
+.shade span {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.08);
+}
+
+.shade.is-active {
+  box-shadow: inset 0 0 0 2px var(--plum-900);
+}
+
+.psheet__facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 14px 16px;
+  border-radius: 18px;
+  /* Una capa más de vidrio, sin desenfoque propio (ya está dentro del vidrio de la hoja) */
+  background: linear-gradient(150deg, rgb(255 255 255 / 0.62), rgb(255 255 255 / 0.32));
+  border: 1px solid rgb(255 255 255 / 0.75);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.9),
+    0 8px 22px -16px rgb(43 10 42 / 0.35);
+}
+
+.psheet__facts dt {
+  font-size: 12px;
+  color: var(--ink-3);
+}
+
+.psheet__facts dd {
+  margin: 2px 0 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.psheet__more {
+  border-bottom: 1px solid rgb(70 22 70 / 0.12);
+}
+
+.psheet__more summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  list-style: none;
+  cursor: pointer;
+  font-weight: 650;
+}
+
+.psheet__more summary::-webkit-details-marker {
+  display: none;
+}
+
+.psheet__more summary svg {
+  width: 18px;
+  height: 18px;
+  transition: transform 240ms var(--ease-out);
+}
+
+.psheet__more[open] summary svg {
+  transform: rotate(180deg);
+}
+
+.psheet__more p {
+  padding-bottom: 14px;
+  color: var(--ink-2);
+}
+
+.psheet__buy {
+  display: flex;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.psheet__add {
+  flex: 1;
+  --bh: 52px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 759px) {
+  .psheet__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .gallery {
+    position: static;
+  }
+
+  /*
+   * Barra de compra pegada abajo: vidrio que difumina lo que pasa por debajo. bottom -20px compensa
+   * el relleno inferior de la hoja (sticky lo respeta) para que quede contra el borde de verdad.
+   */
+  .psheet__buy {
+    position: sticky;
+    bottom: -20px;
+    margin: 0 -20px -20px;
+    padding: 18px 20px calc(18px + env(safe-area-inset-bottom));
+    background: linear-gradient(180deg, rgb(250 245 254 / 0), rgb(250 245 254 / 0.78) 24px);
+    -webkit-backdrop-filter: blur(14px) saturate(170%);
+    backdrop-filter: blur(14px) saturate(170%);
+    -webkit-mask-image: linear-gradient(180deg, transparent, #000 18px);
+    mask-image: linear-gradient(180deg, transparent, #000 18px);
+  }
+}
+
+/* Celular angosto: el precio ya se ve arriba; el botón dice solo la acción */
+@media (max-width: 430px) {
+  .psheet__addprice {
+    display: none;
+  }
+}

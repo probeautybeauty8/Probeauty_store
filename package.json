@@ -1,0 +1,53 @@
+{
+  "name": "pro-beauty",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Tienda de maquillaje Pro Beauty: página, carrito con pedido por WhatsApp y panel de administración.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "verify": "npm run check && npm run format:check && npm run test && npm run build",
+    "deploy": "npm run build && wrangler deploy"
+  },
+  "dependencies": {
+    "@astrojs/react": "^7.1.9",
+    "@fontsource-variable/bodoni-moda": "^5.3.0",
+    "@fontsource-variable/inter": "^5.3.0",
+    "@fontsource/gloock": "^5.3.0",
+    "@fontsource/italiana": "^5.3.0",
+    "@fontsource/pinyon-script": "^5.3.0",
+    "@nanostores/react": "^2.0.1",
+    "@supabase/supabase-js": "^2.119.2",
+    "@tanstack/react-query": "^5.108.4",
+    "astro": "^7.4.13",
+    "lucide-react": "^1.79.0",
+    "nanostores": "^1.5.5",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@electric-sql/pglite": "^0.6.0",
+    "@types/node": "^24.19.2",
+    "@types/react": "^19.3.1",
+    "@types/react-dom": "^19.3.0",
+    "prettier": "^3.10.1",
+    "prettier-plugin-astro": "^0.14.1",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.1",
+    "wrangler": "^4.158.0"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "workerd@1.20261104.1": true
+  }
+}

@@ -1,0 +1,8 @@
+dist
+node_modules
+.astro
+public
+src/shared/brand/logo-paths.ts
+*.md
+# Los escribe la herramienta de diseño (impeccable) con su propio formato
+.impeccable

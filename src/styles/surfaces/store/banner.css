@@ -1,0 +1,168 @@
+/* Pro Beauty · tienda · Banner: una imagen de la dueña de lado a lado (o el banner de fábrica). */
+.banner {
+  position: relative;
+  overflow: clip;
+}
+
+/* ---------- Imagen de la dueña ---------- */
+.banner__link {
+  display: block;
+}
+
+.banner__link:focus-visible {
+  outline-offset: -4px;
+  border-radius: 0;
+}
+
+.banner__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 82svh;
+  object-fit: cover;
+}
+
+.banner__img--wait {
+  aspect-ratio: 12 / 5;
+  height: auto;
+  border-radius: 0;
+}
+
+.banner--image .banner__link .banner__img {
+  transition:
+    opacity 420ms var(--ease-out),
+    filter 300ms var(--ease-out);
+}
+
+.banner--image .banner__link:hover .banner__img {
+  filter: brightness(1.04) saturate(1.05);
+}
+
+/* ---------- Banner de fábrica: título editorial y collage de productos ---------- */
+.banner__stage {
+  padding-block: clamp(48px, 7vw, 88px);
+  background:
+    radial-gradient(50% 90% at 82% 30%, rgb(255 255 255 / 0.85), transparent 70%),
+    radial-gradient(40% 70% at 100% 100%, rgb(198 189 245 / 0.7), transparent 70%),
+    linear-gradient(120deg, var(--lilac-200), var(--lilac-300) 55%, var(--lav-200));
+  /* Hilo negro arriba y abajo: el toque de elegancia */
+  box-shadow:
+    inset 0 1px 0 rgb(18 13 20 / 0.85),
+    inset 0 -1px 0 rgb(18 13 20 / 0.85);
+}
+
+.banner__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(28px, 5vw, 64px);
+}
+
+.banner__copy {
+  display: grid;
+  justify-items: start;
+  gap: 18px;
+}
+
+.banner__title {
+  font-family: var(--font-display);
+  font-size: clamp(2.3rem, 4.8vw, 4rem);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  color: var(--plum-900);
+  text-wrap: balance;
+}
+
+.banner__script {
+  display: inline-block;
+  font-family: var(--font-script);
+  font-size: 1.22em;
+  line-height: 0.9;
+  letter-spacing: 0;
+  color: var(--noir);
+  padding-inline: 0.06em;
+}
+
+.banner__text {
+  max-width: 42ch;
+  font-size: 17px;
+  color: var(--ink-2);
+}
+
+.banner__cta {
+  margin-top: 4px;
+}
+
+/* Collage: tres fotos como sobre un tocador */
+.banner__collage {
+  position: relative;
+  height: clamp(260px, 28vw, 380px);
+}
+
+.banner__card {
+  position: absolute;
+  margin: 0;
+  width: 42%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 22px;
+  background: var(--lilac-100);
+  border: 6px solid #fff;
+  box-shadow:
+    0 2px 6px rgb(43 10 42 / 0.08),
+    0 26px 50px -24px rgb(43 10 42 / 0.5);
+}
+
+.banner__card img,
+.banner__card svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.banner__card--1 {
+  left: 2%;
+  top: 12%;
+  transform: rotate(-9deg);
+}
+
+.banner__card--2 {
+  left: 29%;
+  top: 0;
+  z-index: 2;
+  transform: rotate(2deg);
+  border-color: var(--noir);
+}
+
+.banner__card--3 {
+  right: 2%;
+  top: 14%;
+  transform: rotate(9deg);
+}
+
+.banner__sparks {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.banner__sparks path {
+  fill: #fff;
+}
+
+.banner__sparks path:nth-child(2) {
+  fill: var(--noir);
+}
+
+@media (max-width: 760px) {
+  .banner__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .banner__collage {
+    height: min(68vw, 300px);
+  }
+}

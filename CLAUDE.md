@@ -1,0 +1,67 @@
+# Pro Beauty — contexto para Claude
+
+Tienda en línea de maquillaje (landing + bolsa de compras) donde **todas las compras se envían por WhatsApp**, con página de inicio de sesión propia y panel de administración de 4 módulos. Cliente de FETCHDEVS (desarrollador: Juan Manuel, Windows + VS Code + PowerShell). La dueña de la tienda es carismática y su color favorito es el lila.
+
+**Idioma: todo en español** (textos de la página y del panel, comentarios del código, mensajes de commit y la conversación), tuteando, con voz cálida y elegante.
+
+Contexto de producto y marca: `PRODUCT.md`. Sistema visual: `DESIGN.md`. Arquitectura: `docs/ARQUITECTURA.md`. Conexión a Supabase y Cloudinary: `docs/CONEXION.md`.
+
+## Reglas del negocio (no romperlas)
+
+- Guatemala: quetzales (Q), WhatsApp con +502 (un número de 8 dígitos recibe el 502 solo).
+- Compra por WhatsApp: no hay pagos en línea. El mensaje del pedido (`src/core/whatsapp.ts`) debe seguir siendo bonito y profesional: saludo, productos con tono, cantidad × precio = subtotal, total, nombre y nota, cierre cordial. Tiene pruebas.
+- Producto: **solo el nombre es obligatorio**; máximo **5 fotos**; la cantidad es opcional y se puede mostrar u ocultar.
+- Panel con exactamente 4 módulos: Productos, Categorías, Sitio web (sin «Arma tu look»; video solo en las carátulas de la portada y en «Conóceme») y Configuración (**solo** logo y contactos). Botón «Ver la tienda».
+- Portada: de 1 a 5 carátulas (3 de fábrica: «Lila editorial», «Negro elegante», «Romance»), cada una con su tipografía, botón con destino y fondo editable; pasan solas con barrita de tiempo estilo iOS y botón de pausa.
+- Banner: sección debajo de «Cómo comprar», de lado a lado, con la imagen que suba la dueña (y versión de celular y enlace opcionales). Sin imagen se ve el banner de fábrica con sus productos.
+- La ficha de producto y las preguntas frecuentes son de vidrio líquido (estilo iOS 18); la franja de contacto es negra de lado a lado.
+- Logo: el trazo vectorizado de `Logo-probeauty.jpg`, sin redibujarlo. Se anima al cargar la tienda, el inicio de sesión y la 404, y en el pie al entrar en pantalla. Si la dueña sube su logo, se muestra su imagen **sin animar** en todos esos lugares; al quitarlo vuelve el animado.
+- No inventar testimonios, cifras ni datos de la dueña. Los productos de ejemplo dicen «Marca de ejemplo».
+
+## Comandos
+
+```bash
+npm install
+npm run dev       # http://localhost:4321 · /login · /admin
+npm run verify    # astro check + prettier + vitest + build (antes de cada commit)
+npm run build     # dist/ estático
+npm run format    # Prettier
+```
+
+Sin `.env` funciona en **modo demostración** (datos en IndexedDB del navegador; entra con cualquier correo y contraseña de 4+ caracteres). Con `PUBLIC_SUPABASE_URL` y `PUBLIC_SUPABASE_PUBLISHABLE_KEY` usa Supabase.
+
+## Arquitectura (resumen)
+
+Capas `pages → features → shared → data → core`; solo se depende hacia abajo y los módulos de `features/` no se importan entre sí. Lo revisa `src/architecture.test.ts`.
+
+- `src/core/`: dominio puro (tipos, validación, bolsa, formato, WhatsApp, secciones de fábrica). Sin React ni navegador.
+- `src/data/`: contrato `Repository` con dos motores (`demo/` en IndexedDB y `supabase/`), medios (WebP 1800 px, subida firmada a Cloudinary, `cdn()`), y `storefront-cache.ts` (copia local de la tienda y la marca de logo propio).
+- `src/shared/`: logo (`brand/`) y componentes comunes (`ui/`: Sheet, Toast, Media, íconos).
+- `src/features/storefront|auth|admin/`: la tienda, el inicio de sesión y el panel.
+- `src/styles/foundation|components|surfaces/`: tokens y base (`.glass`, `.liquid`), piezas compartidas, una hoja por página. La tienda tiene una hoja por sección en `surfaces/store/`, importadas en orden en `index.astro`. Las páginas importan `Base.astro` primero y su CSS después.
+- Portada: `features/storefront/sections/Hero.tsx` + `sections/hero/` (fondos, medios, vitrina, `useAutoplay`, `useSwipe`). Editor en `features/admin/website/editors/HeroEditor.tsx`; banner en `editors/BannerEditor.tsx`.
+- `supabase/migrations/`: tablas, RLS y funciones (`storefront`, `soy_admin`, `reorder_categories`, `cloudinary_signature`). `supabase/tests/` las corre en PGlite.
+
+## Reglas al cambiar código
+
+- Mantén las capas. Lógica nueva y pura → `core/` con su prueba; acceso a datos → `data/` en **los dos** motores (demostración y Supabase).
+- Cambios de base de datos: **una migración nueva** en `supabase/migrations/` (no edites la ya aplicada) y su caso en `supabase/tests/esquema.test.ts`.
+- Diseño: usa los tokens de `src/styles/foundation/tokens.css` y respeta `DESIGN.md`. Lila y blanco dominan, lavanda solo de acento, tinta ciruela (#461646), vidrio solo en lo que flota, áreas táctiles de 44 px, sin rebotes (salvo el beso del logo) y sin etiquetas encima de los títulos.
+- Islas: nada que dependa del navegador (localStorage, fecha, matchMedia) en el primer render; va en `useEffect`.
+- Si la página carga algo de otro dominio, agrégalo en `public/_headers` (Content-Security-Policy).
+- **Nunca** subas secretos: `.env` está en `.gitignore`. Solo las variables `PUBLIC_*` llegan al navegador. El API Secret de Cloudinary vive en Supabase Vault, nunca en el código.
+- Commits en español y descriptivos, solo cuando el desarrollador lo pida. Antes: `npm run verify`.
+
+## Estado (25 de noviembre de 2026)
+
+Hecho y verificado (`npm run verify`: 0 errores, 58 pruebas; recorridos en Chrome a 1440 px y 390 px sin errores de consola):
+- Tienda, inicio de sesión, panel de 4 módulos y página 404, en modo demostración.
+- Migración de Supabase probada en PGlite (permisos, `storefront`, firma de Cloudinary).
+- Segunda ronda de diseño: portada con 3 carátulas, cartelera de categorías, chat de WhatsApp automático, banner, ficha y preguntas de vidrio líquido, franja de contacto negra. La portada antigua guardada (un solo título) se convierte sola en la primera carátula (`mergeSite`).
+
+Pendiente (lo hace el desarrollador):
+1. Crear el proyecto de Supabase y aplicar la migración; crear la cuenta de la dueña y agregarla a `private.admins` (`docs/CONEXION.md`).
+2. Cloudinary: llave propia, secreto en Vault y fila en `private.cloudinary`.
+3. Confirmar los supuestos: país (Guatemala), número de WhatsApp, redes, nombre de la dueña y textos de la página.
+4. Publicar (Cloudflare, Netlify o Vercel) y configurar Site URL y Redirect URLs en Supabase.
+5. El repositorio todavía no tiene git inicializado.

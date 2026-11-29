@@ -1,0 +1,57 @@
+---
+/**
+ * Plantilla de todas las páginas: <head>, fuentes propias (Gloock para títulos; el sistema de Apple
+ * o Inter para el texto; Bodoni Moda, Italiana y Pinyon Script para las carátulas de la portada),
+ * tokens de diseño y los trazos del logo. Cada fuente solo se descarga si la página la usa.
+ */
+import '@fontsource/gloock/400.css';
+import '@fontsource-variable/inter';
+import '@fontsource-variable/bodoni-moda/opsz.css';
+import '@fontsource-variable/bodoni-moda/opsz-italic.css';
+import '@fontsource/italiana/400.css';
+import '@fontsource/pinyon-script/400.css';
+import '@/styles/foundation/tokens.css';
+import '@/styles/foundation/base.css';
+import '@/styles/components/logo.css';
+import { STORE_NAME, STORE_TAGLINE } from '@/core/config';
+import LogoSprite from '@/shared/brand/LogoSprite.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  noindex?: boolean;
+  bodyClass?: string;
+}
+
+const { title = STORE_NAME, description = STORE_TAGLINE, noindex = false, bodyClass = '' } = Astro.props;
+const fullTitle = title === STORE_NAME ? `${STORE_NAME} · Maquillaje y cuidado de la piel` : `${title} · ${STORE_NAME}`;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="theme-color" content="#efdffa" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <script is:inline>
+      // Si la dueña subió su propio logo, la bienvenida animada no aparece (su logo es una foto sin animar).
+      try {
+        if (localStorage.getItem('pb-logo-propio') === '1') document.documentElement.classList.add('logo-propio');
+        if (new URLSearchParams(location.search).has('vista-previa'))
+          document.documentElement.classList.add('sin-intro');
+      } catch (e) {}
+    </script>
+  </head>
+  <body class={bodyClass}>
+    <LogoSprite />
+    <slot />
+  </body>
+</html>

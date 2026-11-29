@@ -1,0 +1,376 @@
+/* Pro Beauty · tienda · Categorías: la cartelera de categorías. */
+/* ---------- Categorías (cartelera de cine) ----------
+ * Tarjetas horizontales en diagonal: el marco se inclina (--skew) y la foto y el texto se enderezan
+ * por dentro. Un velo negro elegante abajo mantiene el nombre legible aunque la foto sea blanca. */
+.cine {
+  --skew: -9deg;
+  --card-w: clamp(260px, 23vw, 318px);
+  --gap: 22px;
+  /* Espacio alrededor de la fila para que la diagonal, el crecimiento y la sombra no se corten */
+  --edge: min(36px, var(--gutter));
+  padding-block: var(--section) calc(var(--section) * 0.7);
+  background: #fff;
+}
+
+.cine .shead {
+  margin-bottom: clamp(14px, 2.4vw, 26px);
+}
+
+/* ---------- Flechas (solo con mouse y cuando hay más categorías de las que caben) ---------- */
+.cine__arrows {
+  display: none;
+  gap: 8px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cine__arrows {
+    display: flex;
+  }
+}
+
+.cine__arrow {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--r-pill);
+  background: var(--noir);
+  color: var(--noir-text);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.16),
+    0 10px 22px -12px rgb(18 13 20 / 0.6);
+  transition:
+    background-color 200ms var(--ease-out),
+    opacity 200ms var(--ease-out),
+    transform 120ms var(--ease-out);
+}
+
+.cine__arrow:hover {
+  background: var(--noir-3);
+}
+
+.cine__arrow:active {
+  transform: scale(0.92);
+}
+
+.cine__arrow:disabled {
+  opacity: 0.28;
+  cursor: default;
+}
+
+.cine__arrow svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* ---------- La fila ---------- */
+.cine__row {
+  display: flex;
+  gap: var(--gap);
+  margin: 0 calc(-1 * var(--edge));
+  padding: 18px var(--edge) 40px;
+  list-style: none;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: var(--edge);
+  scrollbar-width: none;
+}
+
+.cine__row::-webkit-scrollbar {
+  display: none;
+}
+
+/* Con mouse: los bordes se desvanecen hacia donde hay más tarjetas */
+@media (hover: hover) and (pointer: fine) {
+  .cine__row {
+    --fade: 64px;
+    -webkit-mask-image: linear-gradient(
+      90deg,
+      transparent,
+      #000 var(--fade),
+      #000 calc(100% - var(--fade)),
+      transparent
+    );
+    mask-image: linear-gradient(90deg, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent);
+  }
+
+  .cine__row[data-start] {
+    -webkit-mask-image: linear-gradient(90deg, #000, #000 calc(100% - var(--fade)), transparent);
+    mask-image: linear-gradient(90deg, #000, #000 calc(100% - var(--fade)), transparent);
+  }
+
+  .cine__row[data-end] {
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--fade), #000);
+    mask-image: linear-gradient(90deg, transparent, #000 var(--fade), #000);
+  }
+
+  .cine__row[data-start][data-end] {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+
+.cine__item {
+  flex: none;
+  width: var(--card-w);
+  scroll-snap-align: start;
+}
+
+/* ---------- La tarjeta ---------- */
+.cine__card {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  border-radius: 20px;
+  text-align: left;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 420ms var(--ease-out);
+}
+
+.cine__frame {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--noir-2);
+  transform: skewX(var(--skew));
+  box-shadow:
+    0 2px 6px rgb(18 13 20 / 0.08),
+    0 20px 38px -20px rgb(18 13 20 / 0.5);
+  transition: box-shadow 420ms var(--ease-out);
+}
+
+/* Borde de luz fino: define la tarjeta aunque la foto sea blanca */
+.cine__frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow:
+    inset 0 0 0 1px rgb(18 13 20 / 0.1),
+    inset 0 1px 0 rgb(255 255 255 / 0.3);
+  pointer-events: none;
+}
+
+/* La foto se endereza y se ensancha para cubrir las puntas de la diagonal */
+.cine__media {
+  position: absolute;
+  inset: 0 -16%;
+  transform: skewX(calc(var(--skew) * -1));
+}
+
+.cine__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0;
+  transition: transform 700ms var(--ease-out);
+}
+
+/* Sin foto: lila profundo con los labios del logo */
+.cine__img.nophoto {
+  background:
+    radial-gradient(70% 90% at 30% 20%, var(--lilac-300), transparent 70%),
+    linear-gradient(135deg, var(--lilac-500), var(--plum-700));
+}
+
+.cine__img.nophoto svg {
+  width: 34%;
+  fill: rgb(255 255 255 / 0.55);
+  transform: translateY(-14%);
+}
+
+/* Velo: un toque arriba para el borde y negro elegante abajo para el nombre */
+.cine__shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgb(18 13 20 / 0.1), transparent 26%),
+    linear-gradient(0deg, rgb(18 13 20 / 0.92) 0%, rgb(18 13 20 / 0.62) 34%, rgb(18 13 20 / 0.08) 66%, transparent 78%);
+}
+
+.cine__label {
+  position: absolute;
+  left: 22px;
+  right: 22px;
+  bottom: 16px;
+  display: grid;
+  gap: 5px;
+  color: var(--noir-text);
+  transform: skewX(calc(var(--skew) * -1));
+}
+
+.cine__name {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 1.05rem + 0.7vw, 1.55rem);
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  text-shadow: 0 1px 14px rgb(18 13 20 / 0.45);
+}
+
+.cine__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.cine__count {
+  color: var(--noir-text-2);
+}
+
+.cine__go {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--lilac-300);
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(-8px);
+  transition:
+    opacity 300ms var(--ease-out),
+    transform 420ms var(--ease-out);
+}
+
+.cine__go svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* Elegida: doble aro (blanco + lila) y una palomita */
+.cine__card.is-active .cine__frame {
+  box-shadow:
+    0 0 0 3px #fff,
+    0 0 0 6px var(--lilac-500),
+    0 22px 40px -20px rgb(18 13 20 / 0.55);
+}
+
+.cine__check {
+  position: absolute;
+  top: 12px;
+  right: 18px;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--lilac-500);
+  color: #fff;
+  box-shadow: 0 6px 14px -6px rgb(18 13 20 / 0.6);
+  transform: skewX(calc(var(--skew) * -1));
+}
+
+.cine__check svg {
+  width: 17px;
+  height: 17px;
+  stroke-width: 2.6;
+}
+
+/* Con mouse: la tarjeta bajo el cursor crece un poco, se eleva y su foto se acerca */
+@media (hover: hover) and (pointer: fine) {
+  .cine__card:hover {
+    z-index: 1;
+    transform: translateY(-6px) scale(1.07);
+  }
+
+  .cine__card:hover .cine__frame {
+    box-shadow:
+      0 4px 10px rgb(18 13 20 / 0.12),
+      0 34px 56px -24px rgb(18 13 20 / 0.62);
+  }
+
+  .cine__card.is-active:hover .cine__frame {
+    box-shadow:
+      0 0 0 3px #fff,
+      0 0 0 6px var(--lilac-500),
+      0 34px 56px -24px rgb(18 13 20 / 0.62);
+  }
+
+  .cine__card:hover .cine__img {
+    transform: scale(1.06);
+  }
+
+  .cine__card:hover .cine__go {
+    opacity: 1;
+    transform: none;
+  }
+
+  .cine__card:active {
+    transform: translateY(-3px) scale(1.04);
+    transition-duration: 120ms;
+  }
+}
+
+/* Teclado: el mismo realce, con el aro de foco en la diagonal */
+.cine__card:focus-visible {
+  z-index: 1;
+  outline: none;
+  transform: translateY(-6px) scale(1.07);
+}
+
+.cine__card:focus-visible .cine__frame {
+  outline: 3px solid var(--lav-500);
+  outline-offset: 4px;
+}
+
+.cine__card:focus-visible .cine__go {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Celular: la fila llega al borde, la siguiente tarjeta se asoma y se desliza con el dedo ---------- */
+@media (max-width: 720px) {
+  .cine {
+    --skew: -7deg;
+    --card-w: min(240px, 68vw);
+    --gap: 14px;
+  }
+
+  /* La inclinación saca cada esquina ~10 px: el margen la incluye para que no roce el borde */
+  .cine__row {
+    margin-inline: calc(-1 * var(--gutter));
+    padding-inline: calc(var(--gutter) + 10px);
+    padding-block: 12px 30px;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: calc(var(--gutter) + 10px);
+  }
+
+  .cine__label {
+    left: 18px;
+    right: 16px;
+    bottom: 13px;
+  }
+
+  .cine__name {
+    font-size: 1.22rem;
+  }
+
+  .cine__meta {
+    font-size: 12.5px;
+  }
+}
+
+/* Reducir movimiento: sin crecer ni acercar; el realce queda en la sombra y el texto */
+@media (prefers-reduced-motion: reduce) {
+  .cine__card:hover,
+  .cine__card:active,
+  .cine__card:focus-visible {
+    transform: none;
+  }
+
+  .cine__card:hover .cine__img {
+    transform: none;
+  }
+}

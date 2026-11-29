@@ -1,0 +1,775 @@
+/*
+ * Pro Beauty · tienda · Portada: carátulas que pasan solas, cada una con su diseño y su tipografía.
+ *  - Todas las carátulas viven en la misma celda de la cuadrícula: la portada mide lo que la más alta
+ *    y no cambia de alto al rotar.
+ *  - Entrada coreografiada: el fondo se materializa (fundido + escala + desenfoque) y el texto llega
+ *    en ola desde el lado hacia donde se avanza (título → texto → botones → vitrina). La que se va sale
+ *    por el mismo camino, más corta y toda junta.
+ *  - Indicador de tiempo estilo iOS: la píldora del punto activo se llena (useAutoplay).
+ */
+.hero {
+  padding: 4px var(--gutter) 0;
+}
+
+.hero__frame {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  max-width: 1320px;
+  margin-inline: auto;
+  border-radius: var(--r-xl);
+  background: var(--lilac-200);
+}
+
+.hero__stage {
+  display: grid;
+  touch-action: pan-y;
+}
+
+/* ---------- Carátula ---------- */
+.slide {
+  --pad: clamp(32px, 5vw, 72px);
+  grid-area: 1 / 1;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  min-height: clamp(560px, calc(100svh - 128px), 780px);
+  padding: var(--pad) var(--pad) calc(var(--pad) + 30px);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 560ms var(--ease-out),
+    visibility 0s linear 600ms;
+}
+
+.slide.is-active {
+  z-index: 2;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 720ms var(--ease-out),
+    visibility 0s;
+}
+
+.slide.is-leaving {
+  z-index: 1;
+}
+
+.slide__bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  transform: scale(1.06);
+  filter: blur(10px);
+  transition:
+    transform 1000ms var(--ease-out),
+    filter 760ms var(--ease-out);
+}
+
+.slide.is-active .slide__bg {
+  transform: none;
+  filter: none;
+}
+
+.slide__media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.slide__veil {
+  position: absolute;
+  inset: 0;
+}
+
+.slide__inner {
+  position: relative;
+  min-width: 0;
+}
+
+.slide__copy {
+  position: relative;
+  min-width: 0;
+}
+
+.slide__title {
+  text-wrap: balance;
+}
+
+.slide__text {
+  margin-top: 22px;
+  max-width: 46ch;
+  font-size: clamp(16.5px, 1.6vw, 18.5px);
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+.slide__ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.slide__ctas .btn {
+  --bh: 54px;
+  padding: 0 26px;
+  font-size: 15.5px;
+}
+
+/* Botón perla (sobre negro o sobre foto) y botón negro (sobre claro): los toques de negro elegante */
+.btn--pearl {
+  background: #fff;
+  color: var(--noir);
+  box-shadow:
+    inset 0 -1px 0 rgb(18 13 20 / 0.08),
+    0 16px 34px -18px rgb(0 0 0 / 0.7);
+}
+
+.btn--pearl:hover {
+  background: var(--lilac-100);
+}
+
+.btn--noir {
+  background: var(--noir);
+  color: #fff;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.14),
+    0 16px 32px -16px rgb(18 13 20 / 0.6);
+}
+
+.btn--noir:hover {
+  background: var(--noir-3);
+}
+
+/* ---------- Coreografía ---------- */
+.slide__part {
+  --sx: 1;
+}
+
+.slide.dir-prev .slide__part {
+  --sx: -1;
+}
+
+/* Al cargar la página, la primera llega después de la bienvenida del logo (--intro) */
+.slide.is-active .slide__part {
+  animation: pb-llega 900ms var(--ease-out) both;
+  animation-delay: calc(var(--intro, 0s) + var(--p, 0) * 90ms);
+}
+
+.hero.has-moved .slide.is-active .slide__part {
+  animation-name: pb-entra;
+  animation-duration: 760ms;
+  animation-delay: calc(60ms + var(--p, 0) * 75ms);
+}
+
+.slide.is-leaving .slide__part {
+  opacity: 0;
+  transform: translate3d(calc(var(--sx) * -0.55 * var(--d, 24px)), 0, 0);
+  transition:
+    opacity 300ms var(--ease-out),
+    transform 420ms var(--ease-out);
+}
+
+@keyframes pb-llega {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+    filter: blur(8px);
+  }
+}
+
+@keyframes pb-entra {
+  from {
+    opacity: 0;
+    transform: translate3d(calc(var(--sx) * var(--d, 24px)), 0, 0);
+    filter: blur(var(--b, 0px));
+  }
+}
+
+/* Mientras el dedo arrastra, nada más se mueve */
+.hero__stage.is-dragging .slide__part {
+  animation: none;
+}
+
+/* ---------- Lila editorial ---------- */
+.slide--lila .slide__bg {
+  background:
+    radial-gradient(70% 90% at 0% 0%, #fff 0%, transparent 55%),
+    radial-gradient(80% 90% at 100% 100%, var(--lav-200) 0%, transparent 60%),
+    linear-gradient(160deg, var(--lilac-100), var(--lilac-200) 55%, var(--lilac-300));
+}
+
+.slide--lila .slide__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  align-items: center;
+  gap: clamp(28px, 4vw, 56px);
+}
+
+.slide--lila .slide__copy {
+  max-width: 600px;
+}
+
+.slide--lila .slide__title {
+  font-family: var(--font-display);
+  font-size: clamp(2.7rem, 6vw, 5.3rem);
+  line-height: 1;
+  letter-spacing: -0.025em;
+  color: var(--plum-900);
+}
+
+.slide__art {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.slide__aura {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+}
+
+.slide__aura--a {
+  width: 46%;
+  aspect-ratio: 1;
+  right: 6%;
+  top: -14%;
+  background: rgb(255 255 255 / 0.85);
+}
+
+.slide__aura--b {
+  width: 38%;
+  aspect-ratio: 1;
+  right: -8%;
+  bottom: -18%;
+  background: rgb(169 157 233 / 0.55);
+}
+
+.slide__lips {
+  position: absolute;
+  right: 1%;
+  top: 6%;
+  width: 60%;
+  fill: rgb(255 255 255 / 0.62);
+  filter: drop-shadow(0 30px 60px rgb(70 22 70 / 0.08));
+}
+
+/* Lila con foto: velo ciruela y texto claro */
+.slide--lila.has-media .slide__veil {
+  background: linear-gradient(100deg, rgb(43 10 42 / 0.66), rgb(43 10 42 / 0.28) 55%, rgb(43 10 42 / 0.06));
+}
+
+.slide--lila.has-media .slide__title,
+.slide--lila.has-media .slide__text {
+  color: #fff;
+}
+
+.slide--lila.has-media .slide__title .em {
+  color: var(--lilac-300);
+}
+
+/* ---------- Negro elegante ---------- */
+.slide--noir {
+  color: var(--noir-text);
+}
+
+.slide--noir .slide__bg {
+  background:
+    radial-gradient(52% 70% at 78% 40%, rgb(169 157 233 / 0.24), transparent 64%),
+    radial-gradient(46% 60% at 6% 104%, rgb(161 111 203 / 0.22), transparent 62%),
+    linear-gradient(160deg, var(--noir-2), var(--noir) 62%);
+}
+
+.slide--noir .slide__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
+  align-items: center;
+}
+
+.slide--noir .slide__copy {
+  max-width: 620px;
+}
+
+.slide--noir .slide__title {
+  font-family: var(--font-noir);
+  font-weight: 500;
+  font-size: clamp(2.9rem, 6vw, 5.5rem);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  color: var(--noir-text);
+}
+
+.slide--noir .slide__title .em {
+  font-style: italic;
+  font-weight: 420;
+  color: var(--lilac-300);
+}
+
+.slide--noir .slide__text {
+  max-width: 40ch;
+  color: var(--noir-text-2);
+}
+
+.slide__art--noir {
+  left: auto;
+  width: 58%;
+}
+
+.slide__art--noir svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.slide__sparks path {
+  fill: var(--lilac-200);
+  opacity: 0.85;
+}
+
+.slide--noir.has-media .slide__veil {
+  background: linear-gradient(90deg, rgb(18 13 20 / 0.9), rgb(18 13 20 / 0.6) 46%, rgb(18 13 20 / 0.12));
+}
+
+/* ---------- Romance ---------- */
+.slide--romance .slide__bg {
+  background:
+    radial-gradient(60% 55% at 50% 46%, #fff 0%, transparent 72%),
+    radial-gradient(40% 50% at 100% 0%, rgb(223 218 251 / 0.75), transparent 70%),
+    linear-gradient(180deg, #fffbfe, #fbf3fc 56%, var(--lilac-100));
+}
+
+.slide--romance .slide__inner {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+
+.slide--romance .slide__copy {
+  display: grid;
+  justify-items: center;
+  max-width: 860px;
+}
+
+.slide--romance .slide__title {
+  font-family: var(--font-fashion);
+  font-weight: 400;
+  font-size: clamp(2.9rem, 6.4vw, 5.6rem);
+  line-height: 1.04;
+  letter-spacing: 0.005em;
+  color: var(--plum-950);
+}
+
+/* La palabra en caligrafía: en línea (no inline-block) para que la puntuación que sigue no se separe */
+.slide--romance .slide__title .em {
+  padding-inline: 0.04em 0.08em;
+  font-family: var(--font-script);
+  font-size: 1.36em;
+  line-height: 0.6;
+  letter-spacing: 0;
+  color: var(--lilac-600);
+}
+
+.slide--romance .slide__text {
+  max-width: 44ch;
+  margin-inline: auto;
+}
+
+.slide--romance .slide__ctas {
+  justify-content: center;
+}
+
+.slide__watermark {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(56%, 640px);
+  translate: -50% -50%;
+  fill: rgb(228 204 246 / 0.26);
+}
+
+.slide__petals {
+  position: absolute;
+  width: clamp(130px, 17vw, 240px);
+  height: auto;
+}
+
+.slide__petals--tl {
+  left: -2%;
+  top: -3%;
+}
+
+.slide__petals--tr {
+  right: -2%;
+  top: -4%;
+}
+
+.slide__petals--bl {
+  left: -3%;
+  bottom: -5%;
+}
+
+.slide__petals--br {
+  right: -3%;
+  bottom: -6%;
+}
+
+.slide--romance.has-media .slide__veil {
+  background: radial-gradient(
+    64% 62% at 50% 50%,
+    rgb(255 251 255 / 0.9),
+    rgb(255 251 255 / 0.62) 62%,
+    rgb(255 251 255 / 0.28)
+  );
+}
+
+/* ---------- Vitrina de favoritos (lila) ---------- */
+.hero__shelf {
+  position: relative;
+  z-index: 1;
+  padding: 18px;
+  border-radius: 32px;
+}
+
+.hero__shelf-title {
+  margin: 2px 4px 14px;
+  font-family: var(--font-display);
+  font-size: 21px;
+  line-height: 1.2;
+  color: var(--plum-900);
+}
+
+.hero__shelf-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.shelf-item {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+
+.shelf-item__media {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  border-radius: 20px;
+  background: radial-gradient(90% 70% at 50% 30%, #fff, var(--lilac-100));
+}
+
+.shelf-item__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 600ms var(--ease-out);
+}
+
+.shelf-item__media:hover img {
+  transform: scale(1.04);
+}
+
+.shelf-item__row {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 0 2px;
+}
+
+.shelf-item__row > div {
+  min-width: 0;
+}
+
+.shelf-item__name {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.shelf-item__price {
+  margin-top: 3px;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+.shelf-item__add {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: -4px -4px 0 0;
+  border-radius: 50%;
+  background: var(--plum-900);
+  color: #fff;
+  transition: transform 120ms var(--ease-out);
+}
+
+.shelf-item__add:active {
+  transform: scale(0.92);
+}
+
+.shelf-item__add svg {
+  width: 19px;
+  height: 19px;
+}
+
+/* Esqueletos mientras llega la tienda */
+.hero__sk {
+  display: grid;
+  gap: 14px;
+}
+
+.sk-title {
+  display: block;
+  height: clamp(44px, 6vw, 72px);
+  border-radius: 18px;
+}
+
+.sk-line {
+  display: block;
+  height: 14px;
+  margin-top: 10px;
+  border-radius: 8px;
+}
+
+/* ---------- Indicador de tiempo (estilo iOS) ---------- */
+.hero__controls {
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  bottom: clamp(12px, 2vw, 20px);
+  translate: -50% 0;
+  display: flex;
+  align-items: center;
+  height: 44px;
+  padding: 0 0 0 8px;
+  border-radius: var(--r-pill);
+  color: var(--noir);
+  background: rgb(255 255 255 / 0.56);
+  -webkit-backdrop-filter: blur(18px) saturate(170%);
+  backdrop-filter: blur(18px) saturate(170%);
+  border: 1px solid rgb(255 255 255 / 0.72);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.9),
+    0 12px 26px -16px rgb(18 13 20 / 0.5);
+  transition:
+    background-color 500ms var(--ease-out),
+    border-color 500ms var(--ease-out),
+    color 500ms var(--ease-out);
+}
+
+.hero__controls.is-dark {
+  color: #fff;
+  background: rgb(255 255 255 / 0.1);
+  border-color: rgb(255 255 255 / 0.16);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.16),
+    0 12px 26px -16px rgb(0 0 0 / 0.7);
+}
+
+.hero__dots {
+  display: flex;
+  align-items: center;
+}
+
+.hero__dot {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 44px;
+  transition: width 460ms var(--ease-out);
+}
+
+.hero__dot.is-on {
+  width: 46px;
+}
+
+.hero__dot-track {
+  position: relative;
+  overflow: hidden;
+  width: 7px;
+  height: 7px;
+  border-radius: 99px;
+  background: color-mix(in srgb, currentColor 26%, transparent);
+  transition:
+    width 460ms var(--ease-out),
+    background-color 160ms;
+}
+
+.hero__dot.is-on .hero__dot-track {
+  width: 32px;
+}
+
+.hero__dot:not(.is-on):hover .hero__dot-track {
+  background: color-mix(in srgb, currentColor 55%, transparent);
+}
+
+.hero__dot-fill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.hero__pause {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: inherit;
+}
+
+.hero__pause span {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: color-mix(in srgb, currentColor 9%, transparent);
+  transition:
+    background-color 160ms,
+    transform 120ms var(--ease-out);
+}
+
+.hero__pause:hover span {
+  background: color-mix(in srgb, currentColor 17%, transparent);
+}
+
+.hero__pause:active span {
+  transform: scale(0.9);
+}
+
+.hero__pause svg {
+  width: 13px;
+  height: 13px;
+  fill: currentColor;
+}
+
+.hero__controls :focus-visible {
+  outline-offset: -2px;
+}
+
+/* ---------- Celular ---------- */
+@media (max-width: 900px) {
+  .hero__frame {
+    border-radius: 30px;
+  }
+
+  .slide {
+    align-items: start;
+    min-height: 0;
+    padding: 40px 22px 84px;
+  }
+
+  .slide__bg {
+    filter: blur(6px);
+  }
+
+  .slide--lila .slide__inner,
+  .slide--noir .slide__inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .slide__lips {
+    width: 118%;
+    right: -34%;
+    top: 34%;
+  }
+
+  .hero__shelf {
+    margin-inline: -8px;
+    padding: 14px;
+    border-radius: 26px;
+  }
+
+  .hero__shelf-row {
+    grid-auto-flow: column;
+    grid-template-columns: none;
+    grid-auto-columns: 42%;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .hero__shelf-row > * {
+    scroll-snap-align: start;
+  }
+
+  .slide--lila.has-media .slide__veil {
+    background: linear-gradient(180deg, rgb(43 10 42 / 0.6), rgb(43 10 42 / 0.22));
+  }
+
+  /* Noir: el bodegón abajo, debajo del texto */
+  .slide__art--noir {
+    inset: auto 0 0;
+    width: 100%;
+    height: 50%;
+  }
+
+  .slide--noir.has-media .slide__veil {
+    background: linear-gradient(180deg, rgb(18 13 20 / 0.88), rgb(18 13 20 / 0.5) 60%, rgb(18 13 20 / 0.25));
+  }
+
+  .slide--romance {
+    align-items: center;
+  }
+
+  .slide__petals {
+    width: clamp(110px, 32vw, 170px);
+  }
+
+  .slide__watermark {
+    width: 92%;
+  }
+}
+
+/* ---------- Menos movimiento: solo fundidos ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .slide {
+    transition:
+      opacity 380ms ease,
+      visibility 0s linear 400ms !important;
+  }
+
+  .slide.is-active {
+    transition:
+      opacity 380ms ease,
+      visibility 0s !important;
+  }
+
+  .slide__bg,
+  .slide.is-active .slide__bg {
+    transform: none !important;
+    filter: none !important;
+  }
+
+  .slide__part,
+  .slide.is-active .slide__part,
+  .slide.is-leaving .slide__part {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+
+  .hero__dot,
+  .hero__dot-track {
+    transition: none !important;
+  }
+}

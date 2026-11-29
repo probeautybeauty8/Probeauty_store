@@ -1,0 +1,15 @@
+---
+/** Panel de administración: se arma en el navegador (la sesión vive ahí). Mientras carga, el logo animado. */
+import Base from '@/layouts/Base.astro';
+import AdminApp from '@/features/admin/AdminApp';
+import LogoSvg from '@/shared/brand/LogoSvg.astro';
+import '@/styles/components/sheet.css';
+import '@/styles/surfaces/admin.css';
+---
+
+<Base title="Panel" description="Panel de administración de Pro Beauty." noindex bodyClass="admin-body">
+  <div class="boot" aria-hidden="true">
+    <LogoSvg class="boot__logo" />
+  </div>
+  <AdminApp client:only="react" />
+</Base>

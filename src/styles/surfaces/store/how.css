@@ -1,0 +1,534 @@
+/* Pro Beauty · tienda · «Cómo comprar»: los pasos y la conversación de WhatsApp. */
+/* ---------- Cómo comprar ---------- */
+.how {
+  padding-block: var(--section);
+  background:
+    radial-gradient(38% 58% at 76% 56%, rgb(201 163 230 / 0.42), transparent 72%),
+    linear-gradient(180deg, var(--lilac-50), var(--lilac-100));
+}
+
+.how__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  align-items: center;
+  gap: clamp(32px, 6vw, 80px);
+}
+
+.steps {
+  list-style: none;
+  margin: 28px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 22px;
+}
+
+.steps li {
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+/* Números en negro elegante con un halo blanco */
+.steps__n {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--noir);
+  color: var(--noir-text);
+  box-shadow:
+    0 0 0 5px rgb(255 255 255 / 0.75),
+    0 10px 24px -10px rgb(18 13 20 / 0.55);
+  font-family: var(--font-display);
+  font-size: 22px;
+}
+
+.steps h3 {
+  font: 650 18px/1.3 var(--font-ui);
+  margin: 4px 0 4px;
+}
+
+.steps p {
+  color: var(--ink-2);
+}
+
+/* ---------- iPhone negro ---------- */
+.wphone {
+  justify-self: center;
+  display: grid;
+  justify-items: center;
+  width: min(100%, 332px);
+}
+
+.wphone__fig {
+  width: 100%;
+  margin: 0;
+}
+
+.wphone__device {
+  position: relative;
+  height: 650px;
+  padding: 11px;
+  border-radius: 56px;
+  background: linear-gradient(150deg, var(--noir-3), var(--noir) 38%, #050306);
+  box-shadow:
+    inset 0 0 0 1.5px rgb(255 255 255 / 0.12),
+    inset 0 0 0 4px #000,
+    0 2px 4px rgb(18 13 20 / 0.22),
+    0 44px 80px -30px rgb(70 22 70 / 0.55),
+    0 20px 40px -20px rgb(18 13 20 / 0.5);
+}
+
+/* Botones de volumen (izquierda) y de encendido (derecha) */
+.wphone__device::before,
+.wphone__device::after {
+  content: '';
+  position: absolute;
+  width: 3px;
+  background: var(--noir-2);
+}
+
+.wphone__device::before {
+  left: -3px;
+  top: 126px;
+  height: 128px;
+  border-radius: 2px 0 0 2px;
+  background: linear-gradient(var(--noir-2) 0 42%, transparent 42% 56%, var(--noir-2) 56% 100%);
+}
+
+.wphone__device::after {
+  right: -3px;
+  top: 178px;
+  height: 78px;
+  border-radius: 0 2px 2px 0;
+}
+
+.wphone__screen {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 45px;
+  background: #efeae2;
+  isolation: isolate;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter Variable', 'Segoe UI', system-ui, sans-serif;
+  color: #111b21;
+}
+
+.wphone__island {
+  position: absolute;
+  top: 11px;
+  left: 50%;
+  z-index: 3;
+  width: 92px;
+  height: 27px;
+  border-radius: 20px;
+  background: #000;
+  transform: translateX(-50%);
+}
+
+.wphone__status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 48px;
+  padding: 12px 24px 0 32px;
+  background: #f7f7f7;
+  color: #000;
+}
+
+.wphone__time {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.wphone__icons {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.wphone__icons svg {
+  fill: currentColor;
+}
+
+/* ---------- Chat de WhatsApp (claro, estilo iOS) ---------- */
+.wchat__head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 52px;
+  padding: 0 14px 0 6px;
+  background: #f7f7f7;
+  border-bottom: 1px solid rgb(0 0 0 / 0.09);
+}
+
+.wchat__back {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  color: #007aff;
+}
+
+.wchat__avatar {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--lilac-200);
+}
+
+.wchat__avatar svg {
+  width: 74%;
+  fill: var(--plum-900);
+}
+
+.wchat__who {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  line-height: 1.2;
+}
+
+.wchat__who strong {
+  overflow: hidden;
+  font-size: 15.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.wchat__who small {
+  font-size: 12px;
+  color: #56656e;
+}
+
+.wchat__icon {
+  flex: none;
+  width: 23px;
+  height: 23px;
+  color: #007aff;
+}
+
+.wchat__icon + .wchat__icon {
+  margin-left: 12px;
+}
+
+.wchat__body {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+  padding: 10px 10px 8px;
+}
+
+.wchat__wall {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.wchat__list {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.wchat__date {
+  align-self: center;
+  margin: 2px 0 6px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: rgb(255 255 255 / 0.94);
+  box-shadow: 0 1px 0.5px rgb(11 20 26 / 0.13);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: #54656f;
+}
+
+/* Burbujas: verde a la derecha (la clienta), blanca a la izquierda (la tienda) */
+.wb {
+  position: relative;
+  max-width: 86%;
+  padding: 6px 8px 7px 9px;
+  border-radius: 9px;
+  font-size: 14.5px;
+  line-height: 1.36;
+  overflow-wrap: anywhere;
+  box-shadow: 0 1px 0.5px rgb(11 20 26 / 0.13);
+  animation: wb-in 360ms var(--ease-out) both;
+}
+
+.wb--gap {
+  margin-top: 6px;
+}
+
+.wb--out {
+  align-self: flex-end;
+  background: #d9fdd3;
+  transform-origin: 100% 100%;
+}
+
+.wb--in {
+  align-self: flex-start;
+  background: #fff;
+  transform-origin: 0 100%;
+}
+
+/* Colita de la burbuja (abajo, como en iOS) */
+.wb--out.wb--tail {
+  border-bottom-right-radius: 0;
+}
+
+.wb--in.wb--tail {
+  border-bottom-left-radius: 0;
+}
+
+.wb--tail::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  width: 10px;
+  height: 13px;
+  background: inherit;
+}
+
+.wb--out.wb--tail::after {
+  right: -9px;
+  clip-path: path('M0 0C0 7 3 11 10 13H0Z');
+}
+
+.wb--in.wb--tail::after {
+  left: -9px;
+  clip-path: path('M10 0C10 7 7 11 0 13H10Z');
+}
+
+.wb__line {
+  display: block;
+  min-height: 1em;
+  white-space: pre-wrap;
+}
+
+.wb__line strong {
+  font-weight: 650;
+}
+
+/* Espacio al final del texto para que la hora no se encime (como en WhatsApp) */
+.wb__spacer {
+  display: inline-block;
+  width: 80px;
+  height: 1px;
+}
+
+.wb__spacer--in {
+  width: 62px;
+}
+
+.wb__meta {
+  position: absolute;
+  right: 8px;
+  bottom: 5px;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 11px;
+  line-height: 1;
+  color: #56656e;
+  white-space: nowrap;
+}
+
+.wb__ticks {
+  width: 16px;
+  height: 11px;
+  color: #8696a0;
+  transition: color 320ms var(--ease-out);
+}
+
+.wb__ticks.is-read {
+  color: #53bdeb;
+}
+
+/* «Escribiendo…» */
+.wb--typing {
+  padding: 12px 14px;
+}
+
+.wb__dots {
+  display: flex;
+  gap: 4px;
+}
+
+.wb__dots i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #8696a0;
+  animation: wb-punto 1.2s ease-in-out infinite;
+}
+
+.wb__dots i:nth-child(2) {
+  animation-delay: 150ms;
+}
+
+.wb__dots i:nth-child(3) {
+  animation-delay: 300ms;
+}
+
+@keyframes wb-in {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+}
+
+@keyframes wb-punto {
+  0%,
+  60%,
+  100% {
+    opacity: 0.45;
+    transform: translateY(0);
+  }
+
+  30% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+}
+
+/* Barra para escribir y la barra de inicio del iPhone */
+.wchat__input {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 14px 27px;
+  background: #f7f7f7;
+  border-top: 1px solid rgb(0 0 0 / 0.08);
+  color: #007aff;
+}
+
+.wchat__input svg {
+  flex: none;
+  width: 23px;
+  height: 23px;
+}
+
+.wchat__field {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid #e3e3e6;
+  border-radius: 16px;
+  background: #fff;
+  font-size: 14px;
+  color: #6e6e73;
+}
+
+.wphone__home {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  width: 118px;
+  height: 5px;
+  border-radius: 3px;
+  background: #000;
+  transform: translateX(-50%);
+}
+
+.wphone__cap {
+  margin-top: 18px;
+  text-align: center;
+  font-size: 13.5px;
+  color: var(--ink-2);
+}
+
+.wphone__replay {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  margin-top: 2px;
+  padding: 0 16px;
+  border-radius: var(--r-pill);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--plum-800);
+  transition:
+    background-color 180ms var(--ease-out),
+    opacity 240ms var(--ease-out);
+}
+
+.wphone__replay:hover {
+  background: rgb(70 22 70 / 0.06);
+}
+
+.wphone__replay:active {
+  transform: scale(0.97);
+}
+
+.wphone__replay svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Mientras la conversación corre, el botón guarda su lugar (la página no salta) */
+.wphone__replay.is-waiting {
+  visibility: hidden;
+  opacity: 0;
+}
+
+@media (max-width: 860px) {
+  .how__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .how {
+    background:
+      radial-gradient(70% 34% at 50% 74%, rgb(201 163 230 / 0.4), transparent 72%),
+      linear-gradient(180deg, var(--lilac-50), var(--lilac-100));
+  }
+}
+
+@media (max-width: 560px) {
+  .wphone {
+    width: min(100%, 318px);
+  }
+
+  .wphone__device {
+    height: 592px;
+    padding: 10px;
+    border-radius: 52px;
+  }
+
+  .wphone__screen {
+    border-radius: 42px;
+  }
+
+  .wb {
+    font-size: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wb,
+  .wb__dots i {
+    animation: none;
+  }
+}

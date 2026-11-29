@@ -1,0 +1,10 @@
+---
+/** Página 404 (enlace roto o producto que ya no existe). Los servicios de hosting la sirven sola. */
+import Base from '@/layouts/Base.astro';
+import NotFound from '@/features/storefront/NotFound';
+import '@/styles/surfaces/not-found.css';
+---
+
+<Base title="Página no encontrada" description="Esta página no existe en Pro Beauty." noindex>
+  <NotFound client:load />
+</Base>

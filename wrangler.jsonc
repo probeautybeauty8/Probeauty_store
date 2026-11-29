@@ -1,0 +1,16 @@
+// Publicación en Cloudflare Workers como sitio estático (sin servidor): sirve la carpeta dist/ que genera
+// «npm run build». public/_headers (seguridad y caché) se copia a dist/ y Cloudflare lo aplica.
+// Publicar: npm run deploy (necesita una sesión de wrangler o CLOUDFLARE_API_TOKEN de la cuenta de Pro Beauty).
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "probeauty",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist",
+    // /login → login.html, /admin → admin.html; lo que no existe recibe 404.html con estado 404.
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+  },
+  "workers_dev": true,
+  "preview_urls": false,
+}

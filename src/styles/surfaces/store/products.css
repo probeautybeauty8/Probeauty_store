@@ -1,0 +1,391 @@
+/* Pro Beauty · tienda · Productos: carriles, tarjeta de producto y la tienda con filtros. */
+/* ---------- Carriles ---------- */
+.rail {
+  padding-block: var(--section);
+  background: var(--lilac-100);
+}
+
+.rail--big {
+  background:
+    radial-gradient(60% 80% at 100% 0%, rgb(255 255 255 / 0.7), transparent 60%),
+    linear-gradient(180deg, var(--lilac-200), var(--lilac-100));
+}
+
+.rail__arrows {
+  display: flex;
+  gap: 8px;
+}
+
+.rail__track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: clamp(210px, 23.5%, 290px);
+  gap: 18px;
+  overflow-x: auto;
+  padding: 4px 4px 12px;
+  margin-inline: -4px;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.rail--big .rail__track {
+  grid-auto-columns: clamp(240px, 31.5%, 380px);
+}
+
+.rail__track > * {
+  scroll-snap-align: start;
+}
+
+@media (max-width: 640px) {
+  .rail__track {
+    grid-auto-columns: 62%;
+  }
+
+  .rail--big .rail__track {
+    grid-auto-columns: 78%;
+  }
+}
+
+/* ---------- Tarjeta de producto ---------- */
+.pcard {
+  position: relative;
+  min-width: 0;
+}
+
+.pcard__media {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  border-radius: 24px;
+  background: radial-gradient(90% 70% at 50% 32%, #fff, var(--lilac-100) 70%, var(--lilac-200));
+}
+
+.pcard__open {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.pcard__img,
+.pcard__open .nophoto {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition:
+    transform 700ms var(--ease-out),
+    opacity 420ms var(--ease-out);
+}
+
+.pcard__media:hover .pcard__img {
+  transform: scale(1.04);
+}
+
+.pcard.is-sold .pcard__img {
+  filter: saturate(0.4);
+  opacity: 0.75;
+}
+
+.pcard__badges {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: flex;
+  gap: 6px;
+  pointer-events: none;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  height: 26px;
+  padding: 0 11px;
+  border-radius: var(--r-pill);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.chip--new {
+  background: rgb(255 255 255 / 0.85);
+  color: var(--lav-600);
+  box-shadow: 0 4px 12px -6px rgb(70 22 70 / 0.3);
+}
+
+.chip--off {
+  background: var(--plum-900);
+  color: #fff;
+}
+
+.pcard__add {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--glass-fill-strong);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-edge);
+  box-shadow: var(--glass-light), var(--shadow-1);
+  color: var(--plum-900);
+  transition:
+    background-color 180ms,
+    color 180ms,
+    transform 120ms var(--ease-out);
+}
+
+.pcard__add:hover {
+  background: var(--plum-900);
+  color: #fff;
+}
+
+.pcard__add:active {
+  transform: scale(0.92);
+}
+
+.pcard__add svg {
+  width: 20px;
+  height: 20px;
+}
+
+.pcard__sold {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  padding: 7px 14px;
+  border-radius: var(--r-pill);
+  background: rgb(255 255 255 / 0.9);
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.pcard__body {
+  display: grid;
+  gap: 4px;
+  padding: 13px 4px 0;
+}
+
+.pcard__brand {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.pcard__name button {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  text-align: left;
+  font: 600 15.5px/1.3 var(--font-ui);
+  color: var(--ink);
+}
+
+.pcard--lg .pcard__name button {
+  font-size: 17px;
+}
+
+.price {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.price__now {
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--plum-900);
+}
+
+.price__old {
+  font-size: 13px;
+  color: var(--ink-3);
+}
+
+.price--ask {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--lav-600);
+}
+
+.price--big .price__now {
+  font-size: 24px;
+}
+
+.price--big.price--ask {
+  font-size: 16px;
+}
+
+.pcard__shades {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 4px;
+}
+
+.dot {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 2px #fff,
+    0 0 0 3px var(--line-2);
+}
+
+.pcard__more {
+  margin-left: 4px;
+  font-size: 12px;
+  color: var(--ink-3);
+}
+
+.pcard__stock {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--lav-600);
+}
+
+.pcard--skeleton .pcard__media {
+  border-radius: 24px;
+}
+
+.nophoto {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(80% 70% at 50% 35%, #fff, var(--lilac-200));
+}
+
+.nophoto svg {
+  width: 52%;
+  fill: var(--lilac-400);
+}
+
+/* ---------- La tienda ---------- */
+.shop {
+  padding-block: var(--section);
+  background: linear-gradient(180deg, #fff, var(--lilac-50));
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: min(100%, 360px);
+  height: 52px;
+  padding: 0 18px;
+  border-radius: var(--r-pill);
+  box-shadow: var(--glass-light), var(--shadow-1);
+}
+
+.search svg {
+  width: 19px;
+  height: 19px;
+  color: var(--ink-3);
+  flex: none;
+}
+
+.search input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  background: none;
+  font-size: 16px;
+  outline: none;
+}
+
+.chips {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 2px 2px 14px;
+  margin-bottom: 18px;
+  scrollbar-width: none;
+}
+
+.chipbtn {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: var(--r-pill);
+  background: var(--lilac-100);
+  border: 1px solid var(--line);
+  font-size: 14.5px;
+  font-weight: 600;
+  transition:
+    background-color 180ms,
+    color 180ms;
+}
+
+.chipbtn svg {
+  width: 17px;
+  height: 17px;
+}
+
+.chipbtn .num {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-3);
+}
+
+.chipbtn.is-active {
+  background: var(--plum-900);
+  border-color: var(--plum-900);
+  color: #fff;
+}
+
+.chipbtn.is-active .num {
+  color: var(--lilac-300);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 30px 20px;
+}
+
+@media (max-width: 1080px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 12px;
+  }
+
+  .pcard__media {
+    border-radius: 20px;
+  }
+
+  .pcard__name button {
+    font-size: 14.5px;
+  }
+}
+
+.empty {
+  padding: 40px 0;
+  text-align: center;
+  color: var(--ink-2);
+}
+
+.empty button {
+  margin-left: 6px;
+  font-weight: 650;
+  color: var(--lav-600);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

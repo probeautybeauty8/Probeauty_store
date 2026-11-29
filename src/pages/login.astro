@@ -1,0 +1,10 @@
+---
+/** Inicio de sesión del panel (página propia, con su escena floral y el logo animado). */
+import Base from '@/layouts/Base.astro';
+import LoginApp from '@/features/auth/LoginApp';
+import '@/styles/surfaces/login.css';
+---
+
+<Base title="Iniciar sesión" description="Entra al panel de Pro Beauty." noindex>
+  <LoginApp client:load />
+</Base>

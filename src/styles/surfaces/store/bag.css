@@ -1,0 +1,255 @@
+/* Pro Beauty · tienda · La bolsa, el error de carga y la vista previa dentro del panel. */
+/* ---------- Bolsa ---------- */
+.bag__title .num {
+  font-family: var(--font-ui);
+  font-size: 15px;
+  color: var(--ink-3);
+}
+
+.bag__empty {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 48px 8px;
+  text-align: center;
+}
+
+.bag__empty-art {
+  display: grid;
+  place-items: center;
+  width: 88px;
+  height: 88px;
+  margin-bottom: 8px;
+  border-radius: 50%;
+  background: var(--lilac-200);
+  color: var(--plum-900);
+}
+
+.bag__empty-art svg {
+  width: 36px;
+  height: 36px;
+}
+
+.bag__empty h3 {
+  font-size: 26px;
+}
+
+.bag__empty p {
+  margin-bottom: 10px;
+  color: var(--ink-2);
+}
+
+.bag__lines {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.bline {
+  display: grid;
+  grid-template-columns: 74px minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: center;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.bline__img {
+  overflow: hidden;
+  width: 74px;
+  aspect-ratio: 4 / 5;
+  border-radius: 14px;
+  background: var(--lilac-100);
+}
+
+.bline__img img,
+.bline__img .nophoto {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.bline__name {
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+.bline__shade {
+  font-size: 13px;
+  color: var(--ink-3);
+}
+
+.bline__price {
+  margin-top: 4px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.bline__ctrl {
+  display: grid;
+  justify-items: end;
+  gap: 4px;
+}
+
+.bline__remove {
+  min-height: 32px;
+  font-size: 12.5px;
+  color: var(--ink-3);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.bag__form {
+  display: grid;
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.bag__preview {
+  margin-top: 18px;
+  border-radius: 18px;
+  background: var(--lilac-50);
+  border: 1px solid var(--line);
+}
+
+.bag__preview summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 52px;
+  padding: 0 16px;
+  list-style: none;
+  cursor: pointer;
+  font-weight: 650;
+  font-size: 14.5px;
+}
+
+.bag__preview summary::-webkit-details-marker {
+  display: none;
+}
+
+.bag__preview summary svg {
+  width: 18px;
+  height: 18px;
+  transition: transform 240ms var(--ease-out);
+}
+
+.bag__preview[open] summary svg {
+  transform: rotate(180deg);
+}
+
+/* Burbuja con el mensaje que se va a enviar por WhatsApp */
+.wa-bubble {
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: #fff;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #2a1a29;
+  box-shadow: 0 1px 1px rgb(70 22 70 / 0.08);
+}
+
+.wa-bubble--out {
+  margin-left: 16px;
+  border-top-right-radius: 4px;
+  background: #f1e6fd;
+}
+
+.wa-line {
+  display: block;
+  min-height: 1em;
+  white-space: pre-wrap;
+}
+
+.bag__preview .wa-bubble {
+  margin: 0 12px 12px;
+  background: #f1e6fd;
+}
+
+.bag__checkout {
+  display: grid;
+  gap: 10px;
+}
+
+.bag__total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  font-weight: 600;
+}
+
+.bag__total small {
+  font-weight: 500;
+  color: var(--ink-3);
+}
+
+.bag__total strong {
+  font-size: 22px;
+  color: var(--plum-900);
+}
+
+.bag__pending,
+.bag__nowa {
+  font-size: 13.5px;
+  color: var(--ink-2);
+}
+
+.bag__send {
+  --bh: 54px;
+}
+
+.bag__sent {
+  display: grid;
+  gap: 12px;
+  font-size: 14.5px;
+  color: var(--ink-2);
+}
+
+.bag__sent strong {
+  color: var(--ink);
+}
+
+.bag__sent-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* ---------- Error de carga ---------- */
+.loadfail {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  margin-block: 24px;
+  padding: 28px;
+  border-radius: 24px;
+  background: var(--danger-soft);
+  text-align: center;
+  color: var(--danger);
+}
+
+/* ---------- Vista previa dentro del panel ---------- */
+.store.is-preview [data-section] {
+  position: relative;
+  cursor: pointer;
+}
+
+.store.is-preview [data-section]:hover {
+  outline: 2px dashed var(--lav-500);
+  outline-offset: -6px;
+}
+
+.store.is-preview [data-section]:hover::after {
+  content: 'Editar';
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 5;
+  padding: 6px 14px;
+  border-radius: var(--r-pill);
+  background: var(--lav-600);
+  color: #fff;
+  font: 600 13px/1.4 var(--font-ui);
+}

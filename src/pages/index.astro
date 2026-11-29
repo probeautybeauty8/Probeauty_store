@@ -1,0 +1,54 @@
+---
+/**
+ * La tienda: bienvenida con el logo animado (HTML puro, aparece al instante y se va sola)
+ * y la tienda completa como una isla de React.
+ */
+import Base from '@/layouts/Base.astro';
+import StoreApp from '@/features/storefront/StoreApp';
+import LogoSvg from '@/shared/brand/LogoSvg.astro';
+import '@/styles/components/sheet.css';
+// Una hoja por sección, en el orden de la página (el orden importa para la cascada)
+import '@/styles/surfaces/store/base.css';
+import '@/styles/surfaces/store/hero.css';
+import '@/styles/surfaces/store/categories.css';
+import '@/styles/surfaces/store/products.css';
+import '@/styles/surfaces/store/about.css';
+import '@/styles/surfaces/store/how.css';
+import '@/styles/surfaces/store/banner.css';
+import '@/styles/surfaces/store/faq.css';
+import '@/styles/surfaces/store/band.css';
+import '@/styles/surfaces/store/footer.css';
+import '@/styles/surfaces/store/product-sheet.css';
+import '@/styles/surfaces/store/bag.css';
+---
+
+<Base>
+  <div class="intro" id="pb-intro" role="presentation">
+    <LogoSvg class="intro__logo" />
+  </div>
+  <StoreApp client:load />
+  <script is:inline>
+    (function () {
+      var intro = document.getElementById('pb-intro');
+      if (!intro) return;
+      var html = document.documentElement;
+      if (html.classList.contains('logo-propio') || html.classList.contains('sin-intro')) {
+        intro.remove();
+        return;
+      }
+      var gone = false;
+      function salir() {
+        if (gone) return;
+        gone = true;
+        intro.classList.add('is-out');
+        setTimeout(function () {
+          intro.remove();
+        }, 720);
+      }
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      setTimeout(salir, reduce ? 450 : 2050);
+      intro.addEventListener('click', salir);
+      window.addEventListener('keydown', salir, { once: true });
+    })();
+  </script>
+</Base>

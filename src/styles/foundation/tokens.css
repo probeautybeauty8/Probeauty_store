@@ -1,0 +1,127 @@
+/*
+ * Pro Beauty · tokens de diseño.
+ * Lila y blanco dominan; la lavanda es el acento minoritario; la tinta es el ciruela del logo.
+ * Material: vidrio líquido sutil (translúcido, con borde de luz arriba), nunca recargado.
+ */
+:root {
+  /* Tinta (ciruela del logo) */
+  --plum-950: #2b0a2a;
+  --plum-900: #461646;
+  --plum-800: #5a2259;
+  --plum-700: #713170;
+  --plum-600: #8a4887;
+
+  /* Lila (dominante) */
+  --lilac-25: #fdfbff;
+  --lilac-50: #faf5fe;
+  --lilac-100: #f5ecfc;
+  --lilac-200: #efdffa; /* fondo del logo */
+  --lilac-300: #e4ccf6;
+  --lilac-400: #d3b0ee;
+  --lilac-500: #bd90e2;
+  --lilac-600: #935dc3; /* énfasis de títulos: ≥3:1 incluso sobre los fondos lila */
+
+  /* Lavanda (acento, minoría) */
+  --lav-100: #eeebfd;
+  --lav-200: #dfdafb;
+  --lav-300: #c6bdf5;
+  --lav-400: #a99de9;
+  --lav-500: #8b7cdb;
+  --lav-600: #6c5cc2;
+
+  --white: #ffffff;
+
+  /* Negro elegante (con un susurro de ciruela): detalles de lujo, nunca fondos de toda la página */
+  --noir: #120d14;
+  --noir-2: #1d1621;
+  --noir-3: #2a2230;
+  --noir-line: rgb(255 255 255 / 0.12);
+  --noir-text: #f6effa;
+  --noir-text-2: rgb(246 239 250 / 0.72);
+
+  /* Papeles */
+  --ink: var(--plum-900);
+  --ink-2: #6a4467; /* texto secundario: ciruela suave, nunca gris */
+  --ink-3: #7b5975; /* ≥4.5:1 sobre lila 100 */
+  --line: rgb(70 22 70 / 0.1);
+  --line-2: rgb(70 22 70 / 0.16);
+  --danger: #b42357;
+  --danger-soft: #fde8ef;
+  --ok: #2f7d5b;
+  --ok-soft: #e3f4ec;
+
+  /* Vidrio */
+  --glass-fill: linear-gradient(180deg, rgb(255 255 255 / 0.74), rgb(255 255 255 / 0.52));
+  --glass-fill-strong: linear-gradient(180deg, rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.76));
+  --glass-edge: rgb(255 255 255 / 0.72);
+  --glass-blur: blur(22px) saturate(170%);
+  --glass-light: inset 0 1px 0 rgb(255 255 255 / 0.95), inset 0 -1px 0 rgb(255 255 255 / 0.3);
+
+  /* Vidrio líquido (estilo iOS 18): más transparente, con refracción y un brillo que recorre el borde */
+  --liquid-fill: linear-gradient(145deg, rgb(255 255 255 / 0.46), rgb(255 255 255 / 0.2) 48%, rgb(255 255 255 / 0.34));
+  --liquid-blur: blur(28px) saturate(185%) brightness(1.04);
+  --liquid-edge: rgb(255 255 255 / 0.55);
+  /* Solo arriba y abajo: el borde degradado de .liquid ya ilumina los lados (nunca una franja lateral) */
+  --liquid-light: inset 0 1px 0 rgb(255 255 255 / 0.9), inset 0 -1px 0 rgb(255 255 255 / 0.25);
+  --liquid-sheen: radial-gradient(120% 60% at 18% 0%, rgb(255 255 255 / 0.55), transparent 55%);
+
+  /* Profundidad (siempre con desplazamiento y difuminado) */
+  --shadow-1: 0 1px 2px rgb(70 22 70 / 0.06), 0 6px 16px -6px rgb(70 22 70 / 0.12);
+  --shadow-2: 0 2px 6px rgb(70 22 70 / 0.06), 0 22px 44px -20px rgb(70 22 70 / 0.3);
+  --shadow-3: 0 30px 80px -32px rgb(70 22 70 / 0.42);
+
+  /* Forma */
+  --r-sm: 12px;
+  --r-md: 18px;
+  --r-lg: 26px;
+  --r-xl: 36px;
+  --r-pill: 999px;
+
+  /* Tipografía */
+  --font-display: 'Gloock', 'Didot', 'Bodoni 72', Georgia, serif;
+  --font-ui: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter Variable', 'Segoe UI', system-ui, sans-serif;
+  /* Carátulas de la portada: cada diseño con su voz */
+  --font-noir: 'Bodoni Moda Variable', 'Bodoni 72', Didot, Georgia, serif;
+  --font-fashion: 'Italiana', Didot, 'Bodoni 72', Georgia, serif;
+  --font-script: 'Pinyon Script', 'Snell Roundhand', 'Apple Chancery', cursive;
+
+  /* Movimiento */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* Espaciado */
+  --gutter: clamp(16px, 4vw, 40px);
+  --section: clamp(64px, 10vw, 128px);
+  --max: 1240px;
+
+  color-scheme: light;
+}
+
+/* Menos transparencia: superficies sólidas, sin desenfoque */
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --glass-fill: linear-gradient(#fff, #fff);
+    --glass-fill-strong: linear-gradient(#fff, #fff);
+    --glass-blur: none;
+    --liquid-fill: linear-gradient(#fff, #fff);
+    --liquid-blur: none;
+    --liquid-sheen: none;
+  }
+}
+
+/* Más contraste: bordes definidos y tinta más oscura */
+@media (prefers-contrast: more) {
+  :root {
+    --ink-2: var(--plum-900);
+    --ink-3: var(--plum-800);
+    --glass-fill: linear-gradient(#fff, #fff);
+    --glass-fill-strong: linear-gradient(#fff, #fff);
+    --glass-blur: none;
+    --glass-edge: var(--plum-900);
+    --liquid-fill: linear-gradient(#fff, #fff);
+    --liquid-blur: none;
+    --liquid-sheen: none;
+    --liquid-edge: var(--plum-900);
+    --line: rgb(70 22 70 / 0.4);
+  }
+}

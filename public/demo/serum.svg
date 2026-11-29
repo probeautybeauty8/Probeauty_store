@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000">
+<defs>
+<radialGradient id="fondo" cx="50%" cy="38%" r="75%">
+  <stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#f6edfd"/><stop offset="1" stop-color="#e8d6f7"/>
+</radialGradient>
+<linearGradient id="ciruela" x1="0" x2="1">
+  <stop offset="0" stop-color="#3a1039"/><stop offset=".35" stop-color="#7a3a77"/><stop offset=".55" stop-color="#9a5a96"/><stop offset="1" stop-color="#40123f"/>
+</linearGradient>
+<linearGradient id="oro" x1="0" x2="1">
+  <stop offset="0" stop-color="#b98f55"/><stop offset=".45" stop-color="#f4e1b0"/><stop offset=".6" stop-color="#e6c98d"/><stop offset="1" stop-color="#a8804a"/>
+</linearGradient>
+<linearGradient id="vidrio" x1="0" x2="1">
+  <stop offset="0" stop-color="#ffffff" stop-opacity=".75"/><stop offset=".25" stop-color="#ffffff" stop-opacity=".25"/><stop offset=".7" stop-color="#ffffff" stop-opacity=".1"/><stop offset="1" stop-color="#ffffff" stop-opacity=".55"/>
+</linearGradient>
+<linearGradient id="brillo" x1="0" x2="1">
+  <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+</linearGradient>
+<filter id="sombra" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="18"/></filter>
+<linearGradient id="lav" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#d9d2fb"/><stop offset="1" stop-color="#9d8fe3"/></linearGradient></defs>
+<rect width="800" height="1000" fill="url(#fondo)"/>
+<ellipse cx="400" cy="870" rx="210" ry="30" fill="#461646" opacity=".16" filter="url(#sombra)"/>
+
+<path d="M372 150q28-30 56 0v120h-56Z" fill="url(#ciruela)"/>
+<rect x="352" y="262" width="96" height="72" rx="10" fill="url(#oro)"/>
+<path d="M330 360q0-30 30-30h80q30 0 30 30v40q60 40 60 110v300q0 40-40 40H310q-40 0-40-40V510q0-70 60-110Z" fill="url(#lav)"/>
+<path d="M330 360q0-30 30-30h80q30 0 30 30v40q60 40 60 110v300q0 40-40 40H310q-40 0-40-40V510q0-70 60-110Z" fill="url(#vidrio)"/>
+<rect x="292" y="520" width="22" height="300" rx="11" fill="#fff" opacity=".55"/>
+<rect x="330" y="600" width="140" height="150" rx="10" fill="#fff" opacity=".55"/>
+<rect x="352" y="640" width="96" height="10" rx="5" fill="#8a4887" opacity=".5"/>
+<rect x="364" y="664" width="72" height="8" rx="4" fill="#8a4887" opacity=".35"/>
+
+</svg>

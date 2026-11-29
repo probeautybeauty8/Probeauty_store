@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000">
+<defs>
+<radialGradient id="fondo" cx="50%" cy="38%" r="75%">
+  <stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#f6edfd"/><stop offset="1" stop-color="#e8d6f7"/>
+</radialGradient>
+<linearGradient id="ciruela" x1="0" x2="1">
+  <stop offset="0" stop-color="#3a1039"/><stop offset=".35" stop-color="#7a3a77"/><stop offset=".55" stop-color="#9a5a96"/><stop offset="1" stop-color="#40123f"/>
+</linearGradient>
+<linearGradient id="oro" x1="0" x2="1">
+  <stop offset="0" stop-color="#b98f55"/><stop offset=".45" stop-color="#f4e1b0"/><stop offset=".6" stop-color="#e6c98d"/><stop offset="1" stop-color="#a8804a"/>
+</linearGradient>
+<linearGradient id="vidrio" x1="0" x2="1">
+  <stop offset="0" stop-color="#ffffff" stop-opacity=".75"/><stop offset=".25" stop-color="#ffffff" stop-opacity=".25"/><stop offset=".7" stop-color="#ffffff" stop-opacity=".1"/><stop offset="1" stop-color="#ffffff" stop-opacity=".55"/>
+</linearGradient>
+<linearGradient id="brillo" x1="0" x2="1">
+  <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+</linearGradient>
+<filter id="sombra" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="18"/></filter>
+<linearGradient id="espejo2" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f6eefc"/><stop offset="1" stop-color="#cdb8e8"/></linearGradient><linearGradient id="polvo" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f0b8c8"/><stop offset="1" stop-color="#d58aa6"/></linearGradient><radialGradient id="pan2" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".1"/></radialGradient></defs>
+<rect width="800" height="1000" fill="url(#fondo)"/>
+<ellipse cx="400" cy="870" rx="260" ry="30" fill="#461646" opacity=".16" filter="url(#sombra)"/>
+
+<ellipse cx="400" cy="330" rx="250" ry="120" fill="url(#espejo2)"/>
+<ellipse cx="400" cy="330" rx="222" ry="98" fill="#fff" opacity=".35"/>
+<circle cx="400" cy="600" r="250" fill="url(#ciruela)"/>
+<circle cx="400" cy="600" r="226" fill="url(#oro)"/>
+<circle cx="400" cy="600" r="200" fill="url(#polvo)"/>
+<circle cx="400" cy="600" r="200" fill="url(#pan2)"/>
+<path d="M330 600q35-40 70 0q35-40 70 0q-35 52-70 70q-35-18-70-70Z" fill="#fff" opacity=".22"/>
+
+</svg>

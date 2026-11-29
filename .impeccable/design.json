@@ -1,0 +1,327 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-25T00:30:00-06:00",
+  "title": "Design System: Pro Beauty",
+  "extensions": {
+    "colorMeta": {
+      "ciruela-tinta": {
+        "role": "primary",
+        "displayName": "Ciruela tinta",
+        "canonical": "#461646",
+        "tonalRamp": [
+          "#2b0a2a",
+          "#461646",
+          "#5a2259",
+          "#713170",
+          "#8a4887",
+          "#a9729f",
+          "#cfaecb",
+          "#efe2ee"
+        ]
+      },
+      "lila-enfasis": {
+        "role": "primary",
+        "displayName": "Lila de énfasis",
+        "canonical": "#935dc3",
+        "tonalRamp": [
+          "#4a2a66",
+          "#6b3f94",
+          "#935dc3",
+          "#bd90e2",
+          "#d3b0ee",
+          "#e4ccf6",
+          "#efdffa",
+          "#faf5fe"
+        ]
+      },
+      "lila-logo": {
+        "role": "secondary",
+        "displayName": "Lila logo",
+        "canonical": "#efdffa",
+        "tonalRamp": [
+          "#935dc3",
+          "#bd90e2",
+          "#d3b0ee",
+          "#e4ccf6",
+          "#efdffa",
+          "#f5ecfc",
+          "#faf5fe",
+          "#fdfbff"
+        ]
+      },
+      "lavanda-acento": {
+        "role": "tertiary",
+        "displayName": "Lavanda acento",
+        "canonical": "#a99de9",
+        "tonalRamp": [
+          "#3f3478",
+          "#6c5cc2",
+          "#8b7cdb",
+          "#a99de9",
+          "#c6bdf5",
+          "#dfdafb",
+          "#eeebfd",
+          "#f8f7fe"
+        ]
+      },
+      "lila-niebla": {
+        "role": "neutral",
+        "displayName": "Lila niebla",
+        "canonical": "#faf5fe",
+        "tonalRamp": [
+          "#6a4467",
+          "#7b5975",
+          "#d3b0ee",
+          "#e4ccf6",
+          "#efdffa",
+          "#f5ecfc",
+          "#faf5fe",
+          "#ffffff"
+        ]
+      },
+      "texto-secundario": {
+        "role": "neutral",
+        "displayName": "Ciruela suave (texto)",
+        "canonical": "#6a4467"
+      },
+      "negro-elegante": {
+        "role": "secondary",
+        "displayName": "Negro elegante",
+        "canonical": "#120d14",
+        "tonalRamp": [
+          "#06040a",
+          "#120d14",
+          "#1d1621",
+          "#2a2230",
+          "#3d3345",
+          "#5c5163",
+          "#8f8496",
+          "#f6effa"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Solo el título de la portada."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Títulos de sección y franja de contacto, con una palabra en lila de énfasis."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Vitrina de favoritos, hojas e inicio de sesión."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Lectura y formularios (16 px en el celular para evitar el zoom)."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Marca del producto en mayúsculas sobre su nombre."
+      },
+      "display-noir": {
+        "displayName": "Display noir",
+        "purpose": "Carátula «Negro elegante»: Bodoni Moda, cursiva para la palabra resaltada."
+      },
+      "display-fashion": {
+        "displayName": "Display moda",
+        "purpose": "Carátula «Romance»: Italiana fina y aireada."
+      },
+      "accent-script": {
+        "displayName": "Caligrafía",
+        "purpose": "Una sola palabra o frase grande (Romance, remate del banner)."
+      }
+    },
+    "shadows": [
+      {
+        "name": "reposo",
+        "value": "0 1px 2px rgb(70 22 70 / 0.06), 0 6px 16px -6px rgb(70 22 70 / 0.12)",
+        "purpose": "Botones de vidrio, chips y tarjetas en reposo."
+      },
+      {
+        "name": "flotante",
+        "value": "0 2px 6px rgb(70 22 70 / 0.06), 0 22px 44px -20px rgb(70 22 70 / 0.3)",
+        "purpose": "Vidrio que flota: menú, vitrina, tarjeta de inicio de sesión."
+      },
+      {
+        "name": "modal",
+        "value": "0 30px 80px -32px rgb(70 22 70 / 0.42)",
+        "purpose": "Hojas de producto y bolsa, página 404."
+      },
+      {
+        "name": "luz-del-vidrio",
+        "value": "inset 0 1px 0 rgb(255 255 255 / 0.95), inset 0 -1px 0 rgb(255 255 255 / 0.3)",
+        "purpose": "Borde de luz que siempre acompaña al relleno de vidrio."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Desaceleración por defecto: entradas, hojas, cambios de estado."
+      },
+      {
+        "name": "ease-in-out",
+        "value": "cubic-bezier(0.65, 0, 0.35, 1)",
+        "purpose": "Trazo del logo y brillo de los esqueletos de carga."
+      },
+      {
+        "name": "ease-beso",
+        "value": "cubic-bezier(0.34, 1.4, 0.64, 1)",
+        "purpose": "Único rebote del sitio: el beso de los labios del logo."
+      },
+      {
+        "name": "press",
+        "value": "transform: scale(0.97) en 120 ms",
+        "purpose": "Respuesta al presionar botones (0.9 a 0.94 en iconos)."
+      },
+      {
+        "name": "carrusel",
+        "value": "6.5 s por carátula; píldora que se llena con el tiempo",
+        "purpose": "Portada: rotación con pausa, fuera de pantalla quieta."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "menu",
+        "value": "960px"
+      },
+      {
+        "name": "hojas-inferiores",
+        "value": "760px"
+      },
+      {
+        "name": "carriles-a-sangre",
+        "value": "720px"
+      },
+      {
+        "name": "botones-apilados",
+        "value": "420px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botón principal",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Acciones que avanzan: Agregar a mi bolsa, Enviar pedido, Entrar a mi panel.",
+      "html": "<button class=\"ds-btn-ink\"><svg viewBox=\"0 0 24 24\" width=\"19\" height=\"19\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z\"/><path d=\"M3 6h18\"/><path d=\"M16 10a4 4 0 0 1-8 0\"/></svg>Agregar a mi bolsa</button>",
+      "css": ".ds-btn-ink { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px; border: 0; border-radius: 999px; background: #461646; color: #fff; font: 600 15px/1 -apple-system, BlinkMacSystemFont, 'Inter Variable', system-ui, sans-serif; box-shadow: 0 1px 0 rgb(255 255 255 / 0.18) inset, 0 14px 30px -14px rgb(70 22 70 / 0.65); cursor: pointer; transition: transform 120ms cubic-bezier(0.22, 1, 0.36, 1), background-color 200ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-btn-ink:hover { background: #5a2259; } .ds-btn-ink:active { transform: scale(0.97); } .ds-btn-ink:focus-visible { outline: 3px solid #8b7cdb; outline-offset: 3px; }"
+    },
+    {
+      "name": "Botón de vidrio",
+      "kind": "button",
+      "refersTo": "button-soft",
+      "description": "Acción secundaria sobre fondos lila o fotos.",
+      "html": "<button class=\"ds-btn-glass\">Pregúntame por WhatsApp</button>",
+      "css": ".ds-btn-glass { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border: 1px solid rgb(255 255 255 / 0.72); border-radius: 999px; background: linear-gradient(180deg, rgb(255 255 255 / 0.74), rgb(255 255 255 / 0.52)); -webkit-backdrop-filter: blur(22px) saturate(170%); backdrop-filter: blur(22px) saturate(170%); color: #461646; font: 600 15px/1 -apple-system, BlinkMacSystemFont, 'Inter Variable', system-ui, sans-serif; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.95), 0 1px 2px rgb(70 22 70 / 0.06), 0 6px 16px -6px rgb(70 22 70 / 0.12); cursor: pointer; transition: transform 120ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-btn-glass:hover { background: linear-gradient(180deg, rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.76)); } .ds-btn-glass:active { transform: scale(0.97); } .ds-btn-glass:focus-visible { outline: 3px solid #8b7cdb; outline-offset: 3px; }"
+    },
+    {
+      "name": "Botón perla",
+      "kind": "button",
+      "refersTo": "button-pearl",
+      "description": "Acción principal sobre negro (carátula «Negro elegante», franja de contacto).",
+      "html": "<div class=\"ds-noir\"><button class=\"ds-btn-pearl\">Ver novedades</button></div>",
+      "css": ".ds-noir { padding: 24px; background: #120d14; border-radius: 18px; } .ds-btn-pearl { min-height: 48px; padding: 0 22px; border: 0; border-radius: 999px; background: #fff; color: #120d14; font: 600 15px/1 -apple-system, BlinkMacSystemFont, 'Inter Variable', system-ui, sans-serif; cursor: pointer; box-shadow: 0 18px 40px -18px rgb(201 155 233 / 0.65); transition: transform 120ms cubic-bezier(0.22, 1, 0.36, 1), background-color 200ms; } .ds-btn-pearl:hover { background: #f5ecfc; } .ds-btn-pearl:active { transform: scale(0.97); } .ds-btn-pearl:focus-visible { outline: 3px solid #8b7cdb; outline-offset: 3px; }"
+    },
+    {
+      "name": "Campo de texto",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Campos de la bolsa, del inicio de sesión y del panel.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-field__label\">¿A nombre de quién?</span><input class=\"ds-input\" placeholder=\"Tu nombre\" /></label>",
+      "css": ".ds-field { display: grid; gap: 7px; font: 400 16px/1.4 -apple-system, BlinkMacSystemFont, 'Inter Variable', system-ui, sans-serif; color: #461646; } .ds-field__label { font-size: 14px; font-weight: 600; } .ds-input { min-height: 48px; padding: 12px 15px; border: 1px solid rgb(70 22 70 / 0.16); border-radius: 14px; background: rgb(255 255 255 / 0.8); color: #461646; font: inherit; transition: border-color 160ms, box-shadow 160ms, background-color 160ms; } .ds-input::placeholder { color: #7b5975; } .ds-input:focus { outline: none; border-color: #8b7cdb; box-shadow: 0 0 0 4px rgb(139 124 219 / 0.22); background: #fff; }"
+    },
+    {
+      "name": "Etiquetas de producto",
+      "kind": "chip",
+      "refersTo": "chip-nuevo",
+      "description": "«Nuevo» y descuento sobre la foto del producto.",
+      "html": "<div class=\"ds-chips\"><span class=\"ds-chip ds-chip--new\">Nuevo</span><span class=\"ds-chip ds-chip--off\">−14%</span></div>",
+      "css": ".ds-chips { display: flex; gap: 6px; } .ds-chip { display: inline-flex; align-items: center; height: 26px; padding: 0 11px; border-radius: 999px; font: 700 12px/1 -apple-system, BlinkMacSystemFont, 'Inter Variable', system-ui, sans-serif; letter-spacing: 0.02em; } .ds-chip--new { background: rgb(255 255 255 / 0.85); color: #6c5cc2; box-shadow: 0 4px 12px -6px rgb(70 22 70 / 0.3); } .ds-chip--off { background: #461646; color: #fff; }"
+    },
+    {
+      "name": "Menú de vidrio",
+      "kind": "nav",
+      "description": "Barra en píldora pegada arriba, con el logo, los enlaces y la bolsa.",
+      "html": "<nav class=\"ds-nav\"><strong class=\"ds-nav__logo\">pro beauty</strong><div class=\"ds-nav__links\"><a href=\"#\">Tienda</a><a href=\"#\">Categorías</a><a href=\"#\">Conóceme</a></div><button class=\"ds-nav__bag\" aria-label=\"Mi bolsa\"><svg viewBox=\"0 0 24 24\" width=\"21\" height=\"21\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z\"/><path d=\"M3 6h18\"/><path d=\"M16 10a4 4 0 0 1-8 0\"/></svg><span class=\"ds-nav__count\">2</span></button></nav>",
+      "css": ".ds-nav { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; height: 64px; padding: 0 8px 0 22px; border: 1px solid rgb(255 255 255 / 0.72); border-radius: 999px; background: linear-gradient(180deg, rgb(255 255 255 / 0.74), rgb(255 255 255 / 0.52)); -webkit-backdrop-filter: blur(22px) saturate(170%); backdrop-filter: blur(22px) saturate(170%); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.95), 0 2px 6px rgb(70 22 70 / 0.06), 0 22px 44px -20px rgb(70 22 70 / 0.3); color: #461646; font-family: -apple-system, BlinkMacSystemFont, 'Inter Variable', system-ui, sans-serif; } .ds-nav__logo { font: 400 24px/1 Gloock, Didot, Georgia, serif; } .ds-nav__links { display: flex; justify-content: center; gap: 2px; } .ds-nav__links a { padding: 10px 15px; border-radius: 999px; font-size: 14.5px; font-weight: 550; color: #461646; text-decoration: none; transition: background-color 180ms; } .ds-nav__links a:hover { background: rgb(70 22 70 / 0.06); } .ds-nav__links a:focus-visible { outline: 3px solid #8b7cdb; outline-offset: 3px; } .ds-nav__bag { position: relative; display: grid; place-items: center; width: 48px; height: 48px; border: 0; border-radius: 50%; background: #461646; color: #fff; cursor: pointer; transition: transform 120ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-nav__bag:active { transform: scale(0.94); } .ds-nav__count { position: absolute; top: -3px; right: -3px; min-width: 22px; height: 22px; padding: 0 6px; border: 2px solid #fff; border-radius: 99px; background: #a99de9; color: #2b0a2a; font-size: 11.5px; font-weight: 750; line-height: 18px; }"
+    },
+    {
+      "name": "Cinta de avisos",
+      "kind": "custom",
+      "refersTo": "cinta-avisos",
+      "description": "Un aviso a la vez, con flechas; rota con calma y se detiene al usarla.",
+      "html": "<div class=\"ds-aviso\"><button class=\"ds-aviso__nav\" aria-label=\"Aviso anterior\"><svg viewBox=\"0 0 24 24\" width=\"17\" height=\"17\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m15 18-6-6 6-6\"/></svg></button><p class=\"ds-aviso__msg\">Te ayudo a elegir tu tono ideal</p><button class=\"ds-aviso__nav\" aria-label=\"Aviso siguiente\"><svg viewBox=\"0 0 24 24\" width=\"17\" height=\"17\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m9 18 6-6-6-6\"/></svg></button></div>",
+      "css": ".ds-aviso { display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; min-height: 44px; background: #461646; color: #f5ecfc; font: 500 13px/1.35 -apple-system, BlinkMacSystemFont, 'Inter Variable', system-ui, sans-serif; letter-spacing: 0.01em; } .ds-aviso__msg { margin: 0; text-align: center; } .ds-aviso__nav { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 999px; background: none; color: #e4ccf6; cursor: pointer; transition: color 160ms; } .ds-aviso__nav:hover { color: #fff; } .ds-aviso__nav:focus-visible { outline: 3px solid #8b7cdb; outline-offset: -3px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "El tocador lila",
+    "overview": "Pro Beauty se siente como el tocador de la dueña: un mueble claro, ordenado y luminoso, con frascos de vidrio, pétalos lila y su firma (el logo con labios) presidiendo todo. La página es mitad vitrina, mitad conversación: muestra los productos con calma y lleva cada compra a WhatsApp, donde la dueña atiende en persona. El lila es su color favorito y manda en todo el sitio; el blanco da aire y la lavanda solo aparece como acento.\n\nEl vidrio es el material, no el adorno, y hay dos: el vidrio claro (menú, vitrina de favoritos, hojas del panel, tarjeta del inicio de sesión) y el vidrio líquido estilo iOS 18, más transparente y con un borde de luz que se refracta (la ficha de producto y las preguntas frecuentes). Todo lo demás es papel lila o blanco, con toques de negro elegante: la carátula «Negro elegante», la franja de contacto, los velos de la cartelera de categorías, el iPhone del chat y los botones de las flechas. La tipografía de títulos (Gloock) pone la elegancia editorial de una revista de belleza; cada carátula de la portada tiene su propia voz (Bodoni Moda, Italiana con caligrafía Pinyon Script) y el texto usa la letra del sistema de Apple para que la lectura y los formularios se sientan nativos en el iPhone de las clientas.\n\nEl movimiento tiene un protagonista, el logo, que se dibuja trazo a trazo, se rellena, los labios dan un beso y un reflejo de luz lo recorre. La portada rota sus carátulas con una barrita de tiempo como la de iOS y el chat de WhatsApp se reproduce solo una vez por visita; el resto de la interfaz responde rápido y desacelera sin rebotes.",
+    "keyCharacteristics": [
+      "Lila y blanco dominantes; lavanda solo como acento; ciruela del logo como tinta; negro elegante en detalles de lujo.",
+      "Dos vidrios: claro para lo que flota, líquido (transparente, borde de luz) para la ficha y las preguntas.",
+      "Portada con tres carátulas, cada una con su tipografía, y barrita de tiempo estilo iOS.",
+      "Títulos Gloock con una palabra en lila de énfasis (`*palabra*` en los textos editables).",
+      "Un único momento animado de autor: el logo. La interfaz desacelera, no rebota.",
+      "Táctil primero: áreas de toque de 44 px, hojas que se cierran arrastrando en el celular."
+    ],
+    "rules": [
+      {
+        "name": "La regla del lila que manda",
+        "body": "Lila y blanco cubren casi toda la pantalla; la lavanda nunca ocupa más que un detalle (un contador, una etiqueta, un destello).",
+        "section": "colors"
+      },
+      {
+        "name": "La regla de la tinta ciruela",
+        "body": "El texto y los botones de acción usan la ciruela del logo; el gris no existe en este sistema.",
+        "section": "colors"
+      },
+      {
+        "name": "La regla del negro joya",
+        "body": "El negro es un detalle, nunca el fondo de toda la página: aparece en bloques puntuales (una carátula, la franja de contacto) y en piezas pequeñas (flechas, marcos, numerales).",
+        "section": "colors"
+      },
+      {
+        "name": "La regla de la palabra lila",
+        "body": "Cada título lleva como máximo una palabra o frase corta en lila de énfasis, marcada con asteriscos en el panel. Nunca un título entero en lila ni texto con degradado.",
+        "section": "typography"
+      },
+      {
+        "name": "La regla de la caligrafía",
+        "body": "Pinyon Script solo para una palabra o frase corta y grande (la resaltada de «Romance», el remate del banner de fábrica). Nunca en párrafos, botones ni textos pequeños.",
+        "section": "typography"
+      },
+      {
+        "name": "La regla del espaciado que se cierra",
+        "body": "Los títulos grandes llevan espaciado negativo (-0.02em a -0.025em); el texto de lectura va en 0 o +0.01em.",
+        "section": "typography"
+      },
+      {
+        "name": "La regla de los dos vidrios",
+        "body": "Vidrio claro para lo que flota; vidrio líquido para la ficha de producto y las tarjetas de preguntas, siempre con color detrás (auras lila) para que se note. Nunca vidrio como fondo de una sección.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do usar la ciruela del logo (#461646) para el texto y las acciones principales, y el lila de énfasis (#935dc3) para una sola palabra por título.",
+      "Do usar vidrio claro para lo que flota (menú, vitrina, hojas del panel, tarjeta de inicio de sesión) y vidrio líquido para la ficha de producto y las preguntas, siempre con color detrás.",
+      "Do usar el negro elegante (#120d14) en bloques puntuales y piezas pequeñas, con texto perla encima.",
+      "Do mantener áreas de toque de 44 px y campos de 16 px en el celular.",
+      "Do desacelerar con `cubic-bezier(0.22, 1, 0.36, 1)` y presionar con escala 0.97; las hojas entran y salen por el mismo camino.",
+      "Do respetar «reducir movimiento», «reducir transparencia» y «más contraste»."
+    ],
+    "donts": [
+      "Don't usar grises: los textos de apoyo son ciruela suave (#6a4467, #7b5975).",
+      "Don't poner degradados en texto ni en piezas pequeñas (aros, botones, chips): los degradados lila solo existen como atmósfera suave de fondo (la bienvenida, la portada, la franja de contacto y la 404). Tampoco títulos enteros en lila.",
+      "Don't usar rebotes en la interfaz: el único rebote es el beso de los labios del logo.",
+      "Don't poner etiquetas pequeñas encima de los títulos, ni tarjetas dentro de tarjetas como estructura.",
+      "Don't animar contenido en bucle sin control: lo que rota (avisos, carátulas) muestra su avance, se pausa y se detiene al usarlo; el chat de ejemplo se reproduce una vez por visita.",
+      "Don't usar la caligrafía fuera de una palabra o frase grande, ni poner el negro de fondo a toda la página."
+    ]
+  }
+}

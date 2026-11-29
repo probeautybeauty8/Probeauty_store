@@ -1,0 +1,147 @@
+/* Pro Beauty · tienda · Contactos, redes y el pie de página. */
+/* ---------- Contactos y redes ---------- */
+.contacts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+}
+
+.contacts li {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 15px;
+  color: var(--ink-2);
+}
+
+.contacts svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  color: var(--lav-600);
+}
+
+.contacts a {
+  text-decoration: none;
+  color: var(--ink);
+  font-weight: 550;
+}
+
+.contacts a:hover {
+  text-decoration: underline;
+}
+
+.socials {
+  display: flex;
+  gap: 8px;
+}
+
+.socials__link {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.7);
+  border: 1px solid var(--glass-edge);
+  color: var(--plum-900);
+  transition:
+    background-color 180ms,
+    color 180ms,
+    transform 120ms;
+}
+
+.socials__link:hover {
+  background: var(--plum-900);
+  color: #fff;
+}
+
+.socials__link svg {
+  width: 21px;
+  height: 21px;
+}
+
+/* ---------- Pie ---------- */
+.footer {
+  padding: clamp(56px, 8vw, 96px) var(--gutter) 28px;
+  background: linear-gradient(180deg, #fff, var(--lilac-100));
+}
+
+.footer__logo {
+  width: min(100%, 720px);
+  margin: 0 auto clamp(48px, 7vw, 80px);
+}
+
+.footer__cols {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+  max-width: var(--max);
+  margin-inline: auto;
+}
+
+.footer__cols .contacts {
+  flex-direction: column;
+}
+
+.footer__cols .socials {
+  margin-top: 16px;
+}
+
+.footer__h {
+  margin-bottom: 14px;
+  font-family: var(--font-display);
+  font-size: 22px;
+}
+
+.footer ul:not(.contacts) {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.footer ul:not(.contacts) a {
+  display: inline-block;
+  padding: 7px 0;
+  color: var(--ink-2);
+  text-decoration: none;
+}
+
+.footer ul:not(.contacts) a:hover {
+  color: var(--plum-900);
+  text-decoration: underline;
+}
+
+.footer__legal {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 14px;
+  max-width: var(--max);
+  margin: 48px auto 0;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+  text-align: center;
+  font-size: 13px;
+  color: var(--ink-3);
+}
+
+.footer__demo {
+  padding: 2px 10px;
+  border-radius: var(--r-pill);
+  background: var(--lav-100);
+  color: var(--lav-600);
+  font-weight: 600;
+}
+
+@media (max-width: 860px) {
+  .footer__cols {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+}

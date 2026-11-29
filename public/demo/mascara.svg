@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000">
+<defs>
+<radialGradient id="fondo" cx="50%" cy="38%" r="75%">
+  <stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#f6edfd"/><stop offset="1" stop-color="#e8d6f7"/>
+</radialGradient>
+<linearGradient id="ciruela" x1="0" x2="1">
+  <stop offset="0" stop-color="#3a1039"/><stop offset=".35" stop-color="#7a3a77"/><stop offset=".55" stop-color="#9a5a96"/><stop offset="1" stop-color="#40123f"/>
+</linearGradient>
+<linearGradient id="oro" x1="0" x2="1">
+  <stop offset="0" stop-color="#b98f55"/><stop offset=".45" stop-color="#f4e1b0"/><stop offset=".6" stop-color="#e6c98d"/><stop offset="1" stop-color="#a8804a"/>
+</linearGradient>
+<linearGradient id="vidrio" x1="0" x2="1">
+  <stop offset="0" stop-color="#ffffff" stop-opacity=".75"/><stop offset=".25" stop-color="#ffffff" stop-opacity=".25"/><stop offset=".7" stop-color="#ffffff" stop-opacity=".1"/><stop offset="1" stop-color="#ffffff" stop-opacity=".55"/>
+</linearGradient>
+<linearGradient id="brillo" x1="0" x2="1">
+  <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+</linearGradient>
+<filter id="sombra" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="18"/></filter>
+</defs>
+<rect width="800" height="1000" fill="url(#fondo)"/>
+<ellipse cx="420" cy="880" rx="230" ry="28" fill="#461646" opacity=".16" filter="url(#sombra)"/>
+
+<g transform="rotate(32 520 520)">
+<rect x="500" y="250" width="30" height="300" rx="15" fill="#2b0a2a"/>
+<ellipse cx="515" cy="235" rx="34" ry="78" fill="#1d1320"/><line x1="481" x2="549" y1="175" y2="175" stroke="#3b2a3e" stroke-width="3"/><line x1="481" x2="549" y1="185" y2="185" stroke="#3b2a3e" stroke-width="3"/><line x1="481" x2="549" y1="195" y2="195" stroke="#3b2a3e" stroke-width="3"/><line x1="481" x2="549" y1="205" y2="205" stroke="#3b2a3e" stroke-width="3"/><line x1="481" x2="549" y1="215" y2="215" stroke="#3b2a3e" stroke-width="3"/><line x1="481" x2="549" y1="225" y2="225" stroke="#3b2a3e" stroke-width="3"/><line x1="481" x2="549" y1="235" y2="235" stroke="#3b2a3e" stroke-width="3"/><line x1="481" x2="549" y1="245" y2="245" stroke="#3b2a3e" stroke-width="3"/><line x1="481" x2="549" y1="255" y2="255" stroke="#3b2a3e" stroke-width="3"/><line x1="481" x2="549" y1="265" y2="265" stroke="#3b2a3e" stroke-width="3"/><line x1="481" x2="549" y1="275" y2="275" stroke="#3b2a3e" stroke-width="3"/><line x1="481" x2="549" y1="285" y2="285" stroke="#3b2a3e" stroke-width="3"/><line x1="481" x2="549" y1="295" y2="295" stroke="#3b2a3e" stroke-width="3"/>
+<rect x="490" y="540" width="50" height="260" rx="25" fill="url(#ciruela)"/>
+</g>
+<rect x="290" y="330" width="96" height="520" rx="48" fill="url(#ciruela)"/>
+<rect x="290" y="470" width="96" height="30" fill="url(#oro)"/>
+<rect x="306" y="350" width="16" height="480" rx="8" fill="#fff" opacity=".25"/>
+
+</svg>

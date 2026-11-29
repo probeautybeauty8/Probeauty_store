@@ -1,0 +1,29 @@
+---
+/** El mismo logo animado que Logo.tsx, en HTML puro (para la bienvenida, que aparece antes que React). */
+import { estrella } from '@/shared/brand/estrella';
+import { LOGO_PARTES, LOGO_VIEWBOX } from '@/shared/brand/logo-meta';
+
+interface Props {
+  class?: string;
+}
+const { class: className = '' } = Astro.props;
+---
+
+<svg
+  viewBox={LOGO_VIEWBOX}
+  class={`logo logo--svg logo--anim is-playing ${className}`}
+  role="img"
+  aria-label="Pro Beauty"
+>
+  {LOGO_PARTES.map((id, i) => <use href={`#pb-logo-${id}`} class={`logo__p logo__p--${id}`} style={`--i:${i}`} />)}
+  <g clip-path="url(#pb-logo-clip)" aria-hidden="true">
+    <g transform="skewX(-18)">
+      <rect class="logo__brillo" x="-420" y="-40" width="260" height="640" fill="url(#pb-logo-luz)"></rect>
+    </g>
+  </g>
+  <g aria-hidden="true">
+    <path class="logo__chispa" d={estrella(818, 34, 30)} style="--j:0"></path>
+    <path class="logo__chispa logo__chispa--b" d={estrella(752, 10, 15)} style="--j:1"></path>
+    <path class="logo__chispa" d={estrella(446, 190, 13)} style="--j:2"></path>
+  </g>
+</svg>

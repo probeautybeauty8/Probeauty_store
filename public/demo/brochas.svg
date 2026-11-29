@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000">
+<defs>
+<radialGradient id="fondo" cx="50%" cy="38%" r="75%">
+  <stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#f6edfd"/><stop offset="1" stop-color="#e8d6f7"/>
+</radialGradient>
+<linearGradient id="ciruela" x1="0" x2="1">
+  <stop offset="0" stop-color="#3a1039"/><stop offset=".35" stop-color="#7a3a77"/><stop offset=".55" stop-color="#9a5a96"/><stop offset="1" stop-color="#40123f"/>
+</linearGradient>
+<linearGradient id="oro" x1="0" x2="1">
+  <stop offset="0" stop-color="#b98f55"/><stop offset=".45" stop-color="#f4e1b0"/><stop offset=".6" stop-color="#e6c98d"/><stop offset="1" stop-color="#a8804a"/>
+</linearGradient>
+<linearGradient id="vidrio" x1="0" x2="1">
+  <stop offset="0" stop-color="#ffffff" stop-opacity=".75"/><stop offset=".25" stop-color="#ffffff" stop-opacity=".25"/><stop offset=".7" stop-color="#ffffff" stop-opacity=".1"/><stop offset="1" stop-color="#ffffff" stop-opacity=".55"/>
+</linearGradient>
+<linearGradient id="brillo" x1="0" x2="1">
+  <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+</linearGradient>
+<filter id="sombra" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="18"/></filter>
+<linearGradient id="vaso" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#e8d5f8"/><stop offset="1" stop-color="#c2a3e6"/></linearGradient></defs>
+<rect width="800" height="1000" fill="url(#fondo)"/>
+<ellipse cx="400" cy="870" rx="210" ry="30" fill="#461646" opacity=".16" filter="url(#sombra)"/>
+<g transform="rotate(-14 330 760)">
+<rect x="316" y="420" width="28" height="340" rx="12" fill="url(#ciruela)"/>
+<rect x="312" y="370" width="36" height="60" rx="8" fill="url(#oro)"/>
+<ellipse cx="330" cy="300" rx="58" ry="80" fill="#d8b59a"/>
+<ellipse cx="312.6" cy="276.0" rx="20.299999999999997" ry="40.0" fill="#fff" opacity=".35"/></g><g transform="rotate(0 400 760)">
+<rect x="386" y="366" width="28" height="394" rx="12" fill="url(#ciruela)"/>
+<rect x="382" y="316" width="36" height="60" rx="8" fill="url(#oro)"/>
+<ellipse cx="400" cy="230" rx="42" ry="96" fill="#efe2f7"/>
+<ellipse cx="387.4" cy="201.2" rx="14.7" ry="48.0" fill="#fff" opacity=".35"/></g><g transform="rotate(15 470 760)">
+<rect x="456" y="426" width="28" height="334" rx="12" fill="url(#ciruela)"/>
+<rect x="452" y="376" width="36" height="60" rx="8" fill="url(#oro)"/>
+<ellipse cx="470" cy="330" rx="36" ry="56" fill="#b98ad6"/>
+<ellipse cx="459.2" cy="313.2" rx="12.6" ry="28.0" fill="#fff" opacity=".35"/></g>
+<path d="M282 600h236l-18 250q-2 20-22 20H322q-20 0-22-20Z" fill="url(#vaso)"/>
+<path d="M282 600h236l-18 250q-2 20-22 20H322q-20 0-22-20Z" fill="url(#vidrio)"/>
+<rect x="276" y="588" width="248" height="26" rx="10" fill="url(#oro)"/>
+
+</svg>

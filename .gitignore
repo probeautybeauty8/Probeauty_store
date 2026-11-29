@@ -1,0 +1,27 @@
+# Dependencias y compilación
+node_modules/
+dist/
+.astro/
+
+# Variables privadas: nunca subir a GitHub
+.env
+.env.*
+!.env.example
+
+# Herramientas de diseño (solo lo de trabajo local)
+.impeccable/questions/
+.impeccable/mocks/
+.impeccable/review/
+.impeccable/config.local.json
+
+# Sistema
+.DS_Store
+Thumbs.db
+*.log
+
+# Cloudflare (wrangler) y secretos locales
+.wrangler/
+.dev.vars*
+
+# Notas internas del desarrollador (no son parte de la tienda)
+CONTEXTO-IA.md

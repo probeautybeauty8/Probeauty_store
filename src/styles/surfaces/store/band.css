@@ -1,0 +1,177 @@
+/* Pro Beauty · tienda · Franja de contacto: negro elegante de lado a lado, antes del pie. */
+.band {
+  position: relative;
+  overflow: clip;
+  isolation: isolate;
+  padding-block: clamp(64px, 9vw, 120px);
+  background:
+    linear-gradient(115deg, rgb(255 255 255 / 0.04), transparent 38%),
+    linear-gradient(180deg, var(--noir-2), var(--noir) 55%);
+  color: var(--noir-text);
+}
+
+/* Una sola luz lila que baña el lado del emblema (detrás del contenido) */
+.band__glow {
+  position: absolute;
+  z-index: -1;
+  width: min(620px, 80vw);
+  aspect-ratio: 1;
+  right: -6%;
+  top: -30%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(161 111 203 / 0.55), transparent 68%);
+  filter: blur(70px);
+  pointer-events: none;
+}
+
+.band__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  align-items: center;
+  gap: clamp(28px, 5vw, 72px);
+}
+
+.band__copy {
+  display: grid;
+  justify-items: start;
+  gap: 20px;
+}
+
+.band__title {
+  font-size: clamp(2.4rem, 5.6vw, 4.6rem);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  max-width: 15ch;
+  color: #fff;
+}
+
+.band__title .em {
+  color: var(--lilac-400);
+}
+
+.band__text {
+  max-width: 44ch;
+  font-size: 18px;
+  color: var(--noir-text-2);
+}
+
+/* Botón claro sobre el negro: la acción principal brilla */
+.band__cta {
+  --bh: 56px;
+  padding: 0 28px;
+  margin-top: 4px;
+  background: #fff;
+  color: var(--noir);
+  box-shadow:
+    inset 0 -1px 0 rgb(43 10 42 / 0.12),
+    0 18px 40px -18px rgb(201 155 233 / 0.65);
+}
+
+.band__cta:hover {
+  background: var(--lilac-100);
+}
+
+/* Contactos y redes en vidrio oscuro */
+.band__extra {
+  display: grid;
+  justify-items: start;
+  gap: 16px;
+  margin-top: 6px;
+  padding-top: 22px;
+  border-top: 1px solid var(--noir-line);
+}
+
+.band .contacts li {
+  color: var(--noir-text-2);
+}
+
+.band .contacts a {
+  color: #fff;
+}
+
+.band .contacts svg {
+  color: var(--lilac-400);
+}
+
+.band .socials__link {
+  background: rgb(255 255 255 / 0.08);
+  border-color: rgb(255 255 255 / 0.16);
+  color: #fff;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.band .socials__link:hover {
+  background: #fff;
+  color: var(--noir);
+}
+
+.band__art {
+  display: grid;
+  place-items: center;
+}
+
+.band__lips {
+  width: min(100%, 420px);
+  overflow: visible;
+}
+
+.band__spark {
+  fill: #fff;
+  opacity: 0.9;
+}
+
+.band__spark--b {
+  fill: var(--lilac-300);
+}
+
+.band__spark--c {
+  fill: var(--lav-300);
+}
+
+/* Los destellos se encienden girando mientras la franja entra en pantalla (ligado al desplazamiento) */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .band__art {
+      view-timeline-name: --banda;
+    }
+
+    .band__spark {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: pb-destello linear both;
+      animation-timeline: --banda;
+      animation-range: entry 10% cover 45%;
+    }
+
+    .band__spark--b {
+      animation-range: entry 25% cover 50%;
+    }
+
+    .band__spark--c {
+      animation-range: entry 35% cover 55%;
+    }
+  }
+}
+
+@keyframes pb-destello {
+  from {
+    opacity: 0;
+    transform: scale(0.2) rotate(-90deg);
+  }
+}
+
+@media (max-width: 860px) {
+  .band__inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .band__art {
+    order: -1;
+    justify-items: start;
+  }
+
+  .band__lips {
+    width: min(58%, 240px);
+  }
+}

@@ -1,0 +1,57 @@
+/* Pro Beauty · página 404. El mismo cielo lila de la bienvenida y una tarjeta de vidrio. */
+.nf {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: max(24px, env(safe-area-inset-top)) var(--gutter) max(24px, env(safe-area-inset-bottom));
+  background:
+    radial-gradient(60% 50% at 50% 40%, rgb(255 255 255 / 0.8), transparent 70%),
+    radial-gradient(90% 80% at 8% 0%, var(--lilac-300), transparent 60%),
+    radial-gradient(90% 80% at 100% 100%, var(--lav-200), transparent 55%), var(--lilac-200);
+}
+
+.nf__card {
+  width: min(100%, 540px);
+  display: grid;
+  justify-items: center;
+  padding: clamp(32px, 7vw, 56px) clamp(22px, 6vw, 52px);
+  border-radius: var(--r-xl);
+  text-align: center;
+  box-shadow: var(--glass-light), var(--shadow-3);
+}
+
+.nf__logo {
+  display: block;
+  width: min(250px, 66vw);
+  margin-bottom: clamp(22px, 4vw, 30px);
+  border-radius: var(--r-md);
+}
+
+.nf__title {
+  font-size: clamp(2rem, 1.3rem + 3vw, 2.85rem);
+  line-height: 1.06;
+  letter-spacing: -0.015em;
+  color: var(--plum-900);
+}
+
+.nf__text {
+  max-width: 38ch;
+  margin-top: 14px;
+  color: var(--ink-2);
+  font-size: 16.5px;
+}
+
+.nf__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+@media (max-width: 420px) {
+  .nf__actions {
+    flex-direction: column;
+    align-self: stretch;
+  }
+}

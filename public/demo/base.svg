@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000">
+<defs>
+<radialGradient id="fondo" cx="50%" cy="38%" r="75%">
+  <stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#f6edfd"/><stop offset="1" stop-color="#e8d6f7"/>
+</radialGradient>
+<linearGradient id="ciruela" x1="0" x2="1">
+  <stop offset="0" stop-color="#3a1039"/><stop offset=".35" stop-color="#7a3a77"/><stop offset=".55" stop-color="#9a5a96"/><stop offset="1" stop-color="#40123f"/>
+</linearGradient>
+<linearGradient id="oro" x1="0" x2="1">
+  <stop offset="0" stop-color="#b98f55"/><stop offset=".45" stop-color="#f4e1b0"/><stop offset=".6" stop-color="#e6c98d"/><stop offset="1" stop-color="#a8804a"/>
+</linearGradient>
+<linearGradient id="vidrio" x1="0" x2="1">
+  <stop offset="0" stop-color="#ffffff" stop-opacity=".75"/><stop offset=".25" stop-color="#ffffff" stop-opacity=".25"/><stop offset=".7" stop-color="#ffffff" stop-opacity=".1"/><stop offset="1" stop-color="#ffffff" stop-opacity=".55"/>
+</linearGradient>
+<linearGradient id="brillo" x1="0" x2="1">
+  <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+</linearGradient>
+<filter id="sombra" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="18"/></filter>
+<linearGradient id="liquido" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f3dfc8"/><stop offset="1" stop-color="#d6a97f"/></linearGradient></defs>
+<rect width="800" height="1000" fill="url(#fondo)"/>
+<ellipse cx="400" cy="870" rx="210" ry="30" fill="#461646" opacity=".16" filter="url(#sombra)"/>
+
+<rect x="378" y="200" width="44" height="60" rx="8" fill="url(#ciruela)"/>
+<path d="M378 214h-58q-12 0-12 12v14h70Z" fill="url(#ciruela)"/>
+<rect x="356" y="252" width="88" height="92" rx="12" fill="url(#ciruela)"/>
+<rect x="344" y="336" width="112" height="28" rx="8" fill="url(#oro)"/>
+<rect x="290" y="356" width="220" height="500" rx="40" fill="url(#liquido)"/>
+<rect x="290" y="356" width="220" height="500" rx="40" fill="url(#vidrio)"/>
+<rect x="306" y="380" width="22" height="440" rx="11" fill="#fff" opacity=".6"/>
+<rect x="340" y="560" width="120" height="120" rx="10" fill="#fff" opacity=".55"/>
+
+</svg>
