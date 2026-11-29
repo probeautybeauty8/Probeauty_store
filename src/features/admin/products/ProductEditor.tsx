@@ -290,27 +290,44 @@ export function ProductEditor({
               </Field>
             </Card>
 
+            {/* Dos decisiones aparte: contar las piezas (para «Agotado») y decir en la tienda cuántas quedan */}
             <Card title="Cantidad">
               <SwitchRow
-                title="Mostrar la cantidad disponible"
-                hint="Apagado: en la tienda solo se ven el nombre, la descripción y el precio, sin piezas disponibles."
-                checked={p.showQuantity}
-                onChange={(v) => set('showQuantity', v)}
+                title="Llevar la cuenta de las piezas"
+                hint={
+                  p.trackStock
+                    ? 'Con 0 se ve «Agotado» y nadie puede pedir más piezas de las que tienes.'
+                    : 'Apagado: no se cuentan las piezas y el producto siempre se puede pedir.'
+                }
+                checked={p.trackStock}
+                onChange={(v) => set('trackStock', v)}
               />
-              {p.showQuantity ? (
-                <Field label="Piezas disponibles" hint="Con 0 se muestra «Agotado» y no se puede agregar a la bolsa.">
-                  <TextInput
-                    type="number"
-                    inputMode="numeric"
-                    min={0}
-                    step={1}
-                    value={p.stock ?? ''}
-                    onChange={(e) =>
-                      set('stock', e.target.value === '' ? null : Math.max(0, Math.floor(Number(e.target.value))))
+              {p.trackStock ? (
+                <>
+                  <Field label="Piezas disponibles">
+                    <TextInput
+                      type="number"
+                      inputMode="numeric"
+                      min={0}
+                      step={1}
+                      value={p.stock ?? ''}
+                      onChange={(e) =>
+                        set('stock', e.target.value === '' ? null : Math.max(0, Math.floor(Number(e.target.value))))
+                      }
+                      placeholder="0"
+                    />
+                  </Field>
+                  <SwitchRow
+                    title="Mostrar en la tienda cuántas quedan"
+                    hint={
+                      p.showQuantity
+                        ? 'Las clientas ven «12 disponibles» y, cuando quedan pocas, «¡Quedan 3!».'
+                        : 'Apagado: las clientas no ven el número, solo «Agotado» cuando se acaben.'
                     }
-                    placeholder="0"
+                    checked={p.showQuantity}
+                    onChange={(v) => set('showQuantity', v)}
                   />
-                </Field>
+                </>
               ) : null}
             </Card>
 

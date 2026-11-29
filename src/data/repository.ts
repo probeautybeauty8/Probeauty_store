@@ -18,6 +18,12 @@ export interface Repository {
   session(): Promise<AdminUser | null>;
   signIn(email: string, password: string): Promise<AdminUser>;
   signOut(): Promise<void>;
+  /** Cambia la contraseña de la sesión abierta; pide la actual para confirmar que es ella. */
+  changePassword(current: string, next: string): Promise<void>;
+  /** Envía al correo un enlace para elegir una contraseña nueva (si el correo no existe, no dice nada). */
+  requestPasswordReset(email: string): Promise<void>;
+  /** Con el enlace del correo ya abierto: guarda la contraseña nueva y deja la sesión iniciada. */
+  completePasswordReset(next: string): Promise<AdminUser>;
 
   products(): Promise<Product[]>;
   saveProduct(p: ProductInput): Promise<Product>;

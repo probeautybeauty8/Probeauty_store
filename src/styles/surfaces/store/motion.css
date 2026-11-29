@@ -3,6 +3,10 @@
  * Atadas al desplazamiento (CSS «scroll-driven»): avanzan y retroceden con el dedo, sin JavaScript.
  * Sin soporte en el navegador o con «reducir movimiento», todo se ve quieto y completo desde el inicio.
  *
+ * Ojo: se escriben las propiedades sueltas (animation-name, animation-timeline…) y nunca el atajo
+ * «animation:». Al compilar, el minificador juntaba animation-timeline dentro del atajo, el navegador
+ * descartaba la regla completa y en la tienda publicada no se movía nada.
+ *
  * El momento principal: el video se abre de una ventana a toda la pantalla (reel.css) y la foto de
  * «Conóceme» se descubre desde la orilla. Alrededor, un mismo lenguaje: los títulos suben palabra por
  * palabra y lo demás llega escalonado. Solo transform, opacity, clip-path y un desenfoque leve.
@@ -25,7 +29,9 @@
 
     .split__w > span {
       display: inline-block;
-      animation: pb-palabra linear both;
+      animation-name: pb-palabra;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
       animation-timeline: --titulo;
       animation-range: entry calc(20% + var(--w, 0) * 7%) cover calc(30% + var(--w, 0) * 4%);
     }
@@ -35,14 +41,18 @@
     .about__text > p,
     .about__text > .btn,
     .banner__copy > * {
-      animation: pb-subir linear both;
+      animation-name: pb-subir;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
       animation-timeline: view();
       animation-range: entry 10% cover 30%;
     }
 
     /* ---------- Portada: al bajar, la carátula se aleja como una tarjeta que se guarda ---------- */
     .hero__frame {
-      animation: pb-portada linear both;
+      animation-name: pb-portada;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
       animation-timeline: view();
       animation-range: exit 0% exit 90%;
       transform-origin: 50% 0%;
@@ -54,7 +64,9 @@
     }
 
     .cine__item {
-      animation: pb-desde-derecha linear both;
+      animation-name: pb-desde-derecha;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
       animation-timeline: --cartelera;
       animation-range: entry calc(12% + var(--i, 0) * 6%) cover calc(38% + var(--i, 0) * 5%);
     }
@@ -65,27 +77,35 @@
     }
 
     .rail__track > * {
-      animation: pb-tarjeta linear both;
+      animation-name: pb-tarjeta;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
       animation-timeline: --carril;
       animation-range: entry calc(14% + var(--i, 0) * 6%) cover calc(38% + var(--i, 0) * 5%);
     }
 
     .grid > * {
-      animation: pb-tarjeta linear both;
+      animation-name: pb-tarjeta;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
       animation-timeline: view();
       animation-range: entry calc(4% + var(--c, 0) * 6%) cover calc(24% + var(--c, 0) * 5%);
     }
 
     /* ---------- «Conóceme»: la foto se descubre desde la orilla y se acerca a su lugar ---------- */
     .about__media {
-      animation: pb-cortina linear both;
+      animation-name: pb-cortina;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
       animation-timeline: view();
       animation-range: entry 0% cover 42%;
     }
 
     .about__fill,
     .about__lips {
-      animation: pb-acercar linear both;
+      animation-name: pb-acercar;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
       animation-timeline: view();
       animation-range: entry 0% exit 100%;
     }
@@ -96,20 +116,26 @@
     }
 
     .steps li {
-      animation: pb-subir linear both;
+      animation-name: pb-subir;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
       animation-timeline: --como;
       animation-range: entry calc(30% + var(--i, 0) * 8%) cover calc(42% + var(--i, 0) * 6%);
     }
 
     .wphone__fig {
-      animation: pb-telefono linear both;
+      animation-name: pb-telefono;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
       animation-timeline: --como;
       animation-range: entry 10% cover 45%;
     }
 
     /* ---------- Banner: la imagen con paralaje suave ---------- */
     .banner__img {
-      animation: pb-paralaje linear both;
+      animation-name: pb-paralaje;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
       animation-timeline: view();
       animation-range: entry 0% exit 100%;
     }
@@ -120,7 +146,9 @@
     }
 
     .faq__item {
-      animation: pb-subir linear both;
+      animation-name: pb-subir;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
       animation-timeline: --preguntas;
       animation-range: entry calc(18% + var(--i, 0) * 6%) cover calc(32% + var(--i, 0) * 5%);
     }
@@ -228,5 +256,30 @@
 
   to {
     transform: scale(1.12) translateY(5%);
+  }
+}
+
+/*
+ * Navegadores sin animaciones atadas al desplazamiento (Firefox, Safari anterior a 26): reveal.ts
+ * pone .rv en lo que todavía no se ve y, al llegar a la pantalla, la anima una vez con los mismos
+ * fotogramas de arriba. Sin JavaScript no se pone nada: todo visible.
+ */
+@supports not (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .rv-on .split__w {
+      display: inline-block;
+      overflow: clip;
+      padding-block: 0.08em 0.14em;
+      margin-block: -0.08em -0.14em;
+      vertical-align: bottom;
+    }
+
+    .rv-on .split__w > span {
+      display: inline-block;
+    }
+
+    .rv {
+      opacity: 0;
+    }
   }
 }

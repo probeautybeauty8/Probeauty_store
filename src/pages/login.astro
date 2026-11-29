@@ -2,9 +2,22 @@
 /** Inicio de sesión del panel (página propia, con su escena floral y el logo animado). */
 import Base from '@/layouts/Base.astro';
 import LoginApp from '@/features/auth/LoginApp';
+import { LipstickLoader } from '@/shared/ui/LipstickLoader';
 import '@/styles/surfaces/login.css';
 ---
 
 <Base title="Iniciar sesión" description="Entra al panel de Pro Beauty." noindex>
+  <script is:inline>
+    // Con una sesión guardada no se muestra el formulario ni por un instante: el labial espera mientras
+    // LoginApp confirma la sesión y abre el panel (si la sesión ya no sirve, vuelve el formulario).
+    // Con el enlace de «recuperar contraseña» sí se muestra (hay que escribir la nueva).
+    try {
+      if (localStorage.getItem('pb-sesion') && !/type=recovery|error/.test(location.hash))
+        document.documentElement.classList.add('con-sesion');
+    } catch (e) {}
+  </script>
+  <div class="login-wait">
+    <LipstickLoader label="Abriendo tu panel…" />
+  </div>
   <LoginApp client:load />
 </Base>

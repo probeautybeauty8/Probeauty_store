@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { addLine, isSoldOut, maxQty, setQty, syncLines } from './cart';
+import { addLine, isSoldOut, maxQty, setQty, shownStock, syncLines } from './cart';
 import type { Product } from './types';
 
 const product = (over: Partial<Product> = {}): Product => ({
@@ -16,6 +16,7 @@ const product = (over: Partial<Product> = {}): Product => ({
   skinType: '',
   benefits: '',
   howToUse: '',
+  trackStock: false,
   showQuantity: false,
   stock: null,
   images: ['/a.webp'],
@@ -41,16 +42,23 @@ describe('bolsa', () => {
     expect(addLine(addLine([], p, 'Lila', 1), p, 'Ciruela', 1)).toHaveLength(2);
   });
 
-  it('respeta la cantidad disponible solo si el producto la muestra', () => {
-    const limited = product({ showQuantity: true, stock: 2 });
+  it('limita la bolsa si se lleva la cuenta, aunque no se muestre el número', () => {
+    const limited = product({ trackStock: true, showQuantity: false, stock: 2 });
     expect(maxQty(limited)).toBe(2);
     expect(addLine([], limited, '', 5)[0]?.qty).toBe(2);
-    expect(maxQty(product({ showQuantity: false, stock: 2 }))).toBe(99);
+    expect(maxQty(product({ trackStock: false, stock: 2 }))).toBe(99);
   });
 
-  it('un producto con 0 piezas mostradas está agotado', () => {
-    expect(isSoldOut(product({ showQuantity: true, stock: 0 }))).toBe(true);
-    expect(isSoldOut(product({ showQuantity: false, stock: 0 }))).toBe(false);
+  it('con la cuenta y 0 piezas está agotado; sin la cuenta, nunca', () => {
+    expect(isSoldOut(product({ trackStock: true, showQuantity: false, stock: 0 }))).toBe(true);
+    expect(isSoldOut(product({ trackStock: false, stock: 0 }))).toBe(false);
+  });
+
+  it('la tienda dice cuántas quedan solo si la dueña lo eligió y quedan piezas', () => {
+    expect(shownStock(product({ trackStock: true, showQuantity: true, stock: 4 }))).toBe(4);
+    expect(shownStock(product({ trackStock: true, showQuantity: false, stock: 4 }))).toBeNull();
+    expect(shownStock(product({ trackStock: false, showQuantity: true, stock: 4 }))).toBeNull();
+    expect(shownStock(product({ trackStock: true, showQuantity: true, stock: 0 }))).toBeNull();
   });
 
   it('cantidad 0 quita la línea', () => {

@@ -1,6 +1,6 @@
 /** Marco del panel: barra lateral (computadora), pestañas (celular), avisos y el módulo activo. */
 import { useEffect, useState } from 'react';
-import { Info, LogOut, Store, UserRound } from 'lucide-react';
+import { Info, KeyRound, LogOut, Store, UserRound } from 'lucide-react';
 import type { AdminUser } from '@/core/types';
 import { getRepository, isConnected } from '@/data';
 import { rememberOwnLogo } from '@/data/storefront-cache';
@@ -11,10 +11,12 @@ import { Sheet } from '@/shared/ui/Sheet';
 import { cx } from '@/features/admin/shared/controls';
 import { useSettings } from '@/features/admin/shared/queries';
 import { MODULES, type ModId, readModule } from '@/features/admin/shell/modules';
+import { PasswordSheet } from '@/features/admin/shell/PasswordSheet';
 
 export function AdminShell({ user }: { user: AdminUser }) {
   const [mod, setMod] = useState<ModId>(readModule);
   const [menu, setMenu] = useState(false);
+  const [password, setPassword] = useState(false);
   const settings = useSettings();
   const brand = settings.data?.brand;
 
@@ -87,6 +89,9 @@ export function AdminShell({ user }: { user: AdminUser }) {
               <small>{user.email}</small>
             </span>
           </div>
+          <button type="button" className="side__link" onClick={() => setPassword(true)}>
+            <KeyRound /> Cambiar contraseña
+          </button>
           <button type="button" className="side__link" onClick={() => void signOut()}>
             <LogOut /> Cerrar sesión
           </button>
@@ -159,11 +164,23 @@ export function AdminShell({ user }: { user: AdminUser }) {
           <a className="btn btn--soft btn--block" href="/">
             <Store /> Ver la tienda
           </a>
+          <button
+            type="button"
+            className="btn btn--soft btn--block"
+            onClick={() => {
+              setMenu(false);
+              setPassword(true);
+            }}
+          >
+            <KeyRound /> Cambiar contraseña
+          </button>
           <button type="button" className="btn btn--ink btn--block" onClick={() => void signOut()}>
             <LogOut /> Cerrar sesión
           </button>
         </div>
       </Sheet>
+
+      <PasswordSheet open={password} onClose={() => setPassword(false)} email={user.email} />
     </div>
   );
 }

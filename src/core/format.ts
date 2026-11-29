@@ -118,6 +118,13 @@ export function discountPercent(price: number | null, compareAt: number | null):
 
 export const plural = (n: number, one: string, many: string): string => `${n} ${n === 1 ? one : many}`;
 
+/** Lo que la tienda dice de las piezas: «12 disponibles» o, con pocas, «¡Quedan 3!» y «¡Queda 1!». */
+export function stockText(n: number, long = false): string {
+  if (n > 3) return `${n} disponibles`;
+  const solo = long ? ' solo' : '';
+  return n === 1 ? `¡Queda${solo} 1!` : `¡Quedan${solo} ${n}!`;
+}
+
 /**
  * Enlace seguro para un botón o imagen: https://…, una ruta de la página (/…), una sección (#…),
  * correo o teléfono. Cualquier otra cosa (javascript:, data:…) se descarta.

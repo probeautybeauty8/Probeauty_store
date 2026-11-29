@@ -3,14 +3,18 @@ import type { CartLine, Product } from '@/core/types';
 
 export const lineKey = (productId: string, shade: string): string => `${productId}::${shade}`;
 
-/** Cuántas piezas se pueden pedir de un producto (solo limita si muestra su cantidad). */
-export function maxQty(p: Pick<Product, 'showQuantity' | 'stock'> | undefined): number {
-  if (!p || !p.showQuantity || p.stock === null) return 99;
+/** Cuántas piezas se pueden pedir de un producto (solo limita si se lleva la cuenta, aunque no se muestre). */
+export function maxQty(p: Pick<Product, 'trackStock' | 'stock'> | undefined): number {
+  if (!p || !p.trackStock || p.stock === null) return 99;
   return Math.max(0, Math.floor(p.stock));
 }
 
-export const isSoldOut = (p: Pick<Product, 'showQuantity' | 'stock'>): boolean =>
-  p.showQuantity && p.stock !== null && p.stock <= 0;
+export const isSoldOut = (p: Pick<Product, 'trackStock' | 'stock'>): boolean =>
+  p.trackStock && p.stock !== null && p.stock <= 0;
+
+/** Las piezas que la tienda puede decir («12 disponibles»): solo si la dueña eligió mostrarlas y quedan. */
+export const shownStock = (p: Pick<Product, 'trackStock' | 'showQuantity' | 'stock'>): number | null =>
+  p.trackStock && p.showQuantity && p.stock !== null && p.stock > 0 ? p.stock : null;
 
 export function addLine(lines: CartLine[], p: Product, shade: string, qty: number): CartLine[] {
   const key = lineKey(p.id, shade);

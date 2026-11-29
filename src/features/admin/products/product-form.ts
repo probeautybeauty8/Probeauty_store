@@ -18,6 +18,7 @@ export const emptyProduct = (): ProductInput => ({
   skinType: '',
   benefits: '',
   howToUse: '',
+  trackStock: false,
   showQuantity: false,
   stock: null,
   images: [],

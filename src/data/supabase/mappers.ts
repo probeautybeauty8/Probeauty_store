@@ -15,6 +15,7 @@ export interface ProductRow {
   skin_type: string | null;
   benefits: string | null;
   how_to_use: string | null;
+  track_stock: boolean;
   show_quantity: boolean;
   stock: number | null;
   images: string[] | null;
@@ -52,6 +53,7 @@ export const productFromRow = (r: ProductRow): Product => ({
   skinType: r.skin_type ?? '',
   benefits: r.benefits ?? '',
   howToUse: r.how_to_use ?? '',
+  trackStock: !!r.track_stock,
   showQuantity: !!r.show_quantity,
   stock: r.stock,
   images: r.images ?? [],
@@ -76,6 +78,7 @@ export const productToRow = (p: ProductInput) => ({
   skin_type: p.skinType,
   benefits: p.benefits,
   how_to_use: p.howToUse,
+  track_stock: p.trackStock,
   show_quantity: p.showQuantity,
   stock: p.stock,
   images: p.images,

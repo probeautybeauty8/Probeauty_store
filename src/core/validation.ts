@@ -34,7 +34,9 @@ export function cleanProduct(p: ProductInput): ProductInput {
     skinType: p.skinType.trim(),
     benefits: p.benefits.trim(),
     howToUse: p.howToUse.trim(),
-    stock: p.showQuantity ? (stock ?? 0) : stock,
+    stock: p.trackStock ? (stock ?? 0) : stock,
+    // Mostrar cuántas quedan solo tiene sentido si se lleva la cuenta
+    showQuantity: p.trackStock && p.showQuantity,
     images: p.images.filter(Boolean).slice(0, MAX_IMAGES),
   };
 }
@@ -53,4 +55,17 @@ export function cleanContacts(c: Contacts): Contacts {
   const wa = out.whatsapp.replace(/\D/g, '');
   if (out.whatsapp && wa.length < 8) throw new Error('El número de WhatsApp debe tener al menos 8 dígitos.');
   return out;
+}
+
+/** Largo mínimo de la contraseña del panel (Supabase acepta 6; pedimos un poco más). */
+export const PASSWORD_MIN = 8;
+
+/** Reglas de la contraseña nueva: devuelve qué corregir, o null si está bien. */
+export function passwordProblem(next: string, repeat: string): string | null {
+  if (next.length < PASSWORD_MIN) return `Usa al menos ${PASSWORD_MIN} caracteres.`;
+  // bcrypt (el que usa Supabase) solo toma en cuenta los primeros 72 bytes
+  if (new TextEncoder().encode(next).length > 72) return 'Usa como máximo 72 caracteres.';
+  if (next.trim() !== next) return 'Quita los espacios del principio o del final.';
+  if (next !== repeat) return 'Las dos contraseñas no coinciden.';
+  return null;
 }

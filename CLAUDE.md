@@ -43,6 +43,10 @@ Capas `pages → features → shared → data → core`; solo se depende hacia a
 - `src/styles/foundation|components|surfaces/`: tokens y base (`.glass`, `.liquid`), piezas compartidas, una hoja por página. La tienda tiene una hoja por sección en `surfaces/store/`, importadas en orden en `index.astro`. Las páginas importan `Base.astro` primero y su CSS después.
 - Portada: `features/storefront/sections/Hero.tsx` + `sections/hero/` (fondos, medios, vitrina, `useAutoplay`, `useSwipe`). Editor en `features/admin/website/editors/HeroEditor.tsx`; banner en `editors/BannerEditor.tsx`.
 - Panel: listas propias en lugar de las del sistema (`admin/shared/Select.tsx`: menú en computadora, hoja en celular; `QuickPicks.tsx`: opciones rápidas bajo un campo libre). Sin `<select>` ni `<datalist>` nativos. Color de los tonos: `admin/products/ShadePicker.tsx` (gotero sobre la foto, paleta de maquillaje, cuadro y barra de matiz) con la lógica en `core/color.ts`. Productos de 15 en 15.
+- Sesión y contraseñas: `data/session-hint.ts` (dónde se guarda la sesión y una pista rápida de si hay una: la tienda muestra «Mi panel» y /login no enseña el formulario). Cambiar contraseña en el panel (`admin/shell/PasswordSheet.tsx`, pide la actual) y recuperarla desde /login (enlace de Supabase Auth que vuelve a /login para escribir la nueva). Reglas en `passwordProblem` (`core/validation.ts`).
+- Cargador: `shared/ui/LipstickLoader.tsx` + `styles/components/loader.css` (labial que sube y brilla): bienvenida del panel, espera de /login con sesión y cápsula de la tienda en la primera visita.
+- Animaciones al bajar: `surfaces/store/motion.css` (CSS ligado al desplazamiento) y, donde no existe (Firefox, Safari < 26), `features/storefront/reveal.ts`. En esos CSS se escriben las propiedades sueltas (`animation-name`…), nunca el atajo `animation:`: el minificador metía `animation-timeline` dentro del atajo y el navegador descartaba la regla.
+- Cantidad: `trackStock` (llevar la cuenta: «Agotado» y límite de la bolsa) y `showQuantity` (decir en la tienda cuántas quedan) son dos opciones de cada producto (`shownStock`/`isSoldOut` en `core/cart.ts`).
 - Cambios en vivo: `data/notify.ts` avisa a las pestañas abiertas (BroadcastChannel `probeauty`) cuando se guarda algo; la tienda recarga sus datos con ese aviso, al volver con «atrás» y al regresar a la pestaña.
 - `supabase/migrations/`: tablas, RLS y funciones (`storefront`, `soy_admin`, `reorder_categories`, `cloudinary_signature`). `supabase/tests/` las corre en PGlite.
 
@@ -58,13 +62,13 @@ Capas `pages → features → shared → data → core`; solo se depende hacia a
 
 ## Estado (28 de noviembre de 2026)
 
-Hecho y verificado (`npm run verify`: 0 errores, 66 pruebas; recorridos en Chrome a 1440 px y 390 px sin errores de consola):
+Hecho y verificado (`npm run verify`: 0 errores, 71 pruebas; recorridos en Chrome a 1440 px y 390 px sin errores de consola):
 - Tienda, inicio de sesión, panel de 4 módulos y página 404, en modo demostración.
 - Migración de Supabase probada en PGlite (permisos, `storefront`, firma de Cloudinary).
 - Segunda ronda de diseño: portada con 3 carátulas, cartelera de categorías, chat de WhatsApp automático, banner, ficha y preguntas de vidrio líquido, franja de contacto negra. La portada antigua guardada (un solo título) se convierte sola en la primera carátula (`mergeSite`).
 
 Conectado y verificado (28 de noviembre de 2026):
-- Supabase: proyecto `probeauty_dev` (ref `igdvnzhbyupxajsgpwrd`). Migraciones con la CLI (`npm run db:push`, `npm run db:status`; ver `docs/CONEXION.md`); las dos están aplicadas. Registro público cerrado. La dueña (`probeautybeauty8@gmail.com`) está en `private.admins`.
+- Supabase: proyecto `probeauty_dev` (ref `igdvnzhbyupxajsgpwrd`). Migraciones con la CLI (`npm run db:push`, `npm run db:status`; ver `docs/CONEXION.md`); las tres están aplicadas. Registro público cerrado. La dueña (`probeautybeauty8@gmail.com`) está en `private.admins`.
 - Cloudinary: nube `valabess`, carpeta `probeauty`, secreto en Vault. Probado de punta a punta en celular: entrar, crear un producto con foto, verlo en la tienda (sin errores de consola).
 - Teclado del celular: las hojas (`Sheet`) ya no devuelven el foco al botón que las abrió en cada tecla (usaban `onClose` como dependencia de un efecto).
 
@@ -81,6 +85,13 @@ Cuarta ronda (29 de noviembre de 2026):
 - Desplazamiento trabado: al cerrar una hoja encima de otra, la de abajo ya no deja la página sin poder desplazarse.
 - Categorías nuevas: la tienda abierta en otra pestaña se actualiza sola.
 - Video: en la escena de WhatsApp, «Envíos a toda Guatemala» es una cápsula debajo del título (ya no se encima en 9:16). Subido de nuevo a Cloudinary.
+
+Quinta ronda (29 de noviembre de 2026):
+- Ícono de WhatsApp oficial (trazo de Simple Icons, CC0) en lugar del dibujado a mano.
+- Cantidad: «Llevar la cuenta de las piezas» y «Mostrar en la tienda cuántas quedan» por separado (migración `20261129000000_cantidad_visible_aparte.sql`); mostrar empieza apagado. «¡Queda 1!» en singular.
+- Sin destello del login al pasar de la tienda al panel; labial animado mientras carga.
+- Cambiar contraseña (panel) y recuperarla por correo (/login). El correo de Supabase sale en inglés: el plan gratuito con su correo propio no deja cambiar la plantilla (hace falta un SMTP propio); además solo envía 2 correos por hora y solo a correos del equipo del proyecto.
+- Animaciones al bajar: estaban rotas en la tienda publicada (minificador); arregladas, y con respaldo para Firefox y Safari anterior a 26.
 
 Pendiente:
 1. Cambiar los productos de prueba por los reales (fotos y precios) y confirmar los textos de la página.

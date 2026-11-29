@@ -1,6 +1,7 @@
 /** Módulo 1 · Productos: lista con buscador, filtros y páginas de 15, y acceso al editor. */
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, Package, Plus, Search } from 'lucide-react';
+import { isSoldOut } from '@/core/cart';
 import { money, plural } from '@/core/format';
 import type { Product, ProductInput } from '@/core/types';
 import { NoPhoto } from '@/shared/brand/NoPhoto';
@@ -174,7 +175,7 @@ export default function ProductsPage() {
                       names.get(p.categoryId ?? '') ?? 'Sin categoría',
                       p.price === null ? 'Precio por confirmar' : money(p.price),
                       p.shades.length ? plural(p.shades.length, 'tono', 'tonos') : '',
-                      p.showQuantity ? `${p.stock ?? 0} disponibles` : '',
+                      p.trackStock ? `${p.stock ?? 0} disponibles${p.showQuantity ? '' : ' (no se muestran)'}` : '',
                     ]
                       .filter(Boolean)
                       .join(' · ')}
@@ -183,6 +184,7 @@ export default function ProductsPage() {
                     {p.isNew ? <span className="achip achip--lav">Nuevo</span> : null}
                     {p.isFeatured ? <span className="achip achip--plum">Favorito</span> : null}
                     {!p.published ? <span className="achip">Oculto</span> : null}
+                    {isSoldOut(p) ? <span className="achip achip--warn">Agotado</span> : null}
                     {p.images.length ? (
                       <span className="achip achip--ghost">{plural(p.images.length, 'foto', 'fotos')}</span>
                     ) : (

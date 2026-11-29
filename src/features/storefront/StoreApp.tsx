@@ -12,6 +12,7 @@ import type { Brand, SectionId, Site, Storefront } from '@/core/types';
 import { getRepository, isConnected } from '@/data';
 import { readStorefrontCache, writeStorefrontCache } from '@/data/storefront-cache';
 import { markOwnLogo } from '@/shared/brand/own-logo';
+import { LipstickLoader } from '@/shared/ui/LipstickLoader';
 import { Toasts } from '@/shared/ui/Toast';
 import { Announcement } from '@/features/storefront/components/Announcement';
 import { CartSheet } from '@/features/storefront/components/CartSheet';
@@ -30,6 +31,7 @@ import { HowToBuy } from '@/features/storefront/sections/HowToBuy';
 import { MediaShow } from '@/features/storefront/sections/MediaShow';
 import { ProductRail } from '@/features/storefront/sections/ProductRail';
 import { loadCart } from '@/features/storefront/state';
+import { initReveal } from '@/features/storefront/reveal';
 
 function remember(sf: Storefront) {
   writeStorefrontCache(sf);
@@ -109,6 +111,9 @@ export default function StoreApp() {
       removeEventListener('message', onMessage);
     };
   }, [load]);
+
+  // Transiciones al bajar donde el CSS ligado al desplazamiento no existe (Firefox, Safari < 26)
+  useEffect(() => initReveal(), []);
 
   // Vista previa: tocar una sección abre su editor en el panel
   const onPreviewClick = (e: MouseEvent) => {
@@ -196,6 +201,12 @@ export default function StoreApp() {
       <Footer brand={brand} site={site} demo={!isConnected} />
       <ProductSheet products={products} categories={categories} contacts={c} />
       <CartSheet products={products} contacts={c} />
+      {/* Primera visita (sin copia guardada): el labial avisa que el catálogo viene en camino */}
+      {loading && !failed ? (
+        <div className="store-wait glass">
+          <LipstickLoader label="Cargando la tienda…" size="sm" row />
+        </div>
+      ) : null}
       <Toasts />
     </div>
   );

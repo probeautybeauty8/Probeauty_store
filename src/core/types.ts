@@ -25,9 +25,11 @@ export interface Product {
   skinType: string;
   benefits: string;
   howToUse: string;
-  /** Si es false, la cantidad disponible no se muestra ni limita la bolsa. */
+  /** Se lleva la cuenta de las piezas: con 0 está agotado y la bolsa no deja pedir más de las que hay. */
+  trackStock: boolean;
+  /** Además, la tienda dice cuántas quedan («12 disponibles», «¡Quedan 3!»). Solo cuenta si trackStock. */
   showQuantity: boolean;
-  /** Piezas disponibles (solo cuenta si showQuantity). */
+  /** Piezas disponibles (solo cuenta si trackStock). */
   stock: number | null;
   /** Hasta 5 fotos; la primera es la portada. */
   images: string[];

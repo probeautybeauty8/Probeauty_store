@@ -5,9 +5,11 @@ import type { Brand, Site } from '@/core/types';
 import { Logo } from '@/shared/brand/Logo';
 import { ContactList, Socials, hasContacts } from '@/features/storefront/components/ContactInfo';
 import { navLinks } from '@/features/storefront/navigation';
+import { usePanelLink } from '@/features/storefront/panel-link';
 
 export function Footer({ brand, site, demo }: { brand: Brand; site: Site; demo: boolean }) {
   const links = navLinks(site);
+  const panel = usePanelLink();
   const s = site.sections;
   const [year, setYear] = useState(2026);
   useEffect(() => setYear(new Date().getFullYear()), []);
@@ -46,7 +48,7 @@ export function Footer({ brand, site, demo }: { brand: Brand; site: Site; demo: 
               </li>
             ) : null}
             <li>
-              <a href="/login">Iniciar sesión</a>
+              <a href={panel.href}>{panel.label}</a>
             </li>
           </ul>
         </div>

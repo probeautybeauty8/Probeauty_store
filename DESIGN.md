@@ -235,6 +235,8 @@ Con «reducir transparencia» o «más contraste», los dos vidrios se vuelven b
 - **Opciones rápidas:** cápsulas de 36 px (44 px táctiles) bajo un campo libre, ciruela al 6 %; la elegida se rellena en ciruela con texto blanco. Tocarla otra vez la quita.
 - **Selector de color del tono:** hoja «Color del tono» con muestra y código, gotero sobre la foto del producto (lupa de 64 px encima del dedo, con el código y un aro en el punto exacto), paleta de maquillaje en seis familias (Nudes, Rosas, Rojos y vinos, Corales y duraznos, Lilas y malvas, Cafés y básicos) y, para afinar, cuadro de saturación y barra de matiz.
 - **Paginación:** números en píldora (el actual en ciruela), flechas de 44 px y «1–15 de 16 productos» debajo.
+- **Cargador del labial:** un labial ciruela con aro lila y barra metálica que sube girando, brilla arriba con un destello lavanda y vuelve a guardarse (2.4 s). Aparece con un pequeño retraso para no parpadear. Se usa en la bienvenida del panel, al abrir el panel desde el inicio de sesión y como cápsula de vidrio en la tienda mientras llega el catálogo la primera vez. Con «reducir movimiento» solo respira.
+- **Cantidad en la tienda:** solo si la dueña la enciende en el producto: «12 disponibles» y, con 3 o menos, «¡Quedan 3!» / «¡Queda 1!». «Agotado» se ve siempre que se lleve la cuenta y no queden piezas.
 
 ## Shapes
 

@@ -564,3 +564,36 @@
     margin-bottom: 16px;
   }
 }
+
+/* «¿Olvidaste tu contraseña?» y «Volver a entrar»: enlaces de texto con área táctil de 44 px */
+.login__forgot {
+  justify-self: end;
+  min-height: 44px;
+  margin-block: -10px -6px;
+  padding: 0 4px;
+  color: var(--lav-600);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.login__forgot--center {
+  justify-self: center;
+  margin-block: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .login__forgot:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+/* Avisos buenos: correo enviado, enlace vencido */
+.login__ok {
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--lav-100);
+  color: var(--plum-800);
+  font-size: 14px;
+  line-height: 1.5;
+}

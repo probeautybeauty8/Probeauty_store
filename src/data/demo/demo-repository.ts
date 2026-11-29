@@ -2,6 +2,7 @@
  * Motor de DEMOSTRACIÓN: guarda catálogo, secciones, marca, fotos y videos en el navegador (IndexedDB).
  * Sirve para revisar la tienda y el panel sin cuentas. Los cambios solo existen en este navegador.
  */
+import { DEMO_SESSION_KEY } from '@/data/session-hint';
 import { slugify } from '@/core/format';
 import { DEFAULT_BRAND, DEFAULT_SITE, mergeBrand, mergeSite } from '@/core/site';
 import type { Brand, Category, CategoryInput, Product, ProductInput, Site } from '@/core/types';
@@ -13,7 +14,7 @@ import { saveLocalMedia } from '@/data/media/local-media';
 import type { Repository } from '@/data/repository';
 
 const SEED_KEY = 'semilla-v1';
-const SESSION_KEY = 'pb-demo-sesion';
+const SESSION_KEY = DEMO_SESSION_KEY;
 
 /** Avisa a las otras pestañas (la tienda abierta) que algo cambió. */
 function notify(): void {
@@ -83,6 +84,19 @@ export function createDemoRepository(): Repository {
 
     async signOut() {
       localStorage.removeItem(SESSION_KEY);
+    },
+
+    // En demostración no hay contraseñas guardadas ni correos: solo se revisa que haya sesión
+    async changePassword() {
+      if (!localStorage.getItem(SESSION_KEY)) throw new Error('Tu sesión se cerró. Vuelve a entrar.');
+    },
+
+    async requestPasswordReset() {},
+
+    async completePasswordReset() {
+      const email = localStorage.getItem(SESSION_KEY);
+      if (!email) throw new Error('En modo demostración no se envían correos: entra con cualquier contraseña.');
+      return { email };
     },
 
     async products() {

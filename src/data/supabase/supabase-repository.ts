@@ -8,6 +8,7 @@ import { cloudinaryUpload, type SignedUpload } from '@/data/media/cloudinary';
 import { compressImage, MAX_SIDE, validateFile } from '@/data/media/images';
 import { withStoreNotice } from '@/data/notify';
 import type { Repository } from '@/data/repository';
+import { SESSION_STORAGE_KEY } from '@/data/session-hint';
 import {
   type CategoryRow,
   type ProductRow,
@@ -21,6 +22,14 @@ function explain(error: { message?: string; code?: string } | null): Error {
   const msg = error?.message ?? 'Error desconocido';
   if (/Invalid login credentials/i.test(msg)) return new Error('El correo o la contraseña no coinciden.');
   if (/Email not confirmed/i.test(msg)) return new Error('Confirma tu correo antes de entrar.');
+  if (/should be different from the old/i.test(msg))
+    return new Error('La contraseña nueva debe ser distinta de la actual.');
+  if (/Password should be at least|weak|pwned|easy to guess/i.test(msg))
+    return new Error('Esa contraseña es muy corta o fácil de adivinar. Elige otra.');
+  if (/rate limit|you can only request this|over_email_send_rate_limit/i.test(msg))
+    return new Error('Ya se envió un correo hace poco. Espera unos minutos e intenta de nuevo.');
+  if (/Auth session missing|JWT expired|invalid JWT/i.test(msg))
+    return new Error('El enlace ya venció o ya se usó. Pide uno nuevo.');
   if (/row-level security|permission denied|42501/i.test(msg) || error?.code === '42501')
     return new Error('Tu cuenta no tiene permiso para hacer cambios.');
   // .single() sin filas: el registro ya no existe o las políticas no dejaron tocarlo
@@ -40,7 +49,7 @@ function must<T>(res: { data: T | null; error: { message?: string; code?: string
 
 export function createSupabaseRepository(url: string, key: string): Repository {
   const sb: SupabaseClient = createClient(url, key, {
-    auth: { persistSession: true, autoRefreshToken: true, storageKey: 'pb-sesion' },
+    auth: { persistSession: true, autoRefreshToken: true, storageKey: SESSION_STORAGE_KEY },
   });
 
   async function isAdmin(): Promise<boolean> {
@@ -90,6 +99,42 @@ export function createSupabaseRepository(url: string, key: string): Repository {
 
     async signOut() {
       await sb.auth.signOut();
+    },
+
+    async changePassword(current, next) {
+      const { data } = await sb.auth.getSession();
+      const email = data.session?.user.email;
+      if (!email) throw new Error('Tu sesión se cerró. Vuelve a entrar e intenta de nuevo.');
+      // Confirmar la contraseña actual: si alguien encuentra el panel abierto, no puede cambiarla
+      const check = await sb.auth.signInWithPassword({ email, password: current });
+      if (check.error)
+        throw /Invalid login credentials/i.test(check.error.message)
+          ? new Error('La contraseña actual no es correcta.')
+          : explain(check.error);
+      const { error } = await sb.auth.updateUser({ password: next });
+      if (error) throw explain(error);
+    },
+
+    async requestPasswordReset(email) {
+      // El correo trae un enlace de un solo uso que vuelve a /login para escribir la nueva
+      const { error } = await sb.auth.resetPasswordForEmail(email.trim(), {
+        redirectTo: `${location.origin}/login`,
+      });
+      if (error) throw explain(error);
+    },
+
+    async completePasswordReset(next) {
+      // getSession espera a que supabase-js lea el enlace (#access_token…&type=recovery)
+      const { data } = await sb.auth.getSession();
+      const email = data.session?.user.email;
+      if (!email) throw new Error('El enlace ya venció o ya se usó. Pide uno nuevo.');
+      const { error } = await sb.auth.updateUser({ password: next });
+      if (error) throw explain(error);
+      if (!(await isAdmin())) {
+        await sb.auth.signOut();
+        throw new Error('Esta cuenta no tiene acceso al panel.');
+      }
+      return { email };
     },
 
     async products() {

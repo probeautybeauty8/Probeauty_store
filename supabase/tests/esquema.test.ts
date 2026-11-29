@@ -190,8 +190,8 @@ describe('administradora (panel)', () => {
         [ids.labios],
       );
       await value(
-        `insert into public.products (name, category_id, price, show_quantity, stock, created_at)
-         values ('Máscara Lift', $1, 120, true, 3, now() - interval '1 day') returning id`,
+        `insert into public.products (name, category_id, price, track_stock, show_quantity, stock, created_at)
+         values ('Máscara Lift', $1, 120, true, false, 3, now() - interval '1 day') returning id`,
         [ids.ojos],
       );
       await value(`insert into public.products (name, published) values ('Borrador', false) returning id`);
@@ -265,15 +265,37 @@ describe('storefront()', () => {
         'skin_type',
         'sort',
         'stock',
+        'track_stock',
         'updated_at',
       ].sort(),
     );
   });
 
-  it('la cantidad disponible solo viaja si la dueña la muestra', async () => {
+  it('las piezas viajan solo si se lleva la cuenta; mostrarlas es otra opción', async () => {
     const sf = await as('anon', null, () => value<Storefront>('select public.storefront()'));
     expect(sf.products.find((p) => p.name === 'Labial mate Velvet')?.stock).toBeNull();
-    expect(sf.products.find((p) => p.name === 'Máscara Lift')?.stock).toBe(3);
+    const lift = sf.products.find((p) => p.name === 'Máscara Lift');
+    expect(lift?.stock).toBe(3);
+    expect(lift?.track_stock).toBe(true);
+    expect(lift?.show_quantity).toBe(false);
+  });
+
+  it('la migración conserva la cuenta y deja apagado mostrar cuántas quedan', async () => {
+    await as('authenticated', ADMIN, async () => {
+      // Así quedaba un producto antes de separar las dos opciones
+      await value(
+        `update public.products set track_stock = false, show_quantity = true where name = 'Máscara Lift' returning id`,
+      );
+    });
+    // Se vuelve a correr la migración completa (debe poder repetirse)
+    const file = readdirSync(DIR).find((name) => name.includes('cantidad'))!;
+    await db.exec(readFileSync(DIR + file, 'utf8'));
+    const [r] = (
+      await db.query<{ track_stock: boolean; show_quantity: boolean }>(
+        `select track_stock, show_quantity from public.products where name = 'Máscara Lift'`,
+      )
+    ).rows;
+    expect(r).toEqual({ track_stock: true, show_quantity: false });
   });
 });
 

@@ -1,0 +1,209 @@
+/*
+ * Pro Beauty · cargador del labial (LipstickLoader.tsx).
+ * El labial sube girando (el brillo de la barra cruza de lado a lado), se queda arriba con un destello
+ * y vuelve a guardarse. Ciclo de 2.4 s. Aparece con 180 ms de retraso para no parpadear en cargas rápidas.
+ */
+.lipload {
+  display: inline-grid;
+  justify-items: center;
+  gap: 14px;
+  animation: lipload-in 320ms var(--ease-out) 180ms both;
+}
+
+.lipload--row {
+  grid-auto-flow: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.lipload__art {
+  width: 58px;
+  height: auto;
+  overflow: visible;
+}
+
+.lipload--sm .lipload__art {
+  width: 24px;
+}
+
+.lipload__label {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--plum-800);
+}
+
+.lipload--sm .lipload__label {
+  font-size: 13.5px;
+}
+
+.lipload__shadow {
+  fill: var(--plum-900);
+  opacity: 0.14;
+}
+
+.lipload__case {
+  fill: var(--plum-900);
+}
+
+.lipload__case-shine {
+  fill: #fff;
+  opacity: 0.16;
+}
+
+.lipload__collar {
+  fill: var(--lilac-400);
+}
+
+.lipload__sleeve {
+  fill: var(--lilac-200);
+  stroke: var(--lilac-400);
+  stroke-width: 0.8;
+}
+
+.lipload__twist {
+  fill: #fff;
+  opacity: 0.75;
+}
+
+.lipload__bullet {
+  fill: #d95b80;
+}
+
+.lipload__gloss {
+  fill: none;
+  stroke: #fff;
+  stroke-opacity: 0.55;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+.lipload__spark {
+  fill: var(--lav-600);
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lipload__stick {
+    animation: lipload-sube 2.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  }
+
+  .lipload__twist {
+    animation: lipload-gira 2.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  }
+
+  .lipload__spark {
+    animation: lipload-destello 2.4s var(--ease-out) infinite;
+  }
+}
+
+/* Reducir movimiento: el labial queda afuera y solo respira */
+@media (prefers-reduced-motion: reduce) {
+  .lipload__art {
+    animation: lipload-respira 2.4s ease-in-out infinite;
+  }
+}
+
+@keyframes lipload-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@keyframes lipload-sube {
+  0%,
+  6% {
+    transform: translateY(48px);
+  }
+
+  44%,
+  74% {
+    transform: translateY(0);
+  }
+
+  100% {
+    transform: translateY(48px);
+  }
+}
+
+@keyframes lipload-gira {
+  0%,
+  6% {
+    transform: translateX(0);
+  }
+
+  44%,
+  74% {
+    transform: translateX(12px);
+  }
+
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes lipload-destello {
+  0%,
+  44% {
+    opacity: 0;
+    transform: scale(0.3) rotate(0deg);
+  }
+
+  54% {
+    opacity: 1;
+    transform: scale(1) rotate(45deg);
+  }
+
+  72%,
+  100% {
+    opacity: 0;
+    transform: scale(0.4) rotate(90deg);
+  }
+}
+
+@keyframes lipload-respira {
+  50% {
+    opacity: 0.55;
+  }
+}
+
+/* Panel: pantalla de bienvenida mientras se revisa la sesión */
+.boot .lipload {
+  animation-delay: 0ms;
+}
+
+/* Inicio de sesión: si ya hay sesión guardada, el labial en lugar del formulario mientras se abre el panel */
+.login-wait {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  display: none;
+  place-items: center;
+  background: var(--lilac-50);
+}
+
+html.con-sesion .login-wait {
+  display: grid;
+}
+
+html.con-sesion .login {
+  visibility: hidden;
+}
+
+/* Tienda: cápsula flotante mientras llega el catálogo la primera vez */
+.store-wait {
+  position: fixed;
+  left: 50%;
+  bottom: calc(18px + env(safe-area-inset-bottom));
+  z-index: 40;
+  translate: -50% 0;
+  padding: 10px 20px 10px 16px;
+  border-radius: var(--r-pill);
+  animation: lipload-in 320ms var(--ease-out) 600ms both;
+}
+
+.store-wait .lipload {
+  animation: none;
+}

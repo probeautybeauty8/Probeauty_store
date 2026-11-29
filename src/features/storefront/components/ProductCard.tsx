@@ -5,8 +5,8 @@
  */
 import type { CSSProperties } from 'react';
 import { Plus } from 'lucide-react';
-import { isSoldOut } from '@/core/cart';
-import { discountPercent } from '@/core/format';
+import { isSoldOut, shownStock } from '@/core/cart';
+import { discountPercent, stockText } from '@/core/format';
 import type { Product } from '@/core/types';
 import { NoPhoto } from '@/shared/brand/NoPhoto';
 import { MediaImg } from '@/shared/ui/Media';
@@ -19,7 +19,7 @@ export function ProductCard({ p, size = 'md', i = 0 }: { p: Product; size?: 'md'
   const off = discountPercent(p.price, p.compareAtPrice);
   const sold = isSoldOut(p);
   const open = () => $openProduct.set(p.id);
-  const stock = p.showQuantity && !sold && p.stock !== null ? p.stock : null;
+  const stock = shownStock(p);
   return (
     <article
       className={`pcard pcard--${size}${sold ? ' is-sold' : ''}`}
@@ -35,9 +35,7 @@ export function ProductCard({ p, size = 'md', i = 0 }: { p: Product; size?: 'md'
           {off > 0 ? <span className="chip chip--off num">−{off}%</span> : null}
         </span>
         {stock !== null ? (
-          <span className={`pcard__stock chip liquid num${stock <= 3 ? ' is-low' : ''}`}>
-            {stock <= 3 ? `¡Quedan ${stock}!` : `${stock} disponibles`}
-          </span>
+          <span className={`pcard__stock chip liquid num${stock <= 3 ? ' is-low' : ''}`}>{stockText(stock)}</span>
         ) : null}
         <div className="pcard__glass liquid">
           <div className="pcard__info">

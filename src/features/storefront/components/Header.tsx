@@ -10,6 +10,7 @@ import { Sheet } from '@/shared/ui/Sheet';
 import { BagButton } from '@/features/storefront/components/BagButton';
 import { ContactList, Socials } from '@/features/storefront/components/ContactInfo';
 import { navLinks } from '@/features/storefront/navigation';
+import { usePanelLink } from '@/features/storefront/panel-link';
 
 export function Header({ brand, site }: { brand: Brand; site: Site }) {
   const [scrolled, setScrolled] = useState(false);
@@ -21,6 +22,7 @@ export function Header({ brand, site }: { brand: Brand; site: Site }) {
     return () => removeEventListener('scroll', on);
   }, []);
   const links = navLinks(site);
+  const panel = usePanelLink();
   const wa = waLink(brand.contacts.whatsapp, greetingMessage());
   return (
     <header className={`nav${scrolled ? ' is-scrolled' : ''}`}>
@@ -42,9 +44,9 @@ export function Header({ brand, site }: { brand: Brand; site: Site }) {
               <span>Escríbeme</span>
             </a>
           ) : null}
-          <a className="nav__login" href="/login">
+          <a className="nav__login" href={panel.href}>
             <UserRound />
-            <span>Iniciar sesión</span>
+            <span>{panel.label}</span>
           </a>
           <BagButton />
           <button type="button" className="icon-btn nav__menu" onClick={() => setMenu(true)} aria-label="Abrir menú">
@@ -59,7 +61,7 @@ export function Header({ brand, site }: { brand: Brand; site: Site }) {
               {l.label}
             </a>
           ))}
-          <a href="/login">Iniciar sesión</a>
+          <a href={panel.href}>{panel.label}</a>
         </nav>
         <ContactList contacts={brand.contacts} />
         <Socials contacts={brand.contacts} />

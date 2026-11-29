@@ -139,7 +139,9 @@
     .band__spark {
       transform-box: fill-box;
       transform-origin: center;
-      animation: pb-destello linear both;
+      animation-name: pb-destello;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
       animation-timeline: --banda;
       animation-range: entry 10% cover 45%;
     }

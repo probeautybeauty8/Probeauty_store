@@ -2,8 +2,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useStore } from '@nanostores/react';
 import { ChevronDown, Minus, Plus, ShoppingBag } from 'lucide-react';
-import { isSoldOut, maxQty } from '@/core/cart';
-import { money } from '@/core/format';
+import { isSoldOut, maxQty, shownStock } from '@/core/cart';
+import { money, stockText } from '@/core/format';
 import type { Category, Contacts, Product } from '@/core/types';
 import { productMessage, waLink } from '@/core/whatsapp';
 import { NoPhoto } from '@/shared/brand/NoPhoto';
@@ -80,6 +80,7 @@ export function ProductSheet({ products, categories, contacts }: SheetProps) {
 
   if (!shown) return null;
   const sold = isSoldOut(shown);
+  const visible = shownStock(shown);
   const inBag = lines.filter((l) => l.productId === shown.id && l.shade === shade).reduce((a, l) => a + l.qty, 0);
   const limit = Math.max(0, maxQty(shown) - inBag);
   const category = categories.find((c) => c.id === shown.categoryId);
@@ -105,14 +106,11 @@ export function ProductSheet({ products, categories, contacts }: SheetProps) {
           {shown.brand ? <p className="psheet__brand">{shown.brand}</p> : null}
           <h2 className="psheet__name">{shown.name}</h2>
           <Price p={shown} big />
-          {shown.showQuantity && shown.stock !== null ? (
-            <p className={`psheet__stock num${sold ? ' is-sold' : ''}`}>
-              {sold
-                ? 'Agotado por ahora'
-                : shown.stock <= 3
-                  ? `¡Quedan solo ${shown.stock}!`
-                  : `${shown.stock} disponibles`}
-            </p>
+          {/* «Agotado» siempre se dice; cuántas quedan, solo si la dueña eligió mostrarlo */}
+          {sold ? (
+            <p className="psheet__stock num is-sold">Agotado por ahora</p>
+          ) : visible !== null ? (
+            <p className="psheet__stock num">{stockText(visible, true)}</p>
           ) : null}
           {shown.description ? <p className="psheet__desc">{shown.description}</p> : null}
 

@@ -11,6 +11,7 @@ import {
   slugify,
   socialLabel,
   waNumber,
+  stockText,
 } from './format';
 
 describe('formatos', () => {
@@ -63,5 +64,13 @@ describe('formatos', () => {
     expect(safeHref('data:text/html,hola')).toBe('');
     expect(safeHref('//otro-sitio.com')).toBe('');
     expect(safeHref('')).toBe('');
+  });
+
+  it('dice las piezas en singular y plural', () => {
+    expect(stockText(12)).toBe('12 disponibles');
+    expect(stockText(3)).toBe('¡Quedan 3!');
+    expect(stockText(1)).toBe('¡Queda 1!');
+    expect(stockText(2, true)).toBe('¡Quedan solo 2!');
+    expect(stockText(1, true)).toBe('¡Queda solo 1!');
   });
 });

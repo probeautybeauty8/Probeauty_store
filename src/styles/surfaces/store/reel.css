@@ -132,13 +132,17 @@
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     .reel__frame {
-      animation: reel-abrir linear both;
+      animation-name: reel-abrir;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
       animation-timeline: view();
       animation-range: entry 0% cover 48%;
     }
 
     .reel__media {
-      animation: reel-acercar linear both;
+      animation-name: reel-acercar;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
       animation-timeline: view();
       animation-range: entry 0% exit 100%;
     }

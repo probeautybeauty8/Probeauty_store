@@ -17,10 +17,6 @@
   transition: opacity 400ms var(--ease-out);
 }
 
-.boot__logo {
-  width: min(56vw, 260px);
-}
-
 html.admin-listo .boot {
   opacity: 0;
   pointer-events: none;
@@ -1949,4 +1945,17 @@ select.input {
   .cp__foot .btn {
     flex: 1;
   }
+}
+
+/* ---------- Cambiar contraseña ---------- */
+.pw {
+  display: grid;
+  gap: 16px;
+}
+
+.pw__foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
 }
