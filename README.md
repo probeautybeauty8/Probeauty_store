@@ -42,6 +42,7 @@ Para la tienda real, sigue [docs/CONEXION.md](docs/CONEXION.md) (Supabase y Clou
 
 ## Documentación
 
+- [docs/GUIA-EQUIPO.md](docs/GUIA-EQUIPO.md): levantar el proyecto y entender sus conexiones (Supabase, Cloudinary, Cloudflare, WhatsApp).
 - [CONTRIBUTING.md](CONTRIBUTING.md): cómo trabajar en equipo (ramas, pull requests, reglas).
 - [docs/ARQUITECTURA.md](docs/ARQUITECTURA.md): capas, carpetas, datos, logo, fotos, seguridad y cómo extender.
 - [docs/CONEXION.md](docs/CONEXION.md): conectar Supabase y Cloudinary y publicar.

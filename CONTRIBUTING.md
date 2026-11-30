@@ -2,6 +2,8 @@
 
 Cómo bajar el proyecto, levantarlo en tu computadora, hacer tu rama y proponer cambios.
 
+> Para entender con qué servicios habla el proyecto (Supabase, Cloudinary, Cloudflare, WhatsApp), lee [docs/GUIA-EQUIPO.md](docs/GUIA-EQUIPO.md).
+
 ## 1. Lo que necesitas
 
 - [Git](https://git-scm.com) y [Node.js](https://nodejs.org) **22.12 o más nuevo** (revísalo con `node -v`).
