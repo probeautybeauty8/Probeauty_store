@@ -15,7 +15,8 @@
     "verify": "npm run check && npm run format:check && npm run test && npm run build",
     "deploy": "npm run build && wrangler deploy",
     "db:push": "supabase db push --remote",
-    "db:status": "supabase migration list --remote"
+    "db:status": "supabase migration list --remote",
+    "respaldo": "node --env-file-if-exists=.env scripts/respaldo.mjs"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.9",

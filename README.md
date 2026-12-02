@@ -38,10 +38,12 @@ Para la tienda real, sigue [docs/CONEXION.md](docs/CONEXION.md) (Supabase y Clou
 | `npm run preview`      | Sirve `dist/` para revisarla antes de publicar.                            |
 | `npm run verify`       | Tipos, formato, pruebas y compilación. **Correr antes de cada commit.**    |
 | `npm test`             | Solo las pruebas (dominio, arquitectura y base de datos).                  |
+| `npm run respaldo`   | Respaldo de la tienda publicada: datos, fotos, videos y código (ver GUIA-EQUIPO). |
 | `npm run format`       | Da formato a todo el código con Prettier.                                  |
 
 ## Documentación
 
+- [docs/TEXTOS-POR-DEFECTO.md](docs/TEXTOS-POR-DEFECTO.md): todos los textos de la página y cómo volver a lo de fábrica.
 - [docs/GUIA-EQUIPO.md](docs/GUIA-EQUIPO.md): levantar el proyecto y entender sus conexiones (Supabase, Cloudinary, Cloudflare, WhatsApp).
 - [CONTRIBUTING.md](CONTRIBUTING.md): cómo trabajar en equipo (ramas, pull requests, reglas).
 - [docs/ARQUITECTURA.md](docs/ARQUITECTURA.md): capas, carpetas, datos, logo, fotos, seguridad y cómo extender.

@@ -128,9 +128,25 @@ Solo las variables `PUBLIC_*` llegan al navegador, y son públicas por diseño. 
 | El panel me regresa al inicio de sesión | En demostración entra con cualquier correo; con datos reales necesitas una cuenta de administradora. |
 | `npm run verify` falla por formato | `npm run format` y vuelve a correr. |
 
-## 7. Más documentación
+## 7. Respaldo y volver a lo de fábrica
+
+**Respaldo** (lo hace el encargado, porque usa la cuenta de la dueña):
+
+```bash
+RESPALDO_CORREO=correo-de-la-duena RESPALDO_CLAVE=... npm run respaldo
+```
+
+En PowerShell: `$env:RESPALDO_CORREO='...'; $env:RESPALDO_CLAVE='...'; npm run respaldo`. Guarda en `../respaldos/AAAA-MM-DD_HHMM` (fuera del repositorio): los datos de Supabase (con los productos ocultos), todas las fotos y videos de Cloudinary con su huella y una copia del código. Su `LEEME.md` explica el contenido. Haz uno **antes de cada cambio grande** y antes de restaurar nada.
+
+**Volver los textos y el diseño a como salen de fábrica** (sin tocar productos ni fotos):
+
+- [TEXTOS-POR-DEFECTO.md](TEXTOS-POR-DEFECTO.md): todos los textos de la página, los editables y los fijos.
+- [`supabase/utilidades/restaurar-textos-de-fabrica.sql`](../supabase/utilidades/restaurar-textos-de-fabrica.sql): lo restaura de una vez, pegado en el SQL Editor de Supabase. Está probado con pruebas automáticas (`npm test`).
+
+## 8. Más documentación
 
 - [CONTRIBUTING.md](../CONTRIBUTING.md): ramas, commits y pull requests.
+- [TEXTOS-POR-DEFECTO.md](TEXTOS-POR-DEFECTO.md): los textos y el diseño de fábrica.
 - [ARQUITECTURA.md](ARQUITECTURA.md): capas, carpetas, datos, fotos y seguridad.
 - [CONEXION.md](CONEXION.md): crear tu propio proyecto de Supabase y Cloudinary.
 - [DESIGN.md](../DESIGN.md) y [PRODUCT.md](../PRODUCT.md): el sistema visual y para quién es la tienda.

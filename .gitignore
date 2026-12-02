@@ -14,6 +14,9 @@ dist/
 .impeccable/review/
 .impeccable/config.local.json
 
+# Respaldos de la tienda (fotos y datos reales; se guardan fuera del repositorio)
+respaldos/
+
 # Sistema
 .DS_Store
 Thumbs.db
