@@ -94,6 +94,8 @@ git pull origin main
 
 ## 6. Quién publica y quién toca la base de datos
 
+> **La tienda ya está en uso:** la dueña carga sus productos y personaliza la página. Ningún cambio puede tocar sus datos. Prueba siempre en modo demostración o en tu propio Supabase, y en la base real solo agrega cosas nuevas (columnas o tablas con valor por defecto); nunca cambies ni borres lo que ya existe.
+
 - **Publicar la tienda** (`npm run deploy`) lo hace solo el encargado: usa la cuenta de Cloudflare de la tienda. Unir a `main` no publica nada solo.
 - **Base de datos:** nunca cambies tablas a mano en el panel de Supabase. Agrega una migración nueva en `supabase/migrations/` (fecha al inicio del nombre; no edites las que ya están) y su prueba en `supabase/tests/esquema.test.ts`. El encargado la aplica con `npm run db:push`.
 - **Fotos:** Cloudinary se configura dentro de Supabase. En modo demostración las fotos quedan en tu navegador.

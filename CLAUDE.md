@@ -53,6 +53,16 @@ Capas `pages → features → shared → data → core`; solo se depende hacia a
 - Cambios en vivo: `data/notify.ts` avisa a las pestañas abiertas (BroadcastChannel `probeauty`) cuando se guarda algo; la tienda recarga sus datos con ese aviso, al volver con «atrás» y al regresar a la pestaña.
 - `supabase/migrations/`: tablas, RLS y funciones (`storefront`, `soy_admin`, `reorder_categories`, `cloudinary_signature`). `supabase/tests/` las corre en PGlite.
 
+## La tienda ya está en uso (desde el 1 de diciembre de 2026)
+
+La dueña ya carga sus productos y personaliza la página. **Ningún cambio puede tocar sus datos**: productos, categorías, fotos, textos ni secciones guardadas.
+
+- **Migraciones solo aditivas:** columnas o tablas nuevas, con un valor por defecto que no cambie lo que ya se ve. Nada de `update` ni `delete` sobre filas existentes, ni renombrar o borrar columnas.
+- **Lo guardado en `settings` sigue valiendo:** un campo nuevo lleva su valor de fábrica en `core/site.ts` (`mergeSite` conserva lo que ella guardó). Si cambia el formato, va una conversión que lea el formato viejo.
+- **Probar fuera de la tienda real:** en modo demostración o en un proyecto de Supabase aparte. En la tienda real solo se lee: no se crean, editan ni borran datos de prueba, ni se cambia la contraseña de la dueña.
+- **Antes de aplicar una migración o publicar:** `npm run respaldo`.
+- `supabase/utilidades/restaurar-textos-de-fabrica.sql` solo si la dueña lo pide.
+
 ## Reglas al cambiar código
 
 - Mantén las capas. Lógica nueva y pura → `core/` con su prueba; acceso a datos → `data/` en **los dos** motores (demostración y Supabase).
