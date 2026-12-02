@@ -39,7 +39,7 @@ src/
 │   ├── config.ts               Nombre, país (Guatemala: GTQ, +502), máximo de fotos (5)
 │   ├── site.ts                 Secciones, carátulas y textos de fábrica; mergeSite/mergeBrand (lo guardado +
 │   │                           lo de fábrica, validado: diseños de carátula, enlaces seguros del banner)
-│   ├── validation.ts           Reglas al guardar: solo el nombre es obligatorio, máximo 5 fotos…
+│   ├── validation.ts           Reglas al guardar: solo el nombre es obligatorio, máximo 30 fotos…
 │   ├── cart.ts                 Reglas de la bolsa (líneas por producto + tono, límites de cantidad)
 │   ├── whatsapp.ts             Mensaje del pedido, de una consulta y del saludo; enlace wa.me
 │   └── format.ts               Precios, teléfonos, redes, {contactos} en textos, *énfasis*

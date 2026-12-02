@@ -32,8 +32,10 @@ describe('validación del producto', () => {
     expect(cleanProduct(input()).name).toBe('Labial');
   });
 
-  it('máximo 5 fotos', () => {
-    expect(() => cleanProduct(input({ images: ['1', '2', '3', '4', '5', '6'] }))).toThrow('5 fotos');
+  it('máximo 30 fotos', () => {
+    const fotos = (n: number) => Array.from({ length: n }, (_, i) => `foto-${i + 1}.webp`);
+    expect(cleanProduct(input({ images: fotos(30) })).images).toHaveLength(30);
+    expect(() => cleanProduct(input({ images: fotos(31) }))).toThrow('30 fotos');
   });
 
   it('el precio anterior solo cuenta si es mayor', () => {

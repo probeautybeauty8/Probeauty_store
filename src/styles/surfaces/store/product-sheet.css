@@ -49,12 +49,24 @@
   object-fit: cover;
 }
 
+/* Hasta 30 fotos: las miniaturas se deslizan de lado (el margen deja ver el aro de la elegida) */
 .gallery__thumbs {
   display: flex;
   gap: 8px;
+  overflow-x: auto;
+  padding: 3px;
+  margin: -3px;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+
+.gallery__thumbs::-webkit-scrollbar {
+  display: none;
 }
 
 .gallery__thumb {
+  flex: none;
+  scroll-snap-align: start;
   width: 58px;
   height: 58px;
   overflow: hidden;

@@ -10,7 +10,7 @@ Contexto de producto y marca: `PRODUCT.md`. Sistema visual: `DESIGN.md`. Arquite
 
 - Guatemala: quetzales (Q), WhatsApp con +502 (un número de 8 dígitos recibe el 502 solo).
 - Compra por WhatsApp: no hay pagos en línea. El mensaje del pedido (`src/core/whatsapp.ts`) debe seguir siendo bonito y profesional: saludo, productos con tono, cantidad × precio = subtotal, total, nombre y nota, cierre cordial. Tiene pruebas.
-- Producto: **solo el nombre es obligatorio**; máximo **5 fotos**; la cantidad es opcional y se puede mostrar u ocultar.
+- Producto: **solo el nombre es obligatorio**; máximo **30 fotos**; la cantidad es opcional y se puede mostrar u ocultar.
 - Panel con exactamente 4 módulos: Productos, Categorías, Sitio web (sin «Arma tu look»; video solo en las carátulas de la portada y en «Conóceme») y Configuración (**solo** logo y contactos). Botón «Ver la tienda».
 - Portada: de 1 a 5 carátulas (3 de fábrica: «Lila editorial», «Negro elegante», «Romance»), cada una con su tipografía, botón con destino y fondo editable; pasan solas con barrita de tiempo estilo iOS y botón de pausa.
 - Banner: sección debajo de «Cómo comprar», de lado a lado, con la imagen que suba la dueña (y versión de celular y enlace opcionales). Sin imagen se ve el banner de fábrica con sus productos.

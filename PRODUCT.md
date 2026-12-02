@@ -13,7 +13,7 @@ Astro 7 (páginas estáticas) + islas de React 19 + TypeScript estricto. Datos y
 ## Users
 
 - **Clientas de la tienda:** mujeres que compran maquillaje y cuidado de la piel desde el celular, casi siempre llegando desde redes sociales. Eligen por la foto, el tono y el precio, y terminan la compra conversando por WhatsApp.
-- **La dueña:** revende productos de belleza, es carismática y su color favorito es el lila. Usa el panel para cargar productos (hasta 5 fotos cada uno), ordenar categorías, encender o apagar secciones de la página y cambiar su logo y sus contactos.
+- **La dueña:** revende productos de belleza, es carismática y su color favorito es el lila. Usa el panel para cargar productos (hasta 30 fotos cada uno), ordenar categorías, encender o apagar secciones de la página y cambiar su logo y sus contactos.
 
 ## Product Purpose
 

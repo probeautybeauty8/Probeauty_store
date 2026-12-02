@@ -31,7 +31,7 @@ export interface Product {
   showQuantity: boolean;
   /** Piezas disponibles (solo cuenta si trackStock). */
   stock: number | null;
-  /** Hasta 5 fotos; la primera es la portada. */
+  /** Hasta 30 fotos (MAX_IMAGES); la primera es la portada. */
   images: string[];
   isNew: boolean;
   isFeatured: boolean;

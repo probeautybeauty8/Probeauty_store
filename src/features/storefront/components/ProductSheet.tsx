@@ -1,4 +1,4 @@
-/** Ficha completa del producto: galería de hasta 5 fotos, tonos, cantidad y compra. */
+/** Ficha completa del producto: galería de hasta 30 fotos, tonos, cantidad y compra. */
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useStore } from '@nanostores/react';
 import { ChevronDown, Minus, Plus, ShoppingBag } from 'lucide-react';
@@ -25,6 +25,16 @@ function Gallery({ images, name }: { images: string[]; name: string }) {
     return () => el.removeEventListener('scroll', onScroll);
   }, []);
   const go = (i: number) => track.current?.scrollTo({ left: i * track.current.clientWidth, behavior: 'smooth' });
+  // Con muchas fotos las miniaturas se deslizan: la de la foto que se ve queda siempre a la vista
+  const thumbs = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const row = thumbs.current;
+    const thumb = row?.children[index] as HTMLElement | undefined;
+    if (!row || !thumb) return;
+    const left = thumb.offsetLeft - row.offsetLeft;
+    if (left < row.scrollLeft || left + thumb.offsetWidth > row.scrollLeft + row.clientWidth)
+      row.scrollTo({ left: left - (row.clientWidth - thumb.offsetWidth) / 2, behavior: 'smooth' });
+  }, [index]);
   if (!images.length) return <NoPhoto className="gallery__empty" />;
   return (
     <div className="gallery">
@@ -36,7 +46,7 @@ function Gallery({ images, name }: { images: string[]; name: string }) {
         ))}
       </div>
       {images.length > 1 ? (
-        <div className="gallery__thumbs" role="tablist" aria-label="Fotos">
+        <div className="gallery__thumbs" role="tablist" aria-label="Fotos" ref={thumbs}>
           {images.map((src, i) => (
             <button
               key={src + i}

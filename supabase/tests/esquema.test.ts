@@ -181,7 +181,7 @@ describe('administradora (panel)', () => {
     });
   });
 
-  it('crea productos: solo el nombre es obligatorio y hay máximo 5 fotos', async () => {
+  it('crea productos: solo el nombre es obligatorio y hay máximo 30 fotos', async () => {
     await as('authenticated', ADMIN, async () => {
       ids.velvet = await value(
         `insert into public.products (name, category_id, price, show_quantity, stock, images, shades, created_at)
@@ -196,9 +196,16 @@ describe('administradora (panel)', () => {
       );
       await value(`insert into public.products (name, published) values ('Borrador', false) returning id`);
       expect((await failure(`insert into public.products (name) values ('  ')`))?.code).toBe('23514');
-      expect((await failure(`insert into public.products (name, images) values ('Seis', '{1,2,3,4,5,6}')`))?.code).toBe(
-        '23514',
-      );
+      const fotos = (n: number) => `{${Array.from({ length: n }, (_, i) => i + 1).join(',')}}`;
+      expect(
+        await failure(
+          `insert into public.products (name, images, published) values ('Treinta', '${fotos(30)}', false)`,
+        ),
+      ).toBeNull();
+      await value(`delete from public.products where name = 'Treinta' returning id`);
+      expect(
+        (await failure(`insert into public.products (name, images) values ('Treinta y una', '${fotos(31)}')`))?.code,
+      ).toBe('23514');
       expect((await failure(`insert into public.products (name, price) values ('Neg', -1)`))?.code).toBe('23514');
       expect((await failure(`insert into public.products (name, shades) values ('T', '{"a":1}')`))?.code).toBe('23514');
     });

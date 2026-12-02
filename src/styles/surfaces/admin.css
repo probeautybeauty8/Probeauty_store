@@ -1745,9 +1745,14 @@ select.input {
 .cp__thumbs {
   display: flex;
   gap: 8px;
+  overflow-x: auto;
+  padding: 3px;
+  margin: -3px;
+  scrollbar-width: thin;
 }
 
 .cp__thumb {
+  flex: none;
   overflow: hidden;
   width: 52px;
   height: 52px;
